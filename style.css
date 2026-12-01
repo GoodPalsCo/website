@@ -852,3 +852,10 @@ body.about main { max-width: 640px; }
 .bubble.what { background: #fff; }
 .bubble .big { font-weight: 800; font-size: 1.25rem; }
 .bubble.what p:not(.big) { font-family: var(--ui); font-weight: 500; font-size: 1.05rem; line-height: 1.6; }
+
+.pilot-row { display: flex; align-items: center; gap: 20px; margin-top: 14px; }
+.pilot-row .pilot-photo { width: 130px; flex: none; margin: 0; transform: rotate(-4deg); }
+.pilot-row .pilot-photo .frame path + path { stroke: var(--citron); }
+.pilot-row .slide-note { margin-bottom: 0; }
+.pilot-row .pilot { font-size: 1.25rem !important; }
+.about-note .pilot { font-family: 'Baloo 2', sans-serif !important; font-weight: 800 !important; font-size: 1.25rem !important; line-height: 1.35 !important; }
