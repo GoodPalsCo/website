@@ -722,3 +722,133 @@ body.about main { max-width: 640px; }
   color: #5a5a5a;
   margin-top: 2px;
 }
+
+/* ---------- About page: Nala story, carousel style ---------- */
+.slide {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: 22px;
+  align-items: center;
+  text-align: left;
+  padding: 18px 22px;
+  margin-bottom: 26px !important;
+}
+.slide.flip .slide-photo { order: 2; }
+.slide.text-only { display: block; }
+.slide:nth-of-type(even) { transform: rotate(0.6deg); }
+.slide-photo {
+  margin: 0;
+  background: #fff;
+  padding: 8px 8px 24px;
+  border: 1.5px solid var(--ink);
+  box-shadow: 4px 4px 0 var(--citron);
+  transform: rotate(-2.5deg);
+}
+.slide.flip .slide-photo { transform: rotate(2.5deg); }
+.slide-photo img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; }
+.slide-text h2 {
+  font-family: 'Baloo 2', sans-serif;
+  font-weight: 800;
+  font-size: 1.6rem;
+  line-height: 1.1;
+  margin-bottom: 10px;
+}
+.slide-text p { font-family: 'Baloo 2', sans-serif; font-weight: 600; font-size: 1.3rem; line-height: 1.4; }
+.slide-text p + p { margin-top: 10px; }
+.slide.why .slide-text p,
+.slide.ellen .slide-text p,
+.slide.about-note .slide-text p { font-family: var(--ui); font-weight: 500; font-size: 1.05rem; line-height: 1.6; }
+.slide-text a { color: #7A45D6; font-weight: 700; }
+.slide-note {
+  font-family: 'Reenie Beanie', cursive !important;
+  font-weight: 400 !important;
+  font-size: 2rem !important;
+  color: var(--tomato);
+  transform: rotate(-3deg);
+  margin-bottom: 4px;
+}
+@media (max-width: 600px) {
+  .slide { grid-template-columns: 1fr; gap: 14px; }
+  .slide.flip .slide-photo { order: 0; }
+  .slide-photo { width: 78%; margin: 0 auto; }
+  .slide-text { text-align: center; }
+  .slide.why .slide-text, .slide.ellen .slide-text, .slide.about-note .slide-text { text-align: left; }
+  .slide-text p { font-size: 1.15rem; }
+}
+
+/* About page v2: smaller photos in doodled frames, doodles on every card */
+.slide { grid-template-columns: 170px 1fr; gap: 26px; padding: 22px 26px; overflow: visible; }
+.slide.flip { grid-template-columns: 1fr 170px; }
+.slide-photo {
+  position: relative;
+  background: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  padding: 10px !important;
+  transform: rotate(-3deg);
+}
+.slide.flip .slide-photo { transform: rotate(3deg); }
+.slide-photo img { border-radius: 6px 10px 8px 12px; }
+.slide-photo .frame {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  pointer-events: none; overflow: visible;
+}
+.slide-photo .frame path {
+  fill: none; stroke: var(--ink); stroke-width: 2.4;
+  stroke-linecap: round; stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+.slide-photo .frame path + path { stroke: #9B6BE8; stroke-width: 2; }
+.slide.flip .slide-photo .frame path + path { stroke: var(--tomato); }
+.slide-text p { font-size: 1.15rem; }
+.slide-text .pilot { font-weight: 800; }
+
+.dd { position: absolute; pointer-events: none; }
+.dd.tr { top: -14px; right: -12px; }
+.dd.tl { top: -14px; left: -12px; }
+.dd.br { bottom: -12px; right: -10px; }
+.dd.bl { bottom: -12px; left: -12px; }
+.doodle { display: block; width: 38px; height: 38px; transform: rotate(-12deg); }
+.dd.tr .doodle, .dd.br .doodle { transform: rotate(12deg); }
+.d-heart path { fill: none; stroke: var(--tomato); stroke-width: 3.2; stroke-linejoin: round; }
+.d-paw { fill: var(--ink); width: 32px; height: 32px; }
+.d-star path { fill: none; stroke: #9B6BE8; stroke-width: 3; stroke-linejoin: round; }
+.d-squiggle { width: 54px; height: 20px; }
+.d-squiggle path { fill: none; stroke: #B5C21E; stroke-width: 4; stroke-linecap: round; }
+.d-sparks path { fill: none; stroke: #9B6BE8; stroke-width: 4; stroke-linecap: round; }
+.d-fish { width: 52px; height: 26px; }
+.d-fish path { fill: #fff; stroke: var(--ink); stroke-width: 2.4; stroke-linejoin: round; }
+.d-fish circle { fill: var(--ink); }
+
+@media (max-width: 600px) {
+  .slide, .slide.flip { grid-template-columns: 1fr; }
+  .slide-photo { width: 58%; max-width: 210px; margin: 0 auto; }
+}
+.doodle { width: 48px; height: 48px; }
+.d-paw { width: 40px; height: 40px; }
+.d-squiggle { width: 68px; height: 24px; }
+.d-fish { width: 64px; height: 32px; }
+.dd.tr { top: -20px; right: -16px; } .dd.tl { top: -20px; left: -16px; }
+.dd.br { bottom: -16px; right: -14px; } .dd.bl { bottom: -16px; left: -16px; }
+
+/* About page v3: two story bubbles with a scrapbook row of small framed photos */
+.bubble { text-align: left; padding: 24px 26px 18px; margin-bottom: 30px !important; }
+.bubble h2 { font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: 1.6rem; line-height: 1.1; margin-bottom: 10px; }
+.bubble p { font-family: 'Baloo 2', sans-serif; font-weight: 600; font-size: 1.15rem; line-height: 1.45; }
+.bubble p + p { margin-top: 10px; }
+.bubble .pilot { font-weight: 800; }
+.photo-row { display: flex; justify-content: center; gap: 18px; margin-top: 18px; }
+.photo-row .slide-photo { width: 30%; max-width: 150px; margin: 0; }
+.photo-row .slide-photo:nth-child(1) { transform: rotate(-4deg); }
+.photo-row .slide-photo:nth-child(2) { transform: rotate(2deg) translateY(6px); }
+.photo-row .slide-photo:nth-child(3) { transform: rotate(-2deg); }
+.photo-row .slide-photo:nth-child(2) .frame path + path { stroke: var(--tomato); }
+@media (max-width: 600px) {
+  .photo-row { gap: 10px; }
+  .photo-row .slide-photo { width: 31%; }
+  .bubble p { font-size: 1.05rem; }
+}
+
+.bubble.what { background: #fff; }
+.bubble .big { font-weight: 800; font-size: 1.25rem; }
+.bubble.what p:not(.big) { font-family: var(--ui); font-weight: 500; font-size: 1.05rem; line-height: 1.6; }
