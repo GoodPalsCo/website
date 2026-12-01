@@ -710,3 +710,15 @@ body.about main { max-width: 640px; }
   text-decoration-thickness: 2px;
   text-underline-offset: 3px;
 }
+
+/* small hint under the signup question */
+.formkit-form [data-group="checkboxes"] legend::after {
+  content: "Pick all that fit.";
+  display: block;
+  font-family: var(--ui);
+  font-weight: 600;
+  font-size: 0.9rem;
+  line-height: 1.3;
+  color: #5a5a5a;
+  margin-top: 2px;
+}
