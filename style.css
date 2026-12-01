@@ -859,3 +859,15 @@ body.about main { max-width: 640px; }
 .pilot-row .slide-note { margin-bottom: 0; }
 .pilot-row .pilot { font-size: 1.25rem !important; }
 .about-note .pilot { font-family: 'Baloo 2', sans-serif !important; font-weight: 800 !important; font-size: 1.25rem !important; line-height: 1.35 !important; }
+
+/* Long pages (About, FAQ): keep the doodle background at screen size instead of stretching it down the whole page */
+@media (min-width: 701px) {
+  body.about, body.faq { background-attachment: fixed; background-size: cover; background-position: center; }
+}
+
+/* About bubbles: regular-weight body text */
+.bubble p { font-family: var(--ui) !important; font-weight: 500 !important; font-size: 1.08rem !important; line-height: 1.6 !important; }
+.bubble p.slide-note { font-family: 'Reenie Beanie', cursive !important; font-weight: 400 !important; font-size: 2rem !important; line-height: 1 !important; }
+.bubble .big { font-family: 'Baloo 2', sans-serif !important; font-weight: 800 !important; font-size: 1.25rem !important; line-height: 1.35 !important; }
+
+.bubble p.signoff-brand { font-family: 'Baloo 2', sans-serif !important; font-weight: 800 !important; font-size: 1.1rem !important; margin-top: 14px; }
