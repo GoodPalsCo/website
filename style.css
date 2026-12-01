@@ -655,3 +655,58 @@ body.faq main { max-width: 640px; }
 }
 .faq-card { transform: rotate(-0.3deg); }
 body.faq { align-items: flex-start; }
+
+/* ---------- About page ---------- */
+body.about { align-items: flex-start; }
+body.about main { max-width: 640px; }
+.about-card { text-align: left; padding: 22px 24px; margin-bottom: 26px !important; }
+.about-card:nth-of-type(even) { transform: rotate(0.6deg); }
+.about-card h2 {
+  font-family: 'Baloo 2', sans-serif;
+  font-weight: 800;
+  font-size: 1.5rem;
+  line-height: 1.1;
+  margin-bottom: 10px;
+}
+.about-card p { font-family: var(--ui); font-size: 1.05rem; line-height: 1.6; }
+.about-card p + p { margin-top: 10px; }
+.about-card a { color: #7A45D6; font-weight: 700; }
+.about-card .big-line {
+  font-family: 'Baloo 2', sans-serif;
+  font-weight: 700;
+  font-size: 1.25rem;
+  line-height: 1.35;
+}
+.about-photo {
+  float: right;
+  width: 42%;
+  max-width: 220px;
+  margin: 0 0 12px 18px;
+  background: #fff;
+  padding: 8px 8px 22px;
+  border: 1.5px solid var(--ink);
+  box-shadow: 4px 4px 0 var(--citron);
+  transform: rotate(3deg);
+}
+.about-photo img { display: block; width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: cover; }
+.about-card::after { content: ""; display: block; clear: both; }
+@media (max-width: 520px) {
+  .about-photo { float: none; width: 70%; margin: 0 auto 16px; }
+}
+.signoff { margin-top: 14px !important; }
+.signoff span { font-family: 'Reenie Beanie', cursive; font-size: 2rem; color: var(--tomato); line-height: 1; }
+.about-note { background: #EFE8FC; }
+
+/* small links to other pages */
+.page-links {
+  margin-top: 22px;
+  font-family: var(--ui);
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+.page-links a {
+  color: var(--ink);
+  text-decoration-color: var(--tomato);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
