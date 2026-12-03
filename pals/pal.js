@@ -30,6 +30,7 @@
   }
   function filled(s) { return s && String(s.text || "").trim(); }
   function money(n) { return "$" + Math.round(n); }
+  function money2(n) { return "$" + (Math.round(n * 100) % 100 ? (Math.round(n * 100) / 100).toFixed(2) : Math.round(n)); }
   var FRAME =
     '<svg class="frame" viewBox="0 0 100 125" preserveAspectRatio="none" aria-hidden="true">' +
     '<path d="M4 6 C30 3 70 5 96 4 C97 40 95 85 96 121 C70 123 30 120 5 122 C3 85 5 40 4 6 Z"/>' +
@@ -72,7 +73,14 @@
     { name: "Top pal", from: +S.top_pal_from || 0 },
     { name: "VIP", from: +S.vip_from || 0, full: "Very Important Pal" }
   ].filter(function (t) { return t.from > 0; });
-  var fee = +S.fee || 0;
+  // Good Pals fee: a % added on top of the slider amount (covers payments, card fees, marketing, the page).
+  // Site-wide default comes from _config.yml (pal_platform_fee); a profile can override it (Nala's pilot = 0).
+  var feePct = (S.platform_fee === 0 || +S.platform_fee > 0) ? +S.platform_fee : (+P.defaultFee || 0);
+  // Delivery: mailing cost (on top) and/or free local pickup
+  var mailCost = +S.fee || 0;
+  var canMail = mailCost > 0;
+  var canPickup = !!S.pickup;
+  var pickupArea = String(S.pickup_area || "").trim();
   var steps = (P.steps || []).filter(function (s) { return String(s || "").trim(); });
   var gallery = (P.gallery || []).map(function (g) {
     if (typeof g === "string") g = { image: g };
@@ -115,7 +123,13 @@
     html += '<input type="range" id="slider" min="' + start + '" max="' + max + '" step="' + step + '" value="' + start + '" aria-label="Your amount in dollars">';
     html += '<div class="ends" aria-hidden="true"><span>' + money(start) + "</span><span>" + money(max) + "</span></div>";
     html += '<div class="covers" id="covers" aria-live="polite"></div>';
-    html += '<p class="total" id="total"></p>';
+    if (canMail && canPickup) {
+      html += '<fieldset class="delivery"><legend>How do you want it?</legend>' +
+        '<label><input type="radio" name="delivery" value="mail" checked><span>Mail it <em>+' + money2(mailCost) + "</em></span></label>" +
+        '<label><input type="radio" name="delivery" value="pickup"><span>Pick it up <em>free' + (pickupArea ? " · " + esc(pickupArea) : "") + "</em></span></label>" +
+        "</fieldset>";
+    }
+    html += '<div class="breakdown" id="total" aria-live="polite"></div>';
     if (S.order_link) html += '<a class="order-btn" id="orderBtn" href="#">' + esc(S.button || "Order now") + "</a>";
     else html += '<span class="order-btn soon" aria-disabled="true">Orders open soon</span><p class="soon-note"><a href="/">Get updates</a> to hear the moment they open.</p>';
     if (steps.length) {
@@ -198,15 +212,23 @@
       if (next && String(next.covers || "").trim()) c += '<p class="c-next">At ' + money(next.at) + ": " + txt(next.covers) + "</p>";
       coversEl.innerHTML = c;
 
-      var goes = S.goes_to ? txt(S.goes_to) : "";
-      totalEl.innerHTML = fee
-        ? "<strong>" + money(v + fee) + " total</strong> · " + money(v) + (goes ? " " + goes.replace(/^Goes to/i, "goes to") : "") +
-          ', plus a ' + money(fee) + " fee" + (S.fee_note ? " for " + esc(S.fee_note) : "")
-        : "<strong>" + money(v) + "</strong>" + (goes ? " · " + goes : "");
+      var picked = document.querySelector('input[name="delivery"]:checked');
+      var delivery = canMail && canPickup ? (picked ? picked.value : "mail") : (canMail ? "mail" : (canPickup ? "pickup" : "none"));
+      var gpFee = Math.round(v * feePct) / 100;
+      var ship = delivery === "mail" ? mailCost : 0;
+      var total = v + gpFee + ship;
+      var rows = '<div class="b-row main"><span>' + (S.goes_to ? txt(S.goes_to) : "Your amount") + "</span><span>" + money2(v) + "</span></div>";
+      if (feePct > 0) rows += '<div class="b-row"><span>Good Pals fee (' + feePct + '%) <em>payments, card fees &amp; this page</em></span><span>' + money2(gpFee) + "</span></div>";
+      if (delivery === "mail") rows += '<div class="b-row"><span>Mailing' + (S.fee_note ? " <em>" + esc(S.fee_note) + "</em>" : "") + "</span><span>" + money2(ship) + "</span></div>";
+      if (delivery === "pickup") rows += '<div class="b-row"><span>Pickup' + (pickupArea ? " <em>" + esc(pickupArea) + "</em>" : "") + "</span><span>free</span></div>";
+      if (total !== v || canMail || canPickup) rows += '<div class="b-row sum"><span>Total</span><span>' + money2(total) + "</span></div>";
+      totalEl.innerHTML = rows;
 
-      if (btn) btn.href = S.order_link + (S.order_link.indexOf("?") > -1 ? "&" : "?") + "amount=" + v + "&pal=" + encodeURIComponent(P.slug || P.name);
+      if (btn) btn.href = S.order_link + (S.order_link.indexOf("?") > -1 ? "&" : "?") + "amount=" + v + "&delivery=" + delivery +
+        "&total=" + total.toFixed(2) + "&pal=" + encodeURIComponent(P.slug || P.name);
     };
     slider.addEventListener("input", update);
+    [].forEach.call(document.querySelectorAll('input[name="delivery"]'), function (r) { r.addEventListener("change", update); });
     update();
   }
 

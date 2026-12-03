@@ -66,8 +66,11 @@ slider:
   top_pal_from: 75
   vip_from: 100
   goes_to: Goes to Nala's vet bills
+  platform_fee: 0
   fee: 5
-  fee_note: packaging, mailing & payment processing
+  fee_note: packaging, stamp & card fees
+  pickup: true
+  pickup_area: Burnaby, BC
   button: Order now
   order_link: ''
 ---

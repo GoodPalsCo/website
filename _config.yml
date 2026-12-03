@@ -3,6 +3,10 @@
 
 url: "https://goodpals.ca"
 
+# Good Pals fee on pal pages, in %, added on top of the slider amount.
+# Covers payments, card fees, marketing and the page. A profile can override it in the dashboard.
+pal_platform_fee: 10
+
 collections:
   pals:
     output: true
