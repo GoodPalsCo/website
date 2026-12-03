@@ -1,0 +1,237 @@
+# Pages CMS settings for goodpals.ca
+# This sets up the "Pal profiles" form at app.pagescms.org. It doesn't change how the site looks.
+
+media:
+  - name: photos
+    label: Photos
+    input: images/pals
+    output: /images/pals
+    categories: [image]
+    rename: safe
+
+content:
+  - name: pals
+    label: Pal profiles
+    type: collection
+    path: _pals
+    format: yaml-frontmatter
+    filename:
+      template: '{primary}.md'
+      field: create
+    view:
+      fields: [title, pet, offer, published]
+      primary: title
+      sort: [title]
+    fields:
+      # ---------- Basics ----------
+      - name: title
+        label: Their name
+        type: string
+        required: true
+        description: First name is enough. The page address is made from this (e.g. Sam → goodpals.ca/pals/sam/).
+      - name: pet
+        label: Pet's name
+        type: string
+        description: The pet is the star. Shows big at the top as "Max & Sam". Leave empty if there's no pet.
+      - name: published
+        label: Show on the site
+        type: boolean
+        default: false
+        description: Off = the page doesn't exist yet. Turn on when it's ready.
+      - name: hide_from_google
+        label: Hide from Google
+        type: boolean
+        default: true
+        description: Keep on until launch. People with the link can still see the page.
+      - name: note
+        label: Handwritten note at the top
+        type: string
+        description: Short and cheeky, e.g. "fixing bikes for Max".
+      - name: offer
+        label: What they offer
+        type: string
+        description: e.g. Custom pet portraits, Junk removal, Bike tune-ups
+      - name: location
+        label: Where they are
+        type: string
+        description: e.g. Burnaby, BC
+      - name: photo
+        label: Main photo
+        type: image
+        description: Ideally the pet. Shown in an arch, so a portrait (taller than wide) photo with the face near the middle works best.
+      - name: photo_alt
+        label: Describe the main photo
+        type: string
+        description: For screen readers, e.g. "Max the beagle with a tennis ball".
+      - name: intro
+        label: Short intro
+        type: text
+        description: One or two sentences under their name.
+      - name: instagram
+        label: Instagram handle
+        type: string
+        description: Without the @. Leave empty to hide.
+      - name: website
+        label: Website
+        type: string
+        description: Leave empty to hide.
+
+      # ---------- Gallery ----------
+      - name: gallery
+        label: Gallery (their work)
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: '{index}. {caption}'
+        fields:
+          - name: image
+            label: Photo
+            type: image
+          - name: caption
+            label: Caption (optional)
+            type: string
+
+      # ---------- Story (written by Good Pals) ----------
+      - name: about
+        label: About them
+        type: object
+        fields:
+          - name: title
+            label: Heading
+            type: string
+            description: Leave empty for "About [name]".
+          - name: text
+            label: Text
+            type: text
+            description: Leave an empty line between paragraphs.
+      - name: pet_story
+        label: Their pet
+        type: object
+        fields:
+          - name: note
+            label: Handwritten note
+            type: string
+            description: e.g. "she says hi"
+          - name: title
+            label: Heading
+            type: string
+            description: Leave empty for "Meet [pet's name]".
+          - name: text
+            label: Text
+            type: text
+            description: Leave an empty line between paragraphs.
+          - name: photos
+            label: Pet photos (up to 3)
+            type: image
+            options:
+              multiple: { max: 3 }
+      - name: cause
+        label: What it's for (the cause)
+        type: object
+        fields:
+          - name: title
+            label: Heading
+            type: string
+            description: Leave empty for "What it's for".
+          - name: text
+            label: Text
+            type: text
+            description: Leave an empty line between paragraphs.
+      - name: why
+        label: Why they do this (in their words)
+        type: object
+        fields:
+          - name: title
+            label: Heading
+            type: string
+            default: Why I do this
+          - name: text
+            label: Text
+            type: text
+            description: Leave an empty line between paragraphs.
+          - name: signoff
+            label: Handwritten sign-off
+            type: string
+            description: Usually their first name.
+
+      # ---------- How it works ----------
+      - name: steps
+        label: How ordering works (3 short steps)
+        type: string
+        list: { max: 4 }
+        description: Shown under the order button, e.g. "Pick your amount", "Send a photo of your pet", "Sam paints your portrait".
+
+      # ---------- The slider ----------
+      - name: slider
+        label: Order card & price slider
+        type: object
+        fields:
+          - name: title
+            label: Order card heading
+            type: string
+            default: Order now
+            description: e.g. "Order a portrait", "Book a pickup"
+          - name: start
+            label: Starts at ($)
+            type: number
+            default: 20
+            description: The minimum they need to charge. Amounts below this are ignored.
+          - name: max
+            label: Slider goes up to ($)
+            type: number
+            default: 100
+          - name: step
+            label: Slider moves in steps of ($)
+            type: number
+            default: 5
+          - name: start_covers
+            label: What the starting price gets you
+            type: string
+            description: e.g. "One hour of paint time on a postcard-size portrait of your pet"
+          - name: milestones
+            label: What higher amounts also cover
+            type: object
+            list:
+              collapsible:
+                collapsed: false
+                summary: '${amount}: {covers}'
+            fields:
+              - name: amount
+                label: At ($)
+                type: number
+              - name: covers
+                label: Also covers
+                type: string
+                description: e.g. "A week of meds"
+          - name: top_pal_from
+            label: '"Top pal" badge from ($)'
+            type: number
+            default: 50
+            description: Leave empty to skip this badge.
+          - name: vip_from
+            label: '"VIP" badge from ($)'
+            type: number
+            default: 100
+            description: Leave empty to skip this badge.
+          - name: goes_to
+            label: Where the money goes
+            type: string
+            description: e.g. "Goes to Max's vet bills"
+          - name: fee
+            label: Fee ($)
+            type: number
+            default: 0
+            description: Shown separately. 0 = no fee line.
+          - name: fee_note
+            label: What the fee covers
+            type: string
+            description: e.g. "packaging, mailing & payment processing"
+          - name: button
+            label: Button text
+            type: string
+            default: Order now
+          - name: order_link
+            label: Order link (Tally form)
+            type: string
+            description: Empty = button says "Opening soon". When set, the chosen amount is sent along to the form.
