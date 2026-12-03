@@ -1,0 +1,44 @@
+---
+# Lists every profile from Pages CMS automatically. No need to edit this page when you add someone.
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Meet the pals | Good Pals &amp; Co.</title>
+  <meta name="description" content="Meet the people offering their skills to help pets and their humans in need.">
+  <!-- Hidden from Google until launch. Delete this line when the page is ready to go public. -->
+  <meta name="robots" content="noindex">
+
+  <link rel="icon" href="/favicon.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Reenie+Beanie&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css?v=46">
+  <link rel="stylesheet" href="/pals/pal.css?v=8">
+</head>
+<body class="pal-page">
+  <main>
+    <a href="/" class="logo-link"><img class="logo" src="/logo.png" alt="Good Pals &amp; Co."></a>
+    <p class="note">say hi to the pals</p>
+    <h1>Meet the <span class="nowrap"><span class="swash">pals</span><svg class="sparks" viewBox="0 0 40 40" aria-hidden="true"><path d="M8 16 L13 3"/><path d="M17 23 L30 11"/><path d="M21 34 L36 31"/></svg></span></h1>
+
+    <div class="pal-list">
+      {% assign pals = site.pals | sort: "title" %}
+      {% for pal in pals %}
+      <a class="card pal-card" href="{{ pal.url }}">
+        {% if pal.photo %}<span class="pc-photo"><svg viewBox="0 0 403 472" role="img" aria-label="{{ pal.photo_alt | default: pal.pet | default: pal.title | escape }}"><clipPath id="pc{{ forloop.index }}"><path d="M362.8 236.0 L363.1 247.3 L363.2 258.7 L371.0 272.0 L376.9 286.3 L365.9 295.9 L351.1 302.6 L338.4 308.8 L335.7 319.9 L343.9 339.5 L343.8 355.4 L335.1 365.0 L326.6 375.0 L318.5 385.7 L309.1 395.6 L298.9 404.7 L287.9 413.1 L275.9 420.0 L263.1 425.7 L249.9 430.1 L236.3 433.2 L222.5 435.7 L208.5 437.1 L194.5 437.9 L180.3 437.9 L166.0 437.1 L151.8 435.2 L138.0 431.4 L122.8 430.7 L108.1 427.4 L100.0 411.8 L94.8 394.1 L84.5 385.7 L70.9 381.1 L61.0 371.6 L54.8 359.1 L49.2 346.7 L44.4 334.2 L39.7 322.0 L35.7 309.8 L32.8 297.4 L30.4 285.1 L28.1 272.9 L26.7 260.6 L26.2 248.3 L25.8 236.0 L25.7 223.7 L26.2 211.4 L27.4 199.0 L29.7 186.7 L32.8 174.6 L36.6 162.6 L40.8 150.6 L45.2 138.4 L46.2 123.1 L48.7 107.8 L60.5 99.8 L73.2 93.5 L85.6 87.7 L100.1 85.7 L109.7 77.1 L115.9 60.5 L125.7 48.5 L138.7 42.7 L152.1 38.1 L165.9 33.9 L179.9 30.6 L194.3 29.4 L208.7 30.1 L222.8 33.1 L236.4 38.3 L249.3 44.4 L261.5 51.3 L273.1 58.7 L284.2 66.4 L294.6 74.7 L304.3 83.7 L312.9 93.4 L320.4 103.9 L324.0 117.7 L322.9 134.1 L323.7 147.2 L328.7 156.5 L336.1 164.4 L345.2 172.0 L353.3 180.8 L357.9 191.1 L360.0 202.3 L361.2 213.6 L362.1 224.8 Z"/></clipPath><path d="M362.8 236.0 L363.1 247.3 L363.2 258.7 L371.0 272.0 L376.9 286.3 L365.9 295.9 L351.1 302.6 L338.4 308.8 L335.7 319.9 L343.9 339.5 L343.8 355.4 L335.1 365.0 L326.6 375.0 L318.5 385.7 L309.1 395.6 L298.9 404.7 L287.9 413.1 L275.9 420.0 L263.1 425.7 L249.9 430.1 L236.3 433.2 L222.5 435.7 L208.5 437.1 L194.5 437.9 L180.3 437.9 L166.0 437.1 L151.8 435.2 L138.0 431.4 L122.8 430.7 L108.1 427.4 L100.0 411.8 L94.8 394.1 L84.5 385.7 L70.9 381.1 L61.0 371.6 L54.8 359.1 L49.2 346.7 L44.4 334.2 L39.7 322.0 L35.7 309.8 L32.8 297.4 L30.4 285.1 L28.1 272.9 L26.7 260.6 L26.2 248.3 L25.8 236.0 L25.7 223.7 L26.2 211.4 L27.4 199.0 L29.7 186.7 L32.8 174.6 L36.6 162.6 L40.8 150.6 L45.2 138.4 L46.2 123.1 L48.7 107.8 L60.5 99.8 L73.2 93.5 L85.6 87.7 L100.1 85.7 L109.7 77.1 L115.9 60.5 L125.7 48.5 L138.7 42.7 L152.1 38.1 L165.9 33.9 L179.9 30.6 L194.3 29.4 L208.7 30.1 L222.8 33.1 L236.4 38.3 L249.3 44.4 L261.5 51.3 L273.1 58.7 L284.2 66.4 L294.6 74.7 L304.3 83.7 L312.9 93.4 L320.4 103.9 L324.0 117.7 L322.9 134.1 L323.7 147.2 L328.7 156.5 L336.1 164.4 L345.2 172.0 L353.3 180.8 L357.9 191.1 L360.0 202.3 L361.2 213.6 L362.1 224.8 Z" fill="#fff"/><image href="{{ pal.photo }}" x="25.7" y="29.4" width="351.2" height="408.5" preserveAspectRatio="xMidYMid slice" clip-path="url(#pc{{ forloop.index }})"/><image href="/images/pals/frame-oval.png" x="0" y="0" width="403" height="472"/></svg></span>{% endif %}
+        <span class="pc-text">
+          <span class="pc-name">{% if pal.pet %}{{ pal.pet | escape }} <small>&amp; {{ pal.title | escape }}</small>{% else %}{{ pal.title | escape }}{% endif %}</span>
+          {% if pal.offer %}<span class="pc-offer">{{ pal.offer | escape }}</span>{% endif %}
+          {% if pal.slider.start %}<span class="pc-price">Starts at ${{ pal.slider.start }}</span>{% endif %}
+        </span>
+      </a>
+      {% endfor %}
+    </div>
+
+    <p class="page-links"><a href="/">Home</a> · <a href="/about.html">About us</a> · <a href="/faq.html">FAQ</a></p>
+  </main>
+</body>
+</html>
