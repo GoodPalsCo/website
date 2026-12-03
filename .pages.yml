@@ -218,15 +218,27 @@ content:
             label: Where the money goes
             type: string
             description: e.g. "Goes to Max's vet bills"
+          - name: platform_fee
+            label: Good Pals fee (%)
+            type: number
+            description: Leave empty for the standard fee (10%, set in _config.yml). Added on top of the slider amount. Nala's pilot uses 0.
           - name: fee
-            label: Fee ($)
+            label: Mailing cost ($)
             type: number
             default: 0
-            description: Shown separately. 0 = no fee line.
+            description: Added on top when the buyer picks "Mail it". 0 = no mailing option.
           - name: fee_note
-            label: What the fee covers
+            label: What the mailing cost covers
             type: string
-            description: e.g. "packaging, mailing & payment processing"
+            description: e.g. "packaging & mailing"
+          - name: pickup
+            label: Offer free local pickup
+            type: boolean
+            default: false
+          - name: pickup_area
+            label: Pickup area
+            type: string
+            description: A rough area only, never a home address, e.g. "Burnaby, near Metrotown". Exact details get sorted by email.
           - name: button
             label: Button text
             type: string
