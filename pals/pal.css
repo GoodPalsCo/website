@@ -156,6 +156,7 @@ body.pal-page main { max-width: 1020px; }
   border: 1.8px solid var(--ink);
   border-radius: 7px 9px 6px 10px;
 }
+.covers .c-plus:last-child { padding-left: 0; margin-top: 8px !important; }
 .c-plus { padding-left: 30px; font-size: 0.9rem !important; opacity: 0.7; margin-top: 2px !important; }
 .c-next { font-size: 0.9rem !important; color: #7A45D6; font-weight: 700; margin-top: 8px !important; }
 
@@ -308,3 +309,88 @@ mark.todo { background: #FFF3A6; color: var(--ink); padding: 1px 4px; border-rad
 .pc-name small { font-size: 0.75em; font-weight: 700; }
 .pc-offer { font-family: var(--ui); font-weight: 600; font-size: 1rem; }
 .pc-price { font-family: var(--ui); font-weight: 800; font-size: 0.85rem; background: var(--citron); border: 1.5px solid var(--ink); border-radius: var(--wobble); padding: 1px 10px; align-self: flex-start; margin-top: 4px; transform: rotate(-2deg); }
+
+/* =========================================================
+   v5 hierarchy (Dec 3): match the homepage signup card.
+   One big Baloo heading, a quiet grey hint, soft lilac "sticker" boxes,
+   and only one bold line per block.
+   ========================================================= */
+.order h2 {
+  font-family: 'Baloo 2', sans-serif;
+  font-weight: 800;
+  font-size: 1.8rem;
+  line-height: 1.1;
+  margin: 0;
+}
+.order .starts {
+  font-family: var(--ui);
+  font-weight: 600;
+  font-size: 0.95rem !important;
+  color: #5a5a5a;
+  opacity: 1;
+  margin-top: 4px;
+}
+
+/* the line that matters: what your amount does, in a soft lilac sticker */
+.covers { margin-top: 14px; min-height: 0; }
+.c-now {
+  font-family: var(--ui);
+  font-weight: 700;
+  background: #EFE8FC;
+  border: 1.5px solid var(--ink);
+  border-radius: 22px 16px 24px 14px / 14px 24px 16px 22px;
+  padding: 10px 14px;
+  transform: rotate(-0.6deg);
+}
+.c-now .chk { margin-top: 2px; }
+/* the nudge and the note: quiet, so they don't compete */
+.c-next {
+  font-family: var(--ui);
+  font-weight: 600;
+  color: #5a5a5a;
+  margin-top: 10px !important;
+  padding-left: 2px;
+}
+.c-next b { color: #7A45D6; font-weight: 800; }
+.covers .c-plus:last-child {
+  font-family: var(--ui);
+  font-weight: 600;
+  font-size: 0.85rem !important;
+  color: #5a5a5a;
+  opacity: 1;
+  margin-top: 4px !important;
+  padding-left: 2px;
+}
+
+/* "How do you want it?" reads as a small heading, the choices as stickers */
+.delivery { margin-top: 18px; }
+.delivery legend {
+  font-family: 'Baloo 2', sans-serif;
+  font-weight: 800;
+  font-size: 1.15rem;
+  margin-bottom: 8px;
+}
+.delivery label span {
+  background: #EFE8FC;
+  font-weight: 700;
+  transition: transform 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+}
+.delivery label:nth-of-type(odd) span { transform: rotate(-1deg); }
+.delivery label:nth-of-type(even) span { transform: rotate(1deg); }
+.delivery label:hover span { transform: rotate(0deg) translateY(-2px); }
+.delivery input:checked + span { background: var(--lilac); box-shadow: 2px 2px 0 var(--ink); }
+.delivery label em { color: #5a5a5a; opacity: 1; font-weight: 600; }
+
+/* breakdown: light rows, one strong total */
+.breakdown { margin-top: 18px; }
+.b-row { font-weight: 600; }
+.b-row.main { font-weight: 700; }
+.b-row em { color: #5a5a5a; opacity: 1; }
+.b-row.sum { font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: 1.25rem; }
+
+/* how-it-works steps: quieter than the button above them */
+.steps li { font-weight: 600; color: #3a3a3a; }
+
+@media (prefers-reduced-motion: reduce) {
+  .c-now, .delivery label span { transform: none !important; }
+}

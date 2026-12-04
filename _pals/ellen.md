@@ -55,7 +55,9 @@ slider:
   start: 50
   max: 100
   step: 5
-  start_covers: A postcard-size portrait of your pet
+  you_get: A postcard-size portrait of your pet
+  start_covers: Her steroid and gabapentin medicines
+  covers_note: The whole amount goes to Nala. The portrait is our thank-you.
   milestones:
     - amount: 55
       covers: A round of fluids under her skin

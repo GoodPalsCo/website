@@ -118,7 +118,8 @@
   if (start) {
     html += '<section class="card order" id="order">';
     html += "<h2>" + esc(S.title || (pet ? "Order for " + pet : "Order")) + "</h2>";
-    html += '<p class="starts">Starts at ' + money(start) + "</p>";
+    // what the buyer gets, as a small line under the heading (the slider already shows the starting price)
+    if (String(S.you_get || "").trim()) html += '<p class="starts">' + txt(S.you_get) + "</p>";
     html += '<div class="amount-row"><span class="amount" id="amt">' + money(start) + '</span><span class="tier" id="tier"></span></div>';
     html += '<input type="range" id="slider" min="' + start + '" max="' + max + '" step="' + step + '" value="' + start + '" aria-label="Your amount in dollars">';
     html += '<div class="ends" aria-hidden="true"><span>' + money(start) + "</span><span>" + money(max) + "</span></div>";
@@ -196,20 +197,19 @@
       tierEl.innerHTML = t ? esc(t.name) + (t.full ? "<small>" + esc(t.full) + "</small>" : "") : "";
       tierEl.className = "tier" + (t ? " t" + tiers.indexOf(t) : "");
 
-      // what this amount covers: everything reached so far, newest first; plus a nudge to the next one
+      // What the WHOLE amount covers for the pet (what the buyer gets sits under the heading).
       var reached = levels.filter(function (l) { return v >= l.at && String(l.covers || "").trim(); });
       var next = null;
       for (var i = 0; i < levels.length; i++) if (levels[i].at > v) { next = levels[i]; break; }
+      var lower = function (x) { x = String(x); return x.trim().indexOf("\u270F\uFE0F") === 0 ? x : x.charAt(0).toLowerCase() + x.slice(1); };
+      var who = pet ? " to " + pet : "";
       var c = "";
       if (reached.length) {
-        var cur = reached[reached.length - 1], line = String(cur.covers);
-        if (reached.length > 1 && line.trim().indexOf("✏️") !== 0) line = "Covers " + line.charAt(0).toLowerCase() + line.slice(1);
-        c += '<p class="c-now"><span class="chk">✓</span><span>' + txt(line) + "</span></p>";
-        if (reached.length > 1 && String(S.start_covers || "").trim()) {
-          c += '<p class="c-plus">You still get: ' + txt(S.start_covers) + "</p>";
-        }
+        var cur = reached[reached.length - 1];
+        c += '<p class="c-now"><span class="chk">\u2713</span><span>Your ' + money(v) + esc(who) + " covers " + txt(lower(cur.covers)) + "</span></p>";
       }
-      if (next && String(next.covers || "").trim()) c += '<p class="c-next">At ' + money(next.at) + ": " + txt(next.covers) + "</p>";
+      if (next && String(next.covers || "").trim()) c += '<p class="c-next"><b>At ' + money(next.at) + "</b>, it would cover " + txt(lower(next.covers)) + "</p>";
+      if (String(S.covers_note || "").trim()) c += '<p class="c-plus">' + txt(S.covers_note) + "</p>";
       coversEl.innerHTML = c;
 
       var picked = document.querySelector('input[name="delivery"]:checked');
