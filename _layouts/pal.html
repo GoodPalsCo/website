@@ -14,13 +14,14 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Reenie+Beanie&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/style.css?v=46">
-  <link rel="stylesheet" href="/pals/pal.css?v=13">
+  <link rel="stylesheet" href="/pals/pal.css?v=16">
   <script>
     /* Filled in automatically from the Pages CMS form. Edit the profile in Pages CMS, not here. */
     window.PAL = {
       steps: {{ page.steps | jsonify }},
       galleryTitle: {{ page.gallery_title | jsonify }},
       slug: {{ page.slug | jsonify }},
+      progress: {{ page.progress | jsonify }},
       defaultFee: {{ site.pal_platform_fee | jsonify }},
       name: {{ page.title | jsonify }},
       pet: {{ page.pet | jsonify }},
@@ -43,6 +44,6 @@
 </head>
 <body class="pal-page">
   <main id="pal"></main>
-  <script src="/pals/pal.js?v=14"></script>
+  <script src="/pals/pal.js?v=16"></script>
 </body>
 </html>

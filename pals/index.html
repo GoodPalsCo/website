@@ -16,7 +16,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Reenie+Beanie&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/style.css?v=46">
-  <link rel="stylesheet" href="/pals/pal.css?v=13">
+  <link rel="stylesheet" href="/pals/pal.css?v=16">
 </head>
 <body class="pal-page">
   <main>
@@ -33,6 +33,11 @@
           <span class="pc-name">{% if pal.pet %}{{ pal.pet | escape }} <small>&amp; {{ pal.title | escape }}</small>{% else %}{{ pal.title | escape }}{% endif %}</span>
           {% if pal.offer %}<span class="pc-offer">{{ pal.offer | escape }}</span>{% endif %}
           {% if pal.slider.start %}<span class="pc-price">Starts at ${{ pal.slider.start }}</span>{% endif %}
+          {% assign r = pal.progress.raised | default: 0 | plus: 0 | round %}{% assign bl = pal.progress.bills | default: 0 | plus: 0 | round %}
+          {% if r > 0 and bl > 0 %}{% assign pct = r | times: 100.0 | divided_by: bl %}{% if pct > 100 %}{% assign pct = 100 %}{% endif %}{% if pct < 4 %}{% assign pct = 4 %}{% endif %}
+          {% assign rt = r | divided_by: 1000 %}{% assign rr = r | modulo: 1000 %}{% assign bt = bl | divided_by: 1000 %}{% assign br = bl | modulo: 1000 %}
+          <span class="pc-raised"><span class="pc-raised-text"><b>${% if rt > 0 %}{{ rt }},{% if rr < 100 %}0{% endif %}{% if rr < 10 %}0{% endif %}{{ rr }}{% else %}{{ r }}{% endif %}</b> raised of ${% if bt > 0 %}{{ bt }},{% if br < 100 %}0{% endif %}{% if br < 10 %}0{% endif %}{{ br }}{% else %}{{ bl }}{% endif %}</span><span class="raised-bar"><span style="width:{{ pct | round: 1 }}%"></span></span></span>
+          {% endif %}
         </span>
       </a>
       {% endfor %}

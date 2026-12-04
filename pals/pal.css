@@ -414,3 +414,30 @@ mark.todo { background: #FFF3A6; color: var(--ink); padding: 1px 4px; border-rad
 .gift input:focus-visible + span { outline: 2px solid var(--lilac-deep); outline-offset: 2px; }
 .gift-note { font-family: var(--ui); font-weight: 600; font-size: 0.88rem !important; color: #5a5a5a; margin-top: 8px !important; }
 @media (prefers-reduced-motion: reduce) { .gift span { transform: none !important; } }
+
+/* money-raised box: a small green sticker tucked onto the top-right corner of the order card */
+.order-col { position: relative; min-width: 0; display: flex; flex-direction: column; }
+.raised-box {
+  position: relative; z-index: 2;
+  align-self: flex-end;
+  max-width: calc(100% - 28px);
+  background: var(--citron);
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  box-shadow: 3px 3px 0 #9B6BE8;
+  padding: 8px 18px;
+  margin: 0 12px -18px 0;
+  transform: rotate(3deg);
+  text-align: left;
+}
+.raised-amt { font-family: var(--ui); font-weight: 700; font-size: 0.95rem; line-height: 1.25; margin: 0 !important; }
+.raised-amt b { font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: 1.25rem; }
+.raised-of { font-family: var(--ui); font-weight: 600; font-size: 0.78rem !important; color: #3a3a3a; margin: 1px 0 0 !important; }
+.order-col .order { padding-top: 34px !important; }
+@media (prefers-reduced-motion: reduce) { .raised-box { transform: none; } }
+
+/* money raised on the "Meet the pals" cards */
+.pc-raised { display: block; margin-top: 8px; }
+.pc-raised-text { display: block; font-family: var(--ui); font-weight: 600; font-size: 0.85rem; color: #5a5a5a; }
+.pc-raised-text b { color: var(--ink); font-weight: 800; }
+.pc-raised .raised-bar { display: block; height: 10px; margin-top: 4px; border-width: 1.5px; max-width: 260px; }

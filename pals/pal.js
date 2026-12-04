@@ -116,6 +116,17 @@
 
   /* ---------- order card ---------- */
   if (start) {
+    // money-raised box (progress.raised + progress.bills in the CMS): a green sticker on top of the order card.
+    // Hidden until "raised" has a number above 0.
+    var PR = P.progress || {};
+    var raised = parseFloat(PR.raised), bills = parseFloat(PR.bills);
+    html += '<div class="order-col">';
+    if (raised > 0) {
+      var fmtMoney = function (n) { return "$" + Math.round(n).toLocaleString("en-CA"); };
+      html += '<div class="raised-box"><p class="raised-amt"><b>' + fmtMoney(raised) + "</b> raised for " + esc(pet || P.name) + " so far</p>" +
+        (bills > 0 ? '<p class="raised-of">of ' + fmtMoney(bills) + " in vet bills" + (String(PR.updated || "").trim() ? " \u00b7 updated " + esc(PR.updated) : "") + "</p>" : "") +
+        "</div>";
+    }
     html += '<section class="card order" id="order">';
     html += "<h2>" + esc(S.title || (pet ? "Order for " + pet : "Order")) + "</h2>";
     // what the buyer gets, as a small line under the heading (the slider already shows the starting price)
@@ -142,6 +153,7 @@
       html += '<ol class="steps">' + steps.map(function (s) { return "<li>" + txt(s) + "</li>"; }).join("") + "</ol>";
     }
     html += "</section>";
+    html += "</div>"; // .order-col
   }
   html += "</div>"; // .pal-top
 
