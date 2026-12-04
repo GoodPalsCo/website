@@ -130,6 +130,11 @@
         '<label><input type="radio" name="delivery" value="pickup"><span>Pick it up <em>free' + (pickupArea ? " · " + esc(pickupArea) : "") + "</em></span></label>" +
         "</fieldset>";
     }
+    // optional gift switch (slider.gift: true). Adds &gift=yes to the order link and shows a short note.
+    if (S.gift) {
+      html += '<label class="gift"><input type="checkbox" id="giftBox"><span>\uD83C\uDF81 It\u2019s a gift</span></label>';
+      html += '<p class="gift-note" id="giftNote" hidden>' + txt(S.gift_note || "We\u2019ll email you a printable gift note to give on the day.") + "</p>";
+    }
     html += '<div class="breakdown" id="total" aria-live="polite"></div>';
     if (S.order_link) html += '<a class="order-btn" id="orderBtn" href="#">' + esc(S.button || "Order now") + "</a>";
     else html += '<span class="order-btn soon" aria-disabled="true">Orders open soon</span><p class="soon-note"><a href="/">Get updates</a> to hear the moment they open.</p>';
@@ -212,6 +217,9 @@
       if (String(S.covers_note || "").trim()) c += '<p class="c-plus">' + txt(S.covers_note) + "</p>";
       coversEl.innerHTML = c;
 
+      var giftBox = document.getElementById("giftBox"), isGift = !!(giftBox && giftBox.checked);
+      var giftNote = document.getElementById("giftNote");
+      if (giftNote) giftNote.hidden = !isGift;
       var picked = document.querySelector('input[name="delivery"]:checked');
       var delivery = canMail && canPickup ? (picked ? picked.value : "mail") : (canMail ? "mail" : (canPickup ? "pickup" : "none"));
       var gpFee = Math.round(v * feePct) / 100;
@@ -225,10 +233,11 @@
       totalEl.innerHTML = rows;
 
       if (btn) btn.href = S.order_link + (S.order_link.indexOf("?") > -1 ? "&" : "?") + "amount=" + v + "&delivery=" + delivery +
-        "&total=" + total.toFixed(2) + "&pal=" + encodeURIComponent(P.slug || P.name);
+        "&total=" + total.toFixed(2) + "&pal=" + encodeURIComponent(P.slug || P.name) + (isGift ? "&gift=yes" : "");
     };
     slider.addEventListener("input", update);
     [].forEach.call(document.querySelectorAll('input[name="delivery"]'), function (r) { r.addEventListener("change", update); });
+    if (document.getElementById("giftBox")) document.getElementById("giftBox").addEventListener("change", update);
     update();
   }
 

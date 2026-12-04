@@ -394,3 +394,23 @@ mark.todo { background: #FFF3A6; color: var(--ink); padding: 1px 4px; border-rad
 @media (prefers-reduced-motion: reduce) {
   .c-now, .delivery label span { transform: none !important; }
 }
+
+/* gift switch: a sticker you tick, like the homepage pills */
+.gift { display: inline-block; margin-top: 14px; cursor: pointer; }
+.gift input { position: absolute; opacity: 0; pointer-events: none; }
+.gift span {
+  display: inline-block;
+  font-family: var(--ui); font-weight: 700; font-size: 1rem; line-height: 1.3;
+  padding: 7px 16px;
+  background: #EFE8FC;
+  border: 1.5px solid var(--ink);
+  border-radius: 22px 16px 24px 14px / 14px 24px 16px 22px;
+  transform: rotate(-1.5deg);
+  transition: transform 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+}
+.gift:hover span { transform: rotate(0deg) translateY(-2px); }
+.gift input:checked + span { background: var(--lilac); box-shadow: 2px 2px 0 var(--ink); }
+.gift input:checked + span::after { content: " \2713"; font-weight: 800; }
+.gift input:focus-visible + span { outline: 2px solid var(--lilac-deep); outline-offset: 2px; }
+.gift-note { font-family: var(--ui); font-weight: 600; font-size: 0.88rem !important; color: #5a5a5a; margin-top: 8px !important; }
+@media (prefers-reduced-motion: reduce) { .gift span { transform: none !important; } }

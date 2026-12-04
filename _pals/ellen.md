@@ -72,6 +72,8 @@ slider:
   fee: 5
   fee_note: packaging, stamp & card fees
   pickup: true
+  gift: true
+  gift_note: We'll email you a printable gift note to give on the day, and you can send their pet's photo later.
   pickup_area: Burnaby, BC
   button: Order now
   order_link: ''
