@@ -65,7 +65,7 @@ slider:
   start: 50
   max: 120
   step: 5
-  you_get: A small original portrait of your pet, set in a 4×6 in mat
+  you_get: A tiny original portrait of your pet, set in a 4×6 in mat
   start_covers: Her eye drops
   covers_note: The whole amount goes to Nala. The portrait is our thank-you.
   milestones:
