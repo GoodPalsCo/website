@@ -41,7 +41,7 @@ cause:
   text: >-
     It started in August with atypical symptoms. It took two months and many vet
     bills to get answers: nasal lymphoma. Nala started treatment on November 18
-    and has a great chance at remission. A long journey ahead, but hopeful!
+    and has a great chance at remission. A journey ahead, but hopeful!
 why:
   title: Why I do this
   text: >-
