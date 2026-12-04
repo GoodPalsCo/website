@@ -58,7 +58,7 @@ steps:
   - Send a photo of your pet
   - Ellen paints your portrait
 progress:
-  raised: 300
+  raised: 0
   bills: 11302
 slider:
   title: Order a portrait
