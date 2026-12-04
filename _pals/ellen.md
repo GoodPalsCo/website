@@ -5,7 +5,7 @@ published: true
 hide_from_google: true
 note: painting for Nala
 offer: Custom pet portraits
-location: British Columbia
+location: Burnaby, BC
 photo: /images/pals/ellen/nala-hi.jpg
 photo_alt: Nala raising her paw to say hi
 intro: >-
@@ -86,6 +86,6 @@ slider:
   fee_note: packaging, stamp & card fees
   pickup: true
   pickup_area: Burnaby, BC
-  button: Order now
+  button: Order & support Nala
   order_link: https://tally.so/r/db9xqy
 ---
