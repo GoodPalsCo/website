@@ -162,6 +162,24 @@ content:
         list: { max: 4 }
         description: Shown under the order button, e.g. "Pick your amount", "Send a photo of your pet", "Sam paints your portrait".
 
+      # ---------- Money raised ----------
+      - name: progress
+        label: Money raised bar
+        type: object
+        fields:
+          - name: raised
+            label: Raised so far ($)
+            type: number
+            description: Total from your orders (Tally or Stripe). Leave empty or 0 to hide the bar.
+          - name: bills
+            label: Vet bills so far ($)
+            type: number
+            description: e.g. 11302
+          - name: updated
+            label: Last updated (optional)
+            type: string
+            description: e.g. Dec 4. Shows small under the bar.
+
       # ---------- The slider ----------
       - name: slider
         label: Order card & price slider
