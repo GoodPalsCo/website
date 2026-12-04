@@ -104,16 +104,19 @@
   html += '<h1><span class="nowrap"><span class="swash">' + esc(big) + "</span>" + SPARKS + "</span>" +
     (pet ? ' <span class="amp-human">&amp; ' + esc(P.name) + "</span>" : "") + "</h1>";
   if (P.offer) html += '<p class="offer">' + txt(P.offer) + (P.where ? ' <span class="where">' + esc(P.where) + "</span>" : "") + "</p>";
-  html += '</div><div class="intro-more">' + paras(P.intro);
+  html += "</div>";
+  // the intro paragraph and links now open the story card (one content box instead of two)
+  var leadHtml = String(P.intro || "").trim() ? '<div class="story-lead">' + paras(P.intro) + "</div>" : "";
   var ig = String(P.instagram || "").replace(/^@/, "").trim();
   var web = String(P.website || "").trim();
+  var linksHtml = "";
   if (ig || web) {
-    html += '<p class="intro-links">';
-    if (ig) html += '<a href="https://www.instagram.com/' + esc(ig) + '/" target="_blank" rel="noopener">@' + esc(ig) + "</a>";
-    if (web) html += '<a href="' + esc(/^https?:\/\//.test(web) ? web : "https://" + web) + '" target="_blank" rel="noopener">Website</a>';
-    html += "</p>";
+    linksHtml += '<p class="intro-links">';
+    if (ig) linksHtml += '<a href="https://www.instagram.com/' + esc(ig) + '/" target="_blank" rel="noopener">@' + esc(ig) + "</a>";
+    if (web) linksHtml += '<a href="' + esc(/^https?:\/\//.test(web) ? web : "https://" + web) + '" target="_blank" rel="noopener">Website</a>';
+    linksHtml += "</p>";
   }
-  html += "</div></section>";
+  html += "</section>";
 
   /* ---------- order card ---------- */
   if (start) {
@@ -156,6 +159,29 @@
     html += "</section>";
     html += "</div>"; // .order-col
   }
+  /* ---------- the story, in tabs ---------- */
+  var about = P.about || {}, ps = P.petStory || {}, cause = P.cause || {}, why = P.why || {};
+  var tabs = [];
+  if (filled(ps)) {
+    var pp = (ps.photos || []).slice(0, 3).map(function (s, k) { return framed(["c3", "c4", "c5"][k % 3], s, pet ? "Photo of " + pet : "", "small"); }).join("");
+    tabs.push({ id: "pet", label: ps.title || (pet ? "Meet " + pet : "Their pet"), body: paras(ps.text) + (pp ? '<div class="pet-row">' + pp + "</div>" : "") });
+  }
+  if (filled(about)) tabs.push({ id: "about", label: about.title || "About " + P.name, body: paras(about.text) });
+  if (filled(cause)) tabs.push({ id: "cause", label: cause.title || "What it's for", body: paras(cause.text) });
+  if (filled(why)) tabs.push({ id: "why", label: why.title || "Why I do this",
+    body: '<blockquote>' + paras(why.text) + "</blockquote>" + (why.signoff ? '<p class="signoff"><span>' + esc(why.signoff) + "</span></p>" : "") });
+  if (tabs.length || leadHtml || linksHtml) {
+    html += '<section class="card story">' + leadHtml + (tabs.length ? '<div class="tabs" role="tablist">' : "");
+    tabs.forEach(function (t, i) {
+      html += '<button type="button" role="tab" id="tab-' + t.id + '" aria-controls="panel-' + t.id + '" aria-selected="' + (i === 0) + '"' + (i ? ' tabindex="-1"' : "") + ">" + esc(t.label) + "</button>";
+    });
+    if (tabs.length) html += "</div>";
+    tabs.forEach(function (t, i) {
+      html += '<div class="panel" role="tabpanel" id="panel-' + t.id + '" aria-labelledby="tab-' + t.id + '"' + (i ? " hidden" : "") + ">" + t.body + "</div>";
+    });
+    html += linksHtml + "</section>";
+  }
+
   html += "</div>"; // .pal-top
 
   /* ---------- their work (hidden when empty) ---------- */
@@ -168,29 +194,6 @@
         (g.caption ? '<span class="w-cap">' + esc(g.caption) + "</span>" : "") + "</button>";
     });
     html += "</div></section>";
-  }
-
-  /* ---------- the story, in tabs ---------- */
-  var about = P.about || {}, ps = P.petStory || {}, cause = P.cause || {}, why = P.why || {};
-  var tabs = [];
-  if (filled(ps)) {
-    var pp = (ps.photos || []).slice(0, 3).map(function (s, k) { return framed(["c3", "c4", "c5"][k % 3], s, pet ? "Photo of " + pet : "", "small"); }).join("");
-    tabs.push({ id: "pet", label: ps.title || (pet ? "Meet " + pet : "Their pet"), body: paras(ps.text) + (pp ? '<div class="pet-row">' + pp + "</div>" : "") });
-  }
-  if (filled(about)) tabs.push({ id: "about", label: about.title || "About " + P.name, body: paras(about.text) });
-  if (filled(cause)) tabs.push({ id: "cause", label: cause.title || "What it's for", body: paras(cause.text) });
-  if (filled(why)) tabs.push({ id: "why", label: why.title || "Why I do this",
-    body: '<blockquote>' + paras(why.text) + "</blockquote>" + (why.signoff ? '<p class="signoff"><span>' + esc(why.signoff) + "</span></p>" : "") });
-  if (tabs.length) {
-    html += '<section class="card story"><div class="tabs" role="tablist">';
-    tabs.forEach(function (t, i) {
-      html += '<button type="button" role="tab" id="tab-' + t.id + '" aria-controls="panel-' + t.id + '" aria-selected="' + (i === 0) + '"' + (i ? ' tabindex="-1"' : "") + ">" + esc(t.label) + "</button>";
-    });
-    html += "</div>";
-    tabs.forEach(function (t, i) {
-      html += '<div class="panel" role="tabpanel" id="panel-' + t.id + '" aria-labelledby="tab-' + t.id + '"' + (i ? " hidden" : "") + ">" + t.body + "</div>";
-    });
-    html += "</section>";
   }
 
   html += '<p class="page-links"><a href="/pals/">Meet the pals</a> · <a href="/about.html">About us</a> · <a href="/faq.html">FAQ</a> · <a href="https://www.instagram.com/goodpals.ca/" target="_blank" rel="noopener">@goodpals.ca</a></p>';

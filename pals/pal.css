@@ -586,3 +586,27 @@ mark.todo { background: #FFF3A6; color: var(--ink); padding: 1px 4px; border-rad
 @media (prefers-reduced-motion: reduce) {
   .pal-page .order h2::before, .pal-page .b-row.sum::before, .pal-intro .note::before { transform: none; }
 }
+
+
+/* =========================================================
+   One content box (Dec 4): the intro paragraph and links moved into the
+   story card, and the story card moved up beside the order card.
+   Desktop: header + story on the left, order card on the right.
+   Phone: header, order card, story.
+   ========================================================= */
+.pal-top { grid-template-rows: auto 1fr; }
+.pal-top > .pal-intro { grid-column: 1; grid-row: 1; }
+.pal-top > .order-col { grid-column: 2; grid-row: 1 / span 2; }
+.pal-top > .story { grid-column: 1; grid-row: 2; align-self: start; max-width: none; margin: 4px 0 0 !important; }
+@media (min-width: 861px) {
+  .pal-intro { align-items: center; }
+  .pal-intro .pet-photo.main { grid-row: auto; }
+}
+@media (max-width: 860px) {
+  .pal-top > .pal-intro, .pal-top > .order-col, .pal-top > .story { grid-column: auto; grid-row: auto; }
+  .pal-top > .story { margin-top: 18px !important; }
+}
+.story-lead { margin: 2px 0 16px; padding-bottom: 14px; border-bottom: 2px dashed var(--doodle-soft, #D8C9F7); }
+.story-lead p { font-size: 1.08rem !important; line-height: 1.55 !important; }
+.story .intro-links { margin-top: 16px; }
+.pal-top > .story .pet-row .pet-photo { max-width: 160px; }
