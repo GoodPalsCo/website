@@ -185,10 +185,18 @@ content:
             label: Slider moves in steps of ($)
             type: number
             default: 5
-          - name: start_covers
-            label: What the starting price gets you
+          - name: you_get
+            label: What the buyer gets
             type: string
-            description: e.g. "One hour of paint time on a postcard-size portrait of your pet"
+            description: The item or service, same at every amount. e.g. "A postcard-size portrait of your pet"
+          - name: start_covers
+            label: What the starting price covers for the pet
+            type: string
+            description: A real cost the whole starting amount pays for. e.g. "Her eye drops". Shown as "Your $50 to Nala covers her eye drops"
+          - name: covers_note
+            label: Small note under the slider (optional)
+            type: string
+            description: e.g. "The whole amount goes to Nala. The portrait is our thank-you."
           - name: milestones
             label: What higher amounts also cover
             type: object
@@ -201,9 +209,17 @@ content:
                 label: At ($)
                 type: number
               - name: covers
-                label: Also covers
+                label: What this whole amount covers
                 type: string
-                description: e.g. "A week of meds"
+                description: A real cost about equal to this amount. e.g. "A blood draw at her specialist"
+          - name: gift
+            label: Offer a gift option
+            type: boolean
+            description: Shows an "It's a gift" switch on the order card
+          - name: gift_note
+            label: Gift note (shown when the gift switch is on)
+            type: string
+            description: e.g. "We'll email you a printable gift note to give on the day."
           - name: top_pal_from
             label: '"Top pal" badge from ($)'
             type: number
