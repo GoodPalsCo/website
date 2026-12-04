@@ -446,3 +446,143 @@ mark.todo { background: #FFF3A6; color: var(--ink); padding: 1px 4px; border-rad
 .f-cloud .pp-frame { overflow: visible; }
 .pet-photo.main.f-cloud { margin: -6px -8px -4px; transform: rotate(-1.5deg); }
 .pc-photo { width: 112px; }
+
+
+/* =========================================================
+   Soft doodle look (Dec 4). Ellen: "I like how soft the outlines look,
+   more of a doodle way. It just looks friendlier altogether."
+   Crayon-purple wobbly outlines instead of hard ink lines, crayon
+   highlights behind key words, washi tape on photos, doodle arrows.
+   Filters #gp-wobble and #gp-crayon live in the page (layout + index).
+   Only pseudo-elements and shapes get filtered, never text.
+   ========================================================= */
+:root { --doodle: #A47BEF; --doodle-soft: #D8C9F7; --doodle-shape: 26px 20px 28px 22px / 22px 28px 20px 26px; }
+
+/* cards: no ink border, a wobbly purple crayon outline + a crayon citron shadow */
+.pal-page .card { background: transparent; border: 0; box-shadow: none; isolation: isolate; }
+.pal-page .card::before {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background: #FFFDF9;
+  border: 2.5px solid var(--doodle);
+  border-radius: var(--doodle-shape);
+  filter: url(#gp-wobble);
+  pointer-events: none;
+}
+.pal-page .card::after {
+  content: ""; position: absolute; inset: 0; z-index: -2;
+  background: var(--citron);
+  border-radius: var(--doodle-shape);
+  transform: translate(9px, 10px);
+  filter: url(#gp-crayon);
+  pointer-events: none;
+}
+.pal-page .pal-card:hover { box-shadow: none; }
+.pal-page .pal-card:hover::after { transform: translate(11px, 12px); }
+
+/* crayon highlight behind the order card heading */
+.pal-page .order h2 { position: relative; z-index: 0; display: inline-block; padding: 2px 12px 0; margin-left: -8px; }
+.pal-page .order h2::before {
+  content: ""; position: absolute; inset: 14% -6px 0 -6px; z-index: -1;
+  background: var(--doodle-soft);
+  border-radius: 14px 20px 12px 18px;
+  transform: rotate(-1.4deg);
+  filter: url(#gp-crayon);
+}
+
+/* lime highlighter behind the handwritten note ("painting for Nala") */
+.pal-intro .note { position: relative; z-index: 0; display: inline-block; padding: 0 10px; }
+.pal-intro .note::before {
+  content: ""; position: absolute; inset: 22% -4px 8% -4px; z-index: -1;
+  background: var(--citron);
+  border-radius: 10px 16px 12px 18px;
+  transform: rotate(-2deg);
+  filter: url(#gp-crayon);
+  opacity: 0.85;
+}
+
+/* a crayon squiggle under "& Ellen" */
+.amp-human { position: relative; }
+.amp-human::after {
+  content: ""; position: absolute; left: 18%; right: -2px; bottom: -7px; height: 9px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 12' preserveAspectRatio='none'%3E%3Cpath d='M2 8 C 28 2, 52 11, 78 5 S 112 4, 118 6' fill='none' stroke='%239B6BE8' stroke-width='3.2' stroke-linecap='round'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+  filter: url(#gp-crayon);
+}
+
+/* washi tape on the pet photos */
+.pal-page .pet-photo { position: relative; }
+.pal-page .pet-photo.main::before,
+.pal-page .pet-row .pet-photo::before {
+  content: ""; position: absolute; z-index: 3; top: 2%; left: 50%;
+  width: 34%; height: 11%; min-height: 16px;
+  transform: translateX(-50%) rotate(-4deg);
+  background: repeating-linear-gradient(-45deg, rgba(201,182,244,.92) 0 6px, rgba(180,152,240,.92) 6px 12px);
+  border-radius: 3px;
+  filter: url(#gp-wobble);
+  pointer-events: none;
+}
+.pal-page .pet-row .pet-photo:nth-child(2)::before { transform: translateX(-50%) rotate(3deg); background: repeating-linear-gradient(-45deg, rgba(217,231,74,.9) 0 6px, rgba(200,214,60,.9) 6px 12px); }
+.pal-page .pet-row .pet-photo { margin-top: 10px; }
+
+/* small parts: soft purple outlines instead of ink, soft lilac shadows */
+.pal-page .tier { border: 2px solid var(--doodle); }
+.pal-page #slider { border: 2px solid var(--doodle); }
+.pal-page #slider::-webkit-slider-thumb { border-color: #fff; box-shadow: 0 0 0 2px var(--doodle), 2px 3px 0 var(--doodle-soft); }
+.pal-page #slider::-moz-range-thumb { border-color: #fff; box-shadow: 0 0 0 2px var(--doodle), 2px 3px 0 var(--doodle-soft); }
+.pal-page .c-now { border: 2px solid var(--doodle-soft); background: #F4EEFD; }
+.pal-page .c-now .chk { border: 1.8px solid var(--doodle); border-radius: 50%; }
+.pal-page .delivery label span,
+.pal-page .gift span { border: 2px solid var(--doodle-soft); background: #fff; }
+.pal-page .delivery input:checked + span,
+.pal-page .gift input:checked + span { background: var(--lilac); border-color: var(--doodle); box-shadow: 2px 3px 0 var(--doodle-soft); }
+.pal-page .breakdown { border-top: 2px dashed var(--doodle-soft); }
+.pal-page .b-row.sum { position: relative; z-index: 0; border-top: 0; margin-top: 8px; padding: 6px 4px 4px; }
+.pal-page .b-row.sum::before {
+  content: ""; position: absolute; inset: 0 -10px; z-index: -1;
+  background: var(--citron);
+  border-radius: 10px 16px 12px 18px;
+  transform: rotate(-0.8deg);
+  filter: url(#gp-crayon);
+}
+.pal-page .raised-box { border: 2px solid var(--doodle); box-shadow: 3px 4px 0 var(--doodle-soft); }
+.pal-page .pc-price { border: 1.5px solid var(--doodle); }
+
+/* the order button: a purple crayon pill with doodle sparks either side */
+.pal-page .order-btn {
+  position: relative;
+  background: #9B6BE8;
+  color: #fff;
+  margin: 18px 26px 0;
+  border-radius: 999px;
+  box-shadow: 0 4px 0 #7f4fd6;
+}
+.pal-page .order-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 0 #7f4fd6; }
+.pal-page .order-btn::before,
+.pal-page .order-btn::after {
+  content: ""; position: absolute; top: 50%; width: 22px; height: 26px; margin-top: -13px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 26' fill='none' stroke='%23E64B3B' stroke-width='2.6' stroke-linecap='round'%3E%3Cpath d='M18 4 L9 9'/%3E%3Cpath d='M19 13 L6 13'/%3E%3Cpath d='M18 22 L9 17'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+.pal-page .order-btn::before { left: -28px; }
+.pal-page .order-btn::after { right: -28px; transform: scaleX(-1); }
+.pal-page .order-btn.soon { background: #fff; color: var(--ink); border: 2px dashed var(--doodle); box-shadow: none; }
+.pal-page .soon-note a { color: #7A45D6; }
+
+/* steps: soft circles joined by little doodle arrows */
+.pal-page .steps li { position: relative; }
+.pal-page .steps li::before { background: #fff; border: 2px solid var(--doodle); }
+.pal-page .steps li:not(:last-child)::after {
+  content: ""; position: absolute; top: 9px; right: -16px; width: 22px; height: 10px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 10' fill='none' stroke='%231E1E1E' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1 5.5 C 7 4, 13 6, 20 5'/%3E%3Cpath d='M16 1.5 L20.5 5 L16 8.5'/%3E%3C/svg%3E") center / contain no-repeat;
+  opacity: 0.7;
+}
+
+/* story tabs: soft outlined pills, the open one in citron */
+.pal-page .tabs button { border: 2px solid var(--doodle-soft); background: #fff; box-shadow: none; }
+.pal-page .tabs button[aria-selected="true"] { background: var(--citron); border-color: var(--doodle); }
+
+/* lightbox matches */
+.pal-page .lightbox figure { border: 2.5px solid var(--doodle); box-shadow: 7px 8px 0 var(--citron); }
+.pal-page .lb-close, .pal-page .lb-nav { border: 2px solid var(--doodle); }
+
+@media (prefers-reduced-motion: reduce) {
+  .pal-page .order h2::before, .pal-page .b-row.sum::before, .pal-intro .note::before { transform: none; }
+}

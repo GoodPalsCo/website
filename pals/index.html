@@ -16,9 +16,14 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Reenie+Beanie&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/style.css?v=46">
-  <link rel="stylesheet" href="/pals/pal.css?v=17">
+  <link rel="stylesheet" href="/pals/pal.css?v=18">
 </head>
 <body class="pal-page">
+<svg class="gp-filters" width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <filter id="gp-wobble" x="-4%" y="-4%" width="108%" height="108%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="5" xChannelSelector="R" yChannelSelector="G"/></filter>
+  <filter id="gp-crayon" x="-4%" y="-6%" width="108%" height="112%"><feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" seed="9" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="6" xChannelSelector="R" yChannelSelector="G" result="d"/><feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="1" seed="2" result="g"/><feColorMatrix in="g" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -2.2 1.9" result="ga"/><feComposite in="d" in2="ga" operator="in"/></filter>
+</svg>
+
   <main>
     <a href="/" class="logo-link"><img class="logo" src="/logo.png" alt="Good Pals &amp; Co."></a>
     <p class="note">say hi to the pals</p>
