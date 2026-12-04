@@ -610,3 +610,27 @@ mark.todo { background: #FFF3A6; color: var(--ink); padding: 1px 4px; border-rad
 .story-lead p { font-size: 1.08rem !important; line-height: 1.55 !important; }
 .story .intro-links { margin-top: 16px; }
 .pal-top > .story .pet-row .pet-photo { max-width: 160px; }
+
+/* "painting for Nala" in Reenie Beanie (Dec 4). The general ".pal-page p" UI-font rule was winning over ".note". */
+.pal-page p.note { font-family: 'Reenie Beanie', cursive; font-weight: 400; font-size: 2.3rem; line-height: 1; letter-spacing: 0.01em; }
+@media (max-width: 860px) { .pal-page p.note { font-size: 2rem; } }
+
+/* Doodle frames (Dec 4, 4:10 pm): Ellen's five portrait crayon frames replace the clouds.
+   They bring their own tape, hearts and paws, so the extra washi tape stays only on the main photo. */
+.pal-page .pet-row .pet-photo::before { content: none; }
+.pet-photo.main.f-doodle { margin: -10px -6px -6px; transform: rotate(-1.5deg); }
+.pal-page .pet-photo.main.f-doodle::before { top: -1%; width: 30%; }
+.pc-photo { width: 92px; }
+.pal-top > .story .pet-row .pet-photo { max-width: 150px; }
+
+/* Money sticker with more room (Dec 4, 4:12 pm): it sits higher, overlaps the card less,
+   and has more space inside and below it so the card heading isn't crammed. */
+.raised-box {
+  margin: -14px 14px -6px 0;
+  padding: 10px 22px 11px;
+  transform: rotate(2.5deg);
+}
+.raised-amt { line-height: 1.3; }
+.raised-of { margin-top: 3px !important; }
+.order-col .order { padding-top: 40px !important; }
+@media (max-width: 860px) { .raised-box { margin: -6px 10px -6px 0; } }
