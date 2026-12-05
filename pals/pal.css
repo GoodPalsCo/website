@@ -680,3 +680,10 @@ body.pal-page main { position: relative; }
   .dd-story-tl { width: 60px; top: -46px; left: -10px; }
   .dd-story-br { width: 80px; right: 16px; bottom: -28px; }
 }
+
+/* phones: calmer top (Dec 4). Ellen: "on mobile the top part is just a little overwhelming".
+   No doodles beside the logo or the intro; a smaller, softer scribble in the corner. */
+@media (max-width: 600px) {
+  .dd-logo-l, .dd-logo-r, .dd-intro { display: none; }
+  .dd-scrib-l { width: 220px; top: -34px; left: -110px; opacity: .6; }
+}
