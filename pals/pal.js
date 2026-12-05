@@ -69,6 +69,7 @@
     .map(function (m) { return { at: +m.amount, covers: m.covers }; })
     .sort(function (a, b) { return a.at - b.at; });
   var levels = [{ at: start, covers: S.start_covers }].concat(miles);
+  var CUSTOM_MAX = 1000; // highest amount someone can type in the custom box (keep in step with the Tally order form)
   var tiers = [
     { name: "Pal", from: start },
     { name: "Top pal", from: +S.top_pal_from || 0 },
@@ -148,6 +149,13 @@
     html += '<div class="amount-row"><span class="amount" id="amt">' + money(start) + '</span><span class="tier" id="tier"></span></div>';
     html += '<input type="range" id="slider" min="' + start + '" max="' + max + '" step="' + step + '" value="' + start + '" aria-label="Your amount in dollars">';
     html += '<div class="ends" aria-hidden="true"><span>' + money(start) + "</span><span>" + money(max) + "</span></div>";
+    // optional "type your own amount" (slider.custom_amount: true). Whole dollars, from the starting price up to CUSTOM_MAX.
+    if (S.custom_amount) {
+      html += '<div class="custom-amt"><button type="button" class="custom-toggle" id="customToggle" aria-expanded="false" aria-controls="customField">Or type your own amount</button>' +
+        '<div class="custom-field" id="customField" hidden><label for="customAmt">Your amount</label>' +
+        '<span class="custom-input"><span aria-hidden="true">$</span><input type="number" id="customAmt" inputmode="numeric" min="' + start + '" max="' + CUSTOM_MAX + '" step="1" placeholder="' + start + '"></span>' +
+        '<small id="customHint">From ' + money(start) + "</small></div></div>";
+    }
     html += '<div class="covers" id="covers" aria-live="polite"></div>';
     if (canMail && canPickup) {
       html += '<fieldset class="delivery"><legend>How do you want it?</legend>' +
@@ -217,9 +225,11 @@
     var amtEl = document.getElementById("amt"), tierEl = document.getElementById("tier");
     var coversEl = document.getElementById("covers"), totalEl = document.getElementById("total");
     var btn = document.getElementById("orderBtn");
+    var customV = null; // a typed amount, when the custom box is used
     var update = function () {
-      var v = +slider.value;
-      slider.style.setProperty("--pct", ((v - start) / (max - start) * 100) + "%");
+      var v = customV !== null ? customV : +slider.value;
+      var sv = Math.min(Math.max(v, start), max);
+      slider.style.setProperty("--pct", ((sv - start) / (max - start) * 100) + "%");
       amtEl.textContent = money(v);
       slider.setAttribute("aria-valuetext", money(v));
 
@@ -261,7 +271,28 @@
       if (btn) btn.href = S.order_link + (S.order_link.indexOf("?") > -1 ? "&" : "?") + "amount=" + v + "&delivery=" + delivery +
         "&total=" + total.toFixed(2) + "&pal=" + encodeURIComponent(P.slug || P.name) + (isGift ? "&gift=yes" : "");
     };
-    slider.addEventListener("input", update);
+    slider.addEventListener("input", function () {
+      if (customV !== null) { customV = null; var ci = document.getElementById("customAmt"); if (ci) { ci.value = ""; ci.removeAttribute("aria-invalid"); } }
+      update();
+    });
+    var cToggle = document.getElementById("customToggle"), cField = document.getElementById("customField"), cInput = document.getElementById("customAmt"), cHint = document.getElementById("customHint");
+    if (cToggle && cField && cInput) {
+      cToggle.addEventListener("click", function () {
+        var open = cField.hidden;
+        cField.hidden = !open;
+        cToggle.setAttribute("aria-expanded", open);
+        if (open) cInput.focus();
+        else { cInput.value = ""; customV = null; update(); }
+      });
+      cInput.addEventListener("input", function () {
+        var n = Math.round(parseFloat(cInput.value));
+        if (!cInput.value.trim() || isNaN(n)) { customV = null; cInput.removeAttribute("aria-invalid"); cHint.textContent = "From " + money(start); }
+        else if (n < start) { customV = null; slider.value = start; cInput.setAttribute("aria-invalid", "true"); cHint.textContent = "The smallest amount is " + money(start); }
+        else if (n > CUSTOM_MAX) { customV = null; slider.value = max; cInput.setAttribute("aria-invalid", "true"); cHint.textContent = "Up to " + money(CUSTOM_MAX) + " here. For more, email hello@goodpals.ca"; }
+        else { customV = n; cInput.removeAttribute("aria-invalid"); cHint.textContent = "From " + money(start); slider.value = Math.min(Math.max(n, start), max); }
+        update();
+      });
+    }
     [].forEach.call(document.querySelectorAll('input[name="delivery"]'), function (r) { r.addEventListener("change", update); });
     if (document.getElementById("giftBox")) document.getElementById("giftBox").addEventListener("change", update);
     update();

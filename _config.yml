@@ -10,7 +10,9 @@ pal_platform_fee: 10
 collections:
   pals:
     output: true
-    permalink: /pals/:name/
+    # Page address: the profile's "Page address" field (slug), e.g. nala-1 → /pals/nala-1/.
+    # Empty = made from the file name (e.g. ellen.md → /pals/ellen/).
+    permalink: /pals/:title/
 
 defaults:
   - scope:

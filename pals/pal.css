@@ -687,3 +687,18 @@ body.pal-page main { position: relative; }
   .dd-logo-l, .dd-logo-r, .dd-intro { display: none; }
   .dd-scrib-l { width: 220px; top: -34px; left: -110px; opacity: .6; }
 }
+
+
+/* ---------- "type your own amount" (slider.custom_amount, Dec 4) ---------- */
+.custom-amt { margin: 8px 0 2px; text-align: left; }
+.pal-page .custom-toggle { font: inherit; font-family: var(--ui); font-weight: 800; font-size: 0.9rem; color: #8438C0; background: none; border: 0; padding: 8px 0; cursor: pointer; text-decoration: underline; text-decoration-style: wavy; text-decoration-color: #C9B6F4; text-underline-offset: 4px; }
+.pal-page .custom-toggle[aria-expanded="true"] { color: var(--ink, #1e1e1e); }
+.custom-field { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin-top: 4px; }
+.custom-field[hidden] { display: none; }
+.custom-field label { font-family: var(--ui); font-weight: 800; font-size: 0.95rem; }
+.custom-input { display: inline-flex; align-items: center; gap: 4px; background: #fff; border: 2.5px solid #C9B6F4; border-radius: 16px 13px 17px 12px; padding: 4px 12px; font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: 1.3rem; }
+.custom-input:focus-within { border-color: #9B6BE8; }
+.custom-input input { font: inherit; width: 5.5ch; border: 0; outline: 0; background: transparent; padding: 4px 0; color: inherit; -moz-appearance: textfield; }
+.custom-input input::-webkit-outer-spin-button, .custom-input input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+.custom-input:has(input[aria-invalid="true"]) { border-color: #E64B3B; }
+.custom-field small { flex-basis: 100%; font-family: var(--ui); font-weight: 700; font-size: 0.8rem; color: #474442; }

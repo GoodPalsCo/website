@@ -3,10 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>{% if page.pet %}{{ page.pet }} &amp; {% endif %}{{ page.title }} | Good Pals &amp; Co.</title>
+  {% comment %} Page / link-preview title: the handwritten note with a capital first letter ("Painting for Nala"); without a note, "Nala & Ellen". {% endcomment %}
+  {% assign gp_note = page.note | strip %}
+  {% if gp_note != "" %}{% capture gp_title %}{{ gp_note | slice: 0 | upcase }}{{ gp_note | slice: 1, 300 }}{% endcapture %}{% else %}{% capture gp_title %}{% if page.pet %}{{ page.pet }} &amp; {% endif %}{{ page.title }}{% endcapture %}{% endif %}
+  <title>{{ gp_title }} | Good Pals &amp; Co.</title>
   <meta name="description" content="{{ page.offer }}{% if page.pet %} by {{ page.title }}, for {{ page.pet }}{% endif %}.">
   {% if page.hide_from_google %}<meta name="robots" content="noindex">{% endif %}
-  <meta property="og:title" content="{% if page.pet %}{{ page.pet }} &amp; {% endif %}{{ page.title }} | Good Pals &amp; Co.">
+  <meta property="og:title" content="{{ gp_title }}">
+  <meta property="og:site_name" content="Good Pals &amp; Co.">
   {% if page.photo %}<meta property="og:image" content="{{ page.photo | absolute_url }}">{% endif %}
 
   <link rel="icon" href="/favicon.ico">
@@ -14,7 +18,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Reenie+Beanie&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/style.css?v=46">
-  <link rel="stylesheet" href="/pals/pal.css?v=25">
+  <link rel="stylesheet" href="/pals/pal.css?v=26">
   <script>
     /* Filled in automatically from the Pages CMS form. Edit the profile in Pages CMS, not here. */
     window.PAL = {
@@ -49,6 +53,6 @@
 </svg>
 
   <main id="pal"></main>
-  <script src="/pals/pal.js?v=25"></script>
+  <script src="/pals/pal.js?v=26"></script>
 </body>
 </html>
