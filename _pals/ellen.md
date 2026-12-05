@@ -89,13 +89,13 @@ slider:
       covers: 12 of her chemo tablets
     - amount: 90
       covers: Two rounds of her steroid and pain-relief liquids
-    - amount: 94
-      covers: The ultrasound-guided urine test from her chemo check-up
+    - amount: 95
+      covers: Most of a full blood count
     - amount: 105
       covers: A full blood count to see how she's handling chemo
-    - amount: 109
+    - amount: 110
       covers: A full round of fluids under her skin
-    - amount: 113
+    - amount: 115
       covers: A tenth of the lab test that confirmed her lymphoma
   gift: true
   gift_note: >-
