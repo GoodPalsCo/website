@@ -28,7 +28,11 @@ content:
         label: Their name
         type: string
         required: true
-        description: First name is enough. The page address is made from this (e.g. Sam → goodpals.ca/pals/sam/).
+        description: First name is enough.
+      - name: slug
+        label: Page address
+        type: string
+        description: The end of the page link, in lowercase with dashes, e.g. nala-1 → goodpals.ca/pals/nala-1/. Pet's name + their pal number. Leave empty to use the file name.
       - name: pet
         label: Pet's name
         type: string
@@ -203,6 +207,11 @@ content:
             label: Slider moves in steps of ($)
             type: number
             default: 5
+          - name: custom_amount
+            label: Let buyers type their own amount
+            type: boolean
+            default: false
+            description: Adds "Or type your own amount" under the slider. Any whole dollar amount from the starting price up to $1,000.
           - name: you_get
             label: What the buyer gets
             type: string
