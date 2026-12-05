@@ -88,7 +88,17 @@
     return g && g.image ? { src: g.image, caption: g.caption || "" } : null;
   }).filter(Boolean);
 
+  // Ellen's crayon doodles (cut from the home page background), scattered around the page. Decoration only.
+  var DD = "/images/pals/doodles/";
+  function dd(n, c) { return '<img class="dd ' + c + '" src="' + DD + n + '.png?v=1" alt="" aria-hidden="true">'; }
   var html = "";
+
+  html += '<div class="pal-doodles" aria-hidden="true">' +
+    dd("scribble-lilac", "dd-scrib-l") +
+    dd("heart-small-red", "dd-logo-l") + dd("star-purple", "dd-logo-r") +
+    dd("sparks-ink-b", "dd-wide dd-w1") + dd("heart-purple", "dd-wide dd-w2") + dd("paw-ink-b", "dd-wide dd-w3") +
+    dd("sparks-citron", "dd-wide dd-w4") + dd("star-ink", "dd-wide dd-w5") +
+    "</div>";
 
   /* ---------- top bar ---------- */
   html += '<a href="/" class="logo-link"><img class="logo" src="/logo.png" alt="Good Pals &amp; Co."></a>';
@@ -116,7 +126,7 @@
     if (web) linksHtml += '<a href="' + esc(/^https?:\/\//.test(web) ? web : "https://" + web) + '" target="_blank" rel="noopener">Website</a>';
     linksHtml += "</p>";
   }
-  html += "</section>";
+  html += dd("paw-ink", "dd-intro") + "</section>";
 
   /* ---------- order card ---------- */
   if (start) {
@@ -157,7 +167,7 @@
       html += '<ol class="steps">' + steps.map(function (s) { return "<li>" + txt(s) + "</li>"; }).join("") + "</ol>";
     }
     html += "</section>";
-    html += "</div>"; // .order-col
+    html += dd("heart-red", "dd-order") + "</div>"; // .order-col
   }
   /* ---------- the story, in tabs ---------- */
   var about = P.about || {}, ps = P.petStory || {}, cause = P.cause || {}, why = P.why || {};
@@ -171,7 +181,7 @@
   if (filled(why)) tabs.push({ id: "why", label: why.title || "Why I do this",
     body: '<blockquote>' + paras(why.text) + "</blockquote>" + (why.signoff ? '<p class="signoff"><span>' + esc(why.signoff) + "</span></p>" : "") });
   if (tabs.length || leadHtml || linksHtml) {
-    html += '<section class="card story">' + leadHtml + (tabs.length ? '<div class="tabs" role="tablist">' : "");
+    html += '<section class="card story">' + dd("flower-purple", "dd-story-tl") + dd("fish", "dd-story-br") + leadHtml + (tabs.length ? '<div class="tabs" role="tablist">' : "");
     tabs.forEach(function (t, i) {
       html += '<button type="button" role="tab" id="tab-' + t.id + '" aria-controls="panel-' + t.id + '" aria-selected="' + (i === 0) + '"' + (i ? ' tabindex="-1"' : "") + ">" + esc(t.label) + "</button>";
     });

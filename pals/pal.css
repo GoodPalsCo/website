@@ -634,3 +634,49 @@ mark.todo { background: #FFF3A6; color: var(--ink); padding: 1px 4px; border-rad
 .raised-of { margin-top: 3px !important; }
 .order-col .order { padding-top: 40px !important; }
 @media (max-width: 860px) { .raised-box { margin: -6px 10px -6px 0; } }
+
+
+/* ---------- Ellen's crayon doodles around the page (Dec 4) ----------
+   Cut from her home page background (bg-home.jpg). Page-level ones sit behind everything;
+   the small "sticker" ones hang off the corners of the photo area and the cards.
+   The dd-wide ones only show when there is room beside the content (1300px+). */
+body.pal-page { overflow-x: clip; }
+body.pal-page main { position: relative; }
+.pal-doodles { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+.pal-page img.dd { position: absolute; height: auto; max-width: none; margin: 0; pointer-events: none; user-select: none; -webkit-user-drag: none; }
+.dd-scrib-l { width: 460px; top: -70px; left: -250px; transform: rotate(-5deg); opacity: .95; }
+.dd-logo-l { width: 46px; top: 34px; left: calc(50% - 150px); transform: rotate(-14deg); }
+.dd-logo-r { width: 50px; top: 14px; left: calc(50% + 104px); transform: rotate(12deg); }
+.dd-wide { display: none; }
+@media (min-width: 1300px) {
+  .dd-wide { display: block; }
+  .dd-w1 { width: 58px; top: 150px; right: -120px; transform: rotate(8deg); }
+  .dd-w2 { width: 96px; top: 400px; left: -150px; transform: rotate(-10deg); }
+  .dd-w3 { width: 78px; top: 380px; right: -140px; transform: rotate(16deg); }
+  .dd-w4 { width: 54px; top: 760px; left: -120px; transform: rotate(-6deg); }
+  .dd-w5 { width: 92px; top: 880px; right: -150px; transform: rotate(10deg); }
+}
+.pal-intro { position: relative; }
+.dd-intro { width: 58px; right: 4%; bottom: -30px; transform: rotate(16deg); }
+.pal-page .card.story { position: relative; }
+.pal-page .card.story > .dd { z-index: 2; }
+.dd-story-tl { width: 78px; top: -60px; left: -30px; transform: rotate(-12deg); }
+.dd-story-br { width: 112px; right: 28px; bottom: -24px; transform: rotate(-6deg); }
+.order-col > .dd-order { width: 64px; right: -26px; bottom: -44px; transform: rotate(12deg); z-index: 2; }
+@media (max-width: 1300px) {
+  .dd-scrib-l { left: -130px; top: -50px; }
+  .dd-story-tl { left: -6px; }
+  .order-col > .dd-order { right: -6px; }
+}
+@media (max-width: 860px) {
+  .dd-scrib-l { width: 320px; top: -40px; left: -150px; }
+  .dd-story-br { width: 92px; }
+  .order-col > .dd-order { display: none; }
+}
+@media (max-width: 600px) {
+  .dd-logo-l { width: 36px; left: calc(50% - 100px); top: 26px; }
+  .dd-logo-r { width: 40px; left: calc(50% + 66px); top: 8px; }
+  .dd-intro { width: 44px; bottom: -18px; right: 2%; }
+  .dd-story-tl { width: 60px; top: -46px; left: -10px; }
+  .dd-story-br { width: 80px; right: 16px; bottom: -28px; }
+}
