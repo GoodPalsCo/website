@@ -77,6 +77,26 @@ slider:
       covers: Most of a day stay at the hospital
     - amount: 120
       covers: A course of her chemo tablets
+    - amount: 60
+      covers: 9 cans of her recovery food
+    - amount: 65
+      covers: A quarter of her blood clotting test
+    - amount: 70
+      covers: A quarter of her emergency vet visit
+    - amount: 75
+      covers: A third of her oncology check-up
+    - amount: 80
+      covers: 12 of her chemo tablets
+    - amount: 90
+      covers: Two rounds of her steroid and pain-relief liquids
+    - amount: 94
+      covers: The ultrasound-guided urine test from her chemo check-up
+    - amount: 105
+      covers: A full blood count to see how she's handling chemo
+    - amount: 109
+      covers: A full round of fluids under her skin
+    - amount: 113
+      covers: A tenth of the lab test that confirmed her lymphoma
   gift: true
   gift_note: >-
     We'll email you a printable gift note to give on the day, and you can send
