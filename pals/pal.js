@@ -230,7 +230,7 @@
     tabs.push({ id: "pet", label: ps.title || (pet ? "Meet " + pet : "Their pet"), body: paras(ps.text) + (pp && !noHead ? '<div class="pet-row">' + pp + "</div>" : "") });
   }
   if (filled(about)) tabs.push({ id: "about", label: about.title || "About " + P.name, body: paras(about.text) });
-  if (filled(cause)) tabs.push({ id: "cause", label: cause.title || "What it's for", body: paras(cause.text) });
+  // "What it's for" was folded into "Why I do this" (Dec 6); any old cause text left in a profile is ignored
   if (filled(why)) tabs.push({ id: "why", label: why.title || "Why I do this",
     body: '<blockquote>' + paras(why.text) + "</blockquote>" + (why.signoff ? '<p class="signoff"><span>' + esc(why.signoff) + "</span></p>" : "") });
   if (tabs.length || leadHtml || linksHtml) {
