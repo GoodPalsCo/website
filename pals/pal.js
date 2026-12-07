@@ -135,12 +135,12 @@
   } else {
     html += framed("d1p", P.photo, P.photoAlt || pet || P.name, "main f-d1"); // just the crayon line (frame 1 without its heart/paw), no tape
   }
-  html += '<div class="intro-text">';
-  if (P.note) html += '<p class="note">' + esc(P.note) + "</p>";
+  // clean header: pet name on a lilac highlight, "& human", the offer on a lilac pill with a citron crayon line under it, then the location
+  html += '<div class="intro-text hd">';
   var big = pet || P.name;
-  html += '<h1><span class="nowrap"><span class="swash">' + esc(big) + "</span>" + SPARKS + "</span>" +
-    (pet ? ' <span class="amp-human">&amp; ' + esc(P.name) + "</span>" : "") + "</h1>";
-  if (P.offer) html += '<p class="offer">' + txt(P.offer) + (P.where ? ' <span class="where">' + esc(P.where) + "</span>" : "") + "</p>";
+  html += '<h1 class="hd-name"><span class="hd-pet">' + esc(big) + "</span>" + (pet ? ' <span class="hd-human">&amp; ' + esc(P.name) + "</span>" : "") + "</h1>";
+  if (P.offer) html += '<p class="hd-offer"><span>' + txt(P.offer) + "</span></p>";
+  if (P.where) html += '<p class="hd-where">' + esc(P.where) + "</p>";
   html += "</div>";
   // the intro paragraph and links now open the story card (one content box instead of two)
   var leadHtml = String(P.intro || "").trim() ? '<div class="story-lead">' + paras(P.intro) + "</div>" : "";
@@ -259,10 +259,22 @@
     html += "</div></section>";
   }
 
+  // latest Instagram posts: picked in the dashboard (instagram_posts: image + post link), no outside service
+  var igPosts = (P.instagramPosts || []).filter(function (x) { return x && x.image; }).slice(0, 6);
+  if (igPosts.length) {
+    html += '<section class="pal-ig"><div class="ig-head"><h2>Latest on Instagram</h2>' +
+      '<a class="ig-follow" href="https://www.instagram.com/' + esc(ig || "goodpals.ca") + '/" target="_blank" rel="noopener">@' + esc(ig || "goodpals.ca") + "</a></div>" +
+      '<div class="ig-grid">' + igPosts.map(function (x) {
+        var tile = '<img src="' + esc(x.image) + '" alt="' + esc(x.caption || "Instagram post") + '" loading="lazy">';
+        return x.link ? '<a class="ig-tile" href="' + esc(x.link) + '" target="_blank" rel="noopener">' + tile + "</a>" : '<span class="ig-tile">' + tile + "</span>";
+      }).join("") + "</div></section>";
+  }
+
   html += '<p class="page-links"><a href="/pals/">Meet the pals</a> · <a href="/about.html">About us</a> · <a href="/faq.html">FAQ</a> · <a href="https://www.instagram.com/goodpals.ca/" target="_blank" rel="noopener">@goodpals.ca</a></p>';
   html += '<p class="small-print">Good Pals isn\'t a registered charity, so we can\'t issue tax receipts.</p>';
 
   root.innerHTML = html;
+
 
   /* ---------- slider ---------- */
   var slider = document.getElementById("slider");
