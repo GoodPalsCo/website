@@ -1,0 +1,22 @@
+{% comment %}
+  One item card. Used on a maker's shop page and on the Shop page.
+  include.item = the item, include.maker = the maker, include.link = where the card goes.
+{% endcomment %}{% assign it = include.item %}{% assign mk = include.maker %}{% assign it_pal = site.pals | where: "slug", it.supports | first %}{% assign it_pet = it_pal.pet | default: it_pal.title | default: "" %}{% assign it_id = it.title | slugify %}{% assign it_kind = it.kind | default: "Other" %}
+<a class="mk-item{% if it.sold_out %} is-sold{% endif %}" id="item-{{ it_id }}" href="{{ include.link }}" {% if include.hidden %}hidden data-unlisted{% endif %}
+   data-id="{{ it_id }}" data-title="{{ it.title | escape }}" data-start="{{ it.start | default: 20 }}" data-kind="{{ it_kind | escape }}"
+   data-pet="{{ it_pet | escape }}" data-pal="{{ it.supports | escape }}" data-pal-url="{{ it_pal.url }}" data-maker="{{ mk.title | escape }}" data-maker-slug="{{ mk.slug | default: mk.title | slugify }}"
+   data-mail="{% if it.mail %}1{% endif %}" data-mail-cost="{{ it.mail_cost | default: 0 }}" data-pickup="{% if it.pickup %}1{% endif %}" data-pickup-area="{{ mk.pickup_area | escape }}" data-inperson="{% if it.in_person %}1{% endif %}"
+   data-img="{{ it.image }}" data-alt="{{ it.image_alt | default: it.title | escape }}" data-desc="{{ it.description | escape }}" data-sold="{% if it.sold_out %}1{% endif %}">
+  <span class="mk-item-pic">
+    {% if it.image %}<img class="mk-item-photo" src="{{ it.image }}" alt="{{ it.image_alt | default: it.title | escape }}" loading="lazy">{% else %}<span class="mk-item-photo mk-item-empty">photo coming soon</span>{% endif %}
+    <img class="mk-item-frame" src="/images/pals/frame-doodle2.png" alt="" aria-hidden="true">
+    {% if it.sold_out %}<span class="mk-sold">sold out</span>{% endif %}
+  </span>
+  <span class="mk-item-title">{{ it.title | escape }}</span>
+  {% if it_pet != "" %}<span class="mk-item-for">for {{ it_pet | escape }}</span>{% endif %}
+  {% if include.show_maker %}<span class="mk-item-by">by {{ mk.title | escape }}</span>{% endif %}
+  <span class="mk-item-foot">
+    <span class="mk-price">starting at ${{ it.start | default: 20 }}</span>
+    <span class="mk-getting">{% assign gw = "" %}{% if it.mail %}{% assign gw = "Mail" %}{% endif %}{% if it.pickup %}{% if gw != "" %}{% assign gw = gw | append: " · " %}{% endif %}{% assign gw = gw | append: "Pickup" %}{% endif %}{% if it.in_person %}{% if gw != "" %}{% assign gw = gw | append: " · " %}{% endif %}{% assign gw = gw | append: "In person" %}{% endif %}{{ gw }}</span>
+  </span>
+</a>

@@ -7,12 +7,21 @@ url: "https://goodpals.ca"
 # Covers payments, card fees, marketing and the page. A profile can override it in the dashboard.
 pal_platform_fee: 10
 
+# Maker shops: Good Pals fee in %, added on top of the buyer's contribution. A maker can override it in the dashboard.
+maker_platform_fee: 10
+# The one shared Tally order form for every maker item. Empty = item buttons say "Opening soon".
+maker_order_link: ""
+
 collections:
   pals:
     output: true
     # Page address: the profile's "Page address" field (slug), e.g. nala-1 → /pals/nala-1/.
     # Empty = made from the file name (e.g. ellen.md → /pals/ellen/).
     permalink: /pals/:title/
+  makers:
+    output: true
+    # Page address: the maker's "Page address" field (slug), e.g. mira → /makers/mira/.
+    permalink: /makers/:title/
 
 defaults:
   - scope:
@@ -20,3 +29,8 @@ defaults:
       type: pals
     values:
       layout: pal
+  - scope:
+      path: ""
+      type: makers
+    values:
+      layout: maker

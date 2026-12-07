@@ -330,3 +330,145 @@ content:
             label: Order link (Tally form)
             type: string
             description: Empty = button says "Opening soon". When set, the chosen amount is sent along to the form.
+
+  # ---------- Maker shops ----------
+  - name: makers
+    label: Maker shops
+    type: collection
+    path: _makers
+    format: yaml-frontmatter
+    filename:
+      template: '{primary}.md'
+      field: create
+    view:
+      fields: [title, listed, published]
+      primary: title
+      sort: [title]
+    fields:
+      - name: title
+        label: Maker's name
+        type: string
+        required: true
+        description: First name is enough. The page is called "Mira's shop".
+      - name: slug
+        label: Page address
+        type: string
+        description: The end of the page link, in lowercase with dashes, e.g. mira → goodpals.ca/makers/mira/. Leave empty to use the file name.
+      - name: published
+        label: Page exists
+        type: boolean
+        default: true
+        description: Off = the page doesn't exist at all.
+      - name: listed
+        label: Show in the Shop
+        type: boolean
+        default: false
+        description: Off = the page works for anyone with the link, but it isn't in the Shop yet. Preview hidden makers in the Shop at goodpals.ca/shop/?preview
+      - name: hide_from_google
+        label: Hide from Google
+        type: boolean
+        default: true
+        description: Keep on until launch.
+      - name: example
+        label: Example maker
+        type: boolean
+        default: false
+        description: Shows a little "example maker" sticker. Only for Mira, the placeholder.
+      - name: photo
+        label: Maker's photo
+        type: image
+        description: Shown in a wavy doodle frame. Taller than wide works best.
+      - name: photo_alt
+        label: Describe the photo
+        type: string
+        description: For screen readers, e.g. "Mira holding a crochet cat".
+      - name: intro
+        label: Short intro (in their words)
+        type: text
+        description: One or two sentences, first person. What they make and why they're making it for a pet.
+      - name: location
+        label: Where they are
+        type: string
+        description: e.g. Burnaby, BC
+      - name: pickup_area
+        label: Pickup area
+        type: string
+        description: Only if some items can be picked up. A rough area, never a home address, e.g. "Burnaby, near Metrotown".
+      - name: instagram
+        label: Instagram handle
+        type: string
+        description: Without the @. Leave empty to hide.
+      - name: website
+        label: Website
+        type: string
+        description: Leave empty to hide.
+      - name: raised
+        label: Raised by their shop so far ($)
+        type: number
+        description: Leave empty or 0 to hide.
+      - name: platform_fee
+        label: Good Pals fee (%)
+        type: number
+        description: Leave empty for the standard fee (10%, set in _config.yml). Added on top of the buyer's contribution.
+      - name: items
+        label: Everything they make
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: '{index}. {title}'
+        fields:
+          - name: title
+            label: Item name
+            type: string
+            required: true
+            description: e.g. Crochet cat toy. Keep each name different, it's used in the item's link.
+          - name: image
+            label: Photo
+            type: image
+            description: Taller than wide works best.
+          - name: image_alt
+            label: Describe the photo
+            type: string
+          - name: supports
+            label: Which pet it supports (their page address)
+            type: string
+            description: The pet's page address from Pal profiles, e.g. nala-1. Their name and photo get filled in automatically.
+          - name: kind
+            label: Type
+            type: select
+            default: Art
+            options:
+              values: [Art, Handmade, Services, Other]
+            description: Used for the filters.
+          - name: start
+            label: Starting at ($)
+            type: number
+            description: The smallest contribution for this item. Buyers can give more.
+          - name: description
+            label: Description
+            type: text
+            description: What it is, size, materials. Shown when someone opens the item.
+          - name: mail
+            label: Maker can mail it
+            type: boolean
+            default: true
+          - name: mail_cost
+            label: Mailing cost ($)
+            type: number
+            default: 0
+            description: Added on top when the buyer picks "Mail it". 0 = free mailing.
+          - name: pickup
+            label: Free local pickup
+            type: boolean
+            default: false
+            description: Uses the maker's pickup area above.
+          - name: in_person
+            label: In person (for services)
+            type: boolean
+            default: false
+            description: e.g. a photo shoot. Details get sorted by email.
+          - name: sold_out
+            label: Sold out
+            type: boolean
+            default: false

@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  {% comment %} A maker's own shop. Everything comes from the "Maker shops" section in Pages CMS. {% endcomment %}
+  {% assign mk = page %}
+  {% assign mk_items = page.items %}
+  {% assign mk_supports = mk_items | map: "supports" | compact | uniq %}
+  {% capture mk_pets %}{% for s in mk_supports %}{% assign p = site.pals | where: "slug", s | first %}{% if p %}{% assign pn = p.pet | default: p.title %}{% unless forloop.first %}{% if forloop.last %} &amp; {% else %}, {% endif %}{% endunless %}{{ pn | escape }}{% endif %}{% endfor %}{% endcapture %}
+  {% assign mk_pets = mk_pets | strip %}
+  <title>{{ page.title }}'s shop{% if mk_pets != "" %}, making things for {{ mk_pets }}{% endif %} | Good Pals &amp; Co.</title>
+  <meta name="description" content="Everything {{ page.title | escape }} makes{% if mk_pets != '' %} for {{ mk_pets }}{% endif %}. 100% of your contribution goes directly to the pet's vet care.">
+  {% if page.hide_from_google %}<meta name="robots" content="noindex">{% endif %}
+  <meta property="og:title" content="{{ page.title | escape }}'s shop">
+  <meta property="og:site_name" content="Good Pals &amp; Co.">
+  {% assign mk_first = mk_items | first %}
+  {% assign mk_img = page.photo | default: mk_first.image %}
+  {% if mk_img %}<meta property="og:image" content="{{ mk_img | absolute_url }}">{% endif %}
+
+  <link rel="icon" href="/favicon.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Reenie+Beanie&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css?v=46">
+  <link rel="stylesheet" href="/pals/pal.css?v=39">
+  <link rel="stylesheet" href="/makers/makers.css?v=1">
+</head>
+<body class="pal-page mk-page">
+<svg class="gp-filters" width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <filter id="gp-wobble" x="-4%" y="-4%" width="108%" height="108%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="5" xChannelSelector="R" yChannelSelector="G"/></filter>
+  <filter id="gp-crayon" x="-4%" y="-6%" width="108%" height="112%"><feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" seed="9" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="6" xChannelSelector="R" yChannelSelector="G" result="d"/><feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="1" seed="2" result="g"/><feColorMatrix in="g" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -2.2 1.9" result="ga"/><feComposite in="d" in2="ga" operator="in"/></filter>
+</svg>
+
+<main class="mk" data-fee="{{ page.platform_fee | default: site.maker_platform_fee | default: site.pal_platform_fee }}" data-order="{{ site.maker_order_link }}">
+  <a href="/" class="logo-link"><img class="logo" src="/logo.png" alt="Good Pals &amp; Co."></a>
+  <p class="mk-crumbs"><a href="/shop/">Shop</a> <span aria-hidden="true">›</span> <span>{{ page.title | escape }}</span></p>
+
+  <!-- the maker -->
+  <section class="mk-head">
+    <span class="mk-photo">
+      {% if page.photo %}<img class="mk-photo-img" src="{{ page.photo }}" alt="{{ page.photo_alt | default: page.title | escape }}">{% else %}<span class="mk-photo-img mk-photo-empty">{% if page.example %}maker's<br>photo{% else %}{{ page.title | slice: 0 }}{% endif %}</span>{% endif %}
+      <img class="mk-photo-frame" src="/images/pals/frame-doodle3.png" alt="" aria-hidden="true">
+    </span>
+    <div class="mk-who">
+      {% if mk_pets != "" %}<p class="mk-note"><span>making things for {{ mk_pets }}</span></p>{% endif %}
+      <h1>{{ page.title | escape }}'s shop {% if page.example %}<span class="mk-example">example maker</span>{% endif %}</h1>
+      {% if page.intro %}<p class="mk-intro">{{ page.intro | escape }}</p>{% endif %}
+      <p class="mk-tags">
+        {% if page.location %}<span>{{ page.location | escape }}</span>{% endif %}
+        {% if page.instagram and page.instagram != "" %}<a href="https://instagram.com/{{ page.instagram | remove: '@' }}" target="_blank" rel="noopener">@{{ page.instagram | remove: '@' | escape }}</a>{% endif %}
+        {% if page.website and page.website != "" %}<a href="{{ page.website }}" target="_blank" rel="noopener">Website</a>{% endif %}
+      </p>
+    </div>
+    {% assign mk_raised = page.raised | default: 0 | plus: 0 %}
+    {% if mk_raised > 0 %}<p class="mk-raised"><b>${{ mk_raised }}</b> raised by {{ page.title | escape }}'s shop<small>all of it to pets' vet care</small></p>{% endif %}
+  </section>
+
+  <!-- who they're making for -->
+  {% if mk_supports.size > 0 %}
+  <section class="mk-for" aria-labelledby="mk-for-h">
+    <h2 id="mk-for-h">Who {{ page.title | escape }} is making for</h2>
+    <div class="mk-for-list">
+      {% for s in mk_supports %}{% assign p = site.pals | where: "slug", s | first %}{% if p %}
+      <a class="mk-pet" href="{{ p.url }}">
+        <span class="mk-pet-pic">{% if p.photo %}<img class="mk-pet-photo" src="{{ p.photo }}" alt="">{% endif %}<img class="mk-pet-frame" src="/images/pals/frame-doodle1-plain.png?v=1" alt="" aria-hidden="true"></span>
+        <span class="mk-pet-text"><b>{{ p.pet | default: p.title | escape }}</b><span>{% if p.pet %}with {{ p.title | escape }}{% endif %}{% if p.location %}{% if p.pet %} · {% endif %}{{ p.location | escape }}{% endif %}</span><span class="mk-pet-link">See {{ p.pet | default: p.title | escape }}'s page</span></span>
+      </a>
+      {% endif %}{% endfor %}
+    </div>
+  </section>
+  {% endif %}
+
+  <!-- everything they make -->
+  <section class="mk-items" aria-labelledby="mk-items-h">
+    <div class="mk-items-head">
+      <h2 id="mk-items-h"><span class="mk-hl">Everything {{ page.title | escape }} makes</span> <small class="mk-count" aria-live="polite"></small></h2>
+      <div class="mk-filters" role="group" aria-label="Filter"></div>
+    </div>
+    <div class="mk-grid">
+      {% for it in mk_items %}{% assign it_id = it.title | slugify %}{% capture it_link %}#item-{{ it_id }}{% endcapture %}{% include maker-item.html item=it maker=page link=it_link %}{% endfor %}
+    </div>
+    {% if mk_items == nil or mk_items.size == 0 %}<p class="mk-empty">{{ page.title | escape }} is getting their first items ready.</p>{% endif %}
+  </section>
+
+  <!-- how it works -->
+  <section class="mk-how card" aria-labelledby="mk-how-h">
+    <h2 id="mk-how-h">How ordering from a maker works</h2>
+    <ol>
+      <li>Pick an item and choose your contribution</li>
+      <li>Check out with Good Pals. 100% of your contribution goes directly to the pet's vet care</li>
+      <li>{{ page.title | escape }} makes it and sends it your way</li>
+    </ol>
+  </section>
+
+  <section class="mk-band">
+    <div>
+      <p class="mk-band-title">Every maker gets their own shop</p>
+      <p>Add everything you make. We handle checkout and the page, and every order supports a pet's vet care.</p>
+    </div>
+    <a class="mk-btn" href="https://order.goodpals.ca/join" target="_blank" rel="noopener">Have something to sell?</a>
+  </section>
+
+  <p class="page-links"><a href="/">Home</a> · <a href="/shop/">Shop</a> · <a href="/pals/">Meet the pals</a> · <a href="/faq.html">FAQ</a></p>
+</main>
+
+<!-- the order panel for one item (filled in by makers.js) -->
+<dialog class="mk-dialog" id="mkDialog" aria-labelledby="mkdTitle">
+  <form method="dialog" class="mk-dialog-close"><button aria-label="Close">×</button></form>
+  <div class="mkd"></div>
+</dialog>
+
+<script src="/makers/makers.js?v=1"></script>
+</body>
+</html>
