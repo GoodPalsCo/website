@@ -737,13 +737,16 @@ body.pal-page main { position: relative; }
   .art-frame.af-charcoal figcaption { font-size: 1.2rem; margin-top: 12px; }
   .af-line { inset: -6px -6px; width: calc(100% + 12px); height: calc(100% + 12px); }
 }
-.af-order { float: right; width: 46%; max-width: 190px; margin: 14px -4px 18px 22px; position: relative; isolation: isolate; }
+.order-head { display: grid; grid-template-columns: minmax(0, 1fr) 44%; gap: 22px; align-items: stretch; margin: 2px 0 6px; }
+.order-head .oh-text { display: flex; flex-direction: column; }
+.order-head .starts { margin: 0 !important; }
+.order-head .amount-row { margin: auto 0 4px; padding-top: 14px; }
+.af-order { width: 100%; max-width: 175px; justify-self: end; margin: 12px 4px 14px 0; position: relative; isolation: isolate; }
 .af-order .af-polaroid { padding: 8px 8px 30px; transform: rotate(2.5deg); }
 /* Ellen's crumpled kraft paper behind the polaroid */
 .af-order::before { content: ""; position: absolute; inset: -16px -18px -14px -20px; z-index: -1; transform: rotate(-4deg);
   background: url(/images/pals/kraft-scrap.webp) center / 100% 100% no-repeat; filter: drop-shadow(0 4px 8px rgba(120,80,40,.18)); }
-.order #slider, .order .ends { clear: both; }
-@media (max-width: 860px) { .af-order { width: 40%; margin: 12px 0 14px 18px; } .af-order .af-polaroid { padding: 6px 6px 22px; } .af-order::before { inset: -10px -12px -10px -13px; } }
+@media (max-width: 860px) { .order-head { grid-template-columns: minmax(0, 1fr) 40%; gap: 16px; } .af-order { margin: 10px 2px 12px 0; } .af-order .af-polaroid { padding: 6px 6px 22px; } .af-order::before { inset: -10px -12px -10px -13px; } }
 /* no name header (show_header: false): the story card moves up next to the order card */
 @media (min-width: 861px) { .pal-top.no-head > .story { grid-row: 1; margin-top: 0 !important; } }
 .pal-top.no-head { grid-template-rows: auto; }
@@ -773,3 +776,15 @@ body.pal-page main { position: relative; }
   .sb-page { padding: 24px 20px 14px; }
   .sb-page figcaption { font-size: 1.45rem; }
 }
+
+/* ---------- open story: no box on the left, so only the order card is a box ---------- */
+.pal-page .card.story { background: transparent; transform: none; padding: 6px 4px 0 !important; }
+.pal-page .card.story::before, .pal-page .card.story::after { display: none; }
+.pal-page .card.story > .dd-story-tl, .pal-page .card.story > .dd-story-br { display: none; }
+.pal-page .story .tabs button { background: transparent; }
+.pal-page .story .tabs button[aria-selected="true"] { background: var(--citron); }
+/* main pet photo: just the crayon frame, no washi tape */
+.pal-page .pet-photo.main::before, .pal-page .pet-photo.main.f-doodle::before { display: none; }
+/* zoom in a little on the artwork in the order-box polaroid */
+.af-order .af-img { overflow: hidden; }
+.af-order .af-img img { transform: scale(1.2); transform-origin: 50% 40%; }
