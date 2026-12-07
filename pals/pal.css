@@ -702,3 +702,9 @@ body.pal-page main { position: relative; }
 .custom-input input::-webkit-outer-spin-button, .custom-input input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
 .custom-input:has(input[aria-invalid="true"]) { border-color: #E64B3B; }
 .custom-field small { flex-basis: 100%; font-family: var(--ui); font-weight: 700; font-size: 0.8rem; color: #474442; }
+
+
+/* ---------- the pet's reaction under "Your $X covers…" (Dec 5) ---------- */
+.pal-page .covers p.c-react { font-family: 'Reenie Beanie', cursive; font-weight: 400; font-size: 1.85rem !important; line-height: 1 !important; color: #8438C0; margin: 6px 0 8px 30px !important; transform: rotate(-1.5deg); transform-origin: left; }
+.pal-page .covers p.c-react::before { content: "\2665"; font-family: var(--ui); font-size: 0.9rem; color: #E64B3B; margin-right: 8px; position: relative; top: -3px; }
+@media (max-width: 600px) { .pal-page .covers p.c-react { font-size: 1.6rem !important; margin-left: 24px !important; } }

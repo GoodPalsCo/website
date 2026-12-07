@@ -66,9 +66,9 @@
   var max = Math.max(+S.max || start * 2, start + 1);
   var step = +S.step || 5;
   var miles = (S.milestones || []).filter(function (m) { return m && +m.amount > start; })
-    .map(function (m) { return { at: +m.amount, covers: m.covers }; })
+    .map(function (m) { return { at: +m.amount, covers: m.covers, reaction: m.reaction }; })
     .sort(function (a, b) { return a.at - b.at; });
-  var levels = [{ at: start, covers: S.start_covers }].concat(miles);
+  var levels = [{ at: start, covers: S.start_covers, reaction: S.start_reaction }].concat(miles);
   var CUSTOM_MAX = 1000; // highest amount someone can type in the custom box (keep in step with the Tally order form)
   var tiers = [
     { name: "Pal", from: start },
@@ -248,6 +248,8 @@
       if (reached.length) {
         var cur = reached[reached.length - 1];
         c += '<p class="c-now"><span class="chk">\u2713</span><span>Your ' + money(v) + esc(who) + " covers " + txt(lower(cur.covers)) + "</span></p>";
+        // the pet's little reaction, in handwriting (optional, per slider line)
+        if (String(cur.reaction || "").trim()) c += '<p class="c-react">' + txt(cur.reaction) + "</p>";
       }
       if (next && String(next.covers || "").trim()) c += '<p class="c-next"><b>At ' + money(next.at) + "</b>, it would cover " + txt(lower(next.covers)) + "</p>";
       if (String(S.covers_note || "").trim()) c += '<p class="c-plus">' + txt(S.covers_note) + "</p>";
