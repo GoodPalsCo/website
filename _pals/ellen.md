@@ -122,5 +122,5 @@ slider:
   pickup: true
   pickup_area: Burnaby, BC
   button: Order & support Nala
-  order_link: https://tally.so/r/db9xqy
+  order_link: https://order.goodpals.ca/nala
 ---
