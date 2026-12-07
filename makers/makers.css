@@ -1,0 +1,132 @@
+/* =========================================================
+   Good Pals & Co. — maker shops (/makers/<name>/) and the Shop (/shop/)
+   Loads after style.css and pals/pal.css, and reuses their colours,
+   cards, buttons and the price breakdown.
+   ========================================================= */
+
+body.mk-page main.mk { max-width: 1080px; text-align: left; }
+.mk .logo-link { display: block; text-align: center; }
+.mk-shop main.mk > .note, .mk-shop main.mk > h1, .mk-shop main.mk > .mp-intro { display: block; text-align: center; }
+.mk-shop main.mk > .note { width: max-content; margin-left: auto; margin-right: auto; }
+.mk .page-links { text-align: center; }
+.mk h2 { font-family: 'Baloo 2', sans-serif; font-weight: 800; }
+
+.mk-crumbs { font-family: var(--ui); font-weight: 700; font-size: .9rem; color: #474442; margin: 0 0 10px; }
+.mk-crumbs a { color: #474442; }
+
+/* ---------- the maker ---------- */
+.mk-head { display: flex; flex-wrap: wrap; align-items: center; gap: 22px 40px; }
+.mk-photo { position: relative; display: block; width: 170px; aspect-ratio: 480 / 612; transform: rotate(-2deg); flex: none; }
+.mk-photo-img { position: absolute; left: 10%; top: 9%; width: 80%; height: 83%; object-fit: cover; border-radius: 16%; }
+.mk-photo-empty { background: var(--lilac); display: flex; align-items: center; justify-content: center; text-align: center; font-family: 'Reenie Beanie', cursive; font-size: 1.6rem; line-height: 1; }
+.mk-photo-frame { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.mk-who { flex: 1 1 340px; display: flex; flex-direction: column; gap: 6px; }
+.mk-note { font-family: 'Reenie Beanie', cursive !important; font-size: 2.3rem; line-height: .9; color: var(--tomato); transform: rotate(-2deg); transform-origin: left; margin: 0; }
+.mk-note span { position: relative; z-index: 0; padding: 0 8px; }
+.mk-note span::before { content: ""; position: absolute; inset: 18% -2px 4% -2px; z-index: -1; background: var(--citron); border-radius: 10px 16px 12px 18px; filter: url(#gp-crayon); opacity: .85; }
+.mk-who h1 { font-size: clamp(2.4rem, 7vw, 3.6rem); margin: 4px 0 0; }
+.mk-example { display: inline-block; vertical-align: middle; font-family: var(--ui); font-size: .8rem; font-weight: 800; background: var(--lilac); border-radius: 999px; padding: 4px 12px; transform: rotate(3deg); }
+.mk-intro { font-size: 1.06rem; line-height: 1.6; max-width: 560px; margin: 2px 0 0; }
+.mk-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+.mk-tags > * { font-family: var(--ui); font-size: .88rem; font-weight: 800; border: 2.5px solid #CEA6E0; border-radius: 999px; padding: 5px 12px; background: #FFFDF7; color: var(--ink); text-decoration: none; }
+.mk-tags a { color: #8438C0; }
+.mk-raised { background: var(--citron); border: 2.5px solid var(--doodle); border-radius: 999px; padding: 12px 24px; transform: rotate(2.5deg); box-shadow: 4px 5px 0 var(--lilac-deep); align-self: flex-start; font-weight: 700; margin: 0; }
+.mk-raised b { font-family: 'Baloo 2', sans-serif; font-size: 1.4rem; }
+.mk-raised small { display: block; font-size: .82rem; }
+
+/* ---------- who they're making for ---------- */
+.mk-for { margin-top: 34px; }
+.mk-for h2 { font-size: 1.6rem; margin: 0 0 12px; }
+.mk-for-list { display: flex; flex-wrap: wrap; gap: 16px; }
+.mk-pet { display: flex; align-items: center; gap: 14px; padding: 10px 22px 10px 12px; background: #FFFDF7; border: 2.5px solid var(--doodle); border-radius: 22px 18px 24px 16px; box-shadow: 6px 7px 0 var(--citron); color: var(--ink); text-decoration: none; transition: transform .15s; }
+.mk-pet:hover { transform: translateY(-2px); }
+.mk-pet-pic { position: relative; display: block; width: 70px; aspect-ratio: 480 / 606; flex: none; }
+.mk-pet-photo { position: absolute; left: 9%; top: 9%; width: 74%; height: 84%; object-fit: cover; border-radius: 14%; }
+.mk-pet-frame { position: absolute; inset: 0; width: 100%; height: 100%; }
+.mk-pet-text { display: flex; flex-direction: column; font-family: var(--ui); font-size: .9rem; font-weight: 700; color: #474442; }
+.mk-pet-text b { font-family: 'Baloo 2', sans-serif; font-size: 1.75rem; line-height: 1; color: var(--ink); }
+.mk-pet-link { font-weight: 800; color: #8438C0; }
+
+/* ---------- items ---------- */
+.mk-items { margin-top: 38px; }
+.mk-items-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
+.mk-items-head h2 { font-size: 1.9rem; margin: 0; }
+.mk-hl { background: #E2D6FA; padding: 0 8px; border-radius: 10px 6px 12px 8px; }
+.mk-count { font-size: 1.1rem; color: #474442; }
+.mk-filters { display: flex; flex-wrap: wrap; gap: 8px; }
+.mk-chip { font: inherit; font-family: var(--ui); font-size: .88rem; font-weight: 800; min-height: 40px; padding: 8px 14px; border-radius: 999px; cursor: pointer; border: 2.5px solid #CEA6E0; background: #FFFDF7; color: var(--ink); }
+.mk-chip span { opacity: .6; }
+.mk-chip[aria-pressed="true"] { border-color: var(--lilac-deep); background: var(--lilac); }
+.mk-chip:focus-visible { outline: 3px solid #8438C0; outline-offset: 2px; }
+
+.mk-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 30px 26px; }
+.mk-item { display: flex; flex-direction: column; gap: 4px; color: var(--ink); text-decoration: none; transition: transform .15s; }
+.mk-item:hover { transform: translateY(-3px) rotate(-.4deg); }
+.mk-item.is-out { display: none; }
+.mk-item-pic { position: relative; display: block; width: 100%; aspect-ratio: 480 / 632; }
+.mk-item-photo { position: absolute; left: 8.5%; top: 10%; width: 80%; height: 80%; object-fit: cover; border-radius: 4%; }
+.mk-item-empty { background: #F1EAFD; display: flex; align-items: center; justify-content: center; font-family: 'Reenie Beanie', cursive; font-size: 1.5rem; color: #6b5a8a; text-align: center; }
+.mk-item-frame { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.mk-item.is-sold .mk-item-photo { opacity: .55; }
+.mk-item.is-sold .mk-item-empty { color: transparent; }
+.mk-sold { position: absolute; top: 44%; left: 18%; background: var(--ink); color: #fff; font-family: var(--ui); font-weight: 800; font-size: .88rem; padding: 6px 14px; border-radius: 999px; transform: rotate(-6deg); }
+.mk-item-title { font-family: var(--ui); font-size: 1.1rem; font-weight: 800; line-height: 1.25; }
+.mk-item-for { font-family: 'Baloo 2', sans-serif; font-size: 1.45rem; font-weight: 800; line-height: 1; color: var(--tomato); }
+.mk-item-by { font-family: var(--ui); font-size: .88rem; font-weight: 700; color: #474442; }
+.mk-item-foot { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 6px; }
+.mk-price { background: #FFFDF7; border: 2.5px solid var(--doodle); font-family: var(--ui); font-weight: 800; font-size: .88rem; padding: 5px 12px; border-radius: 999px; }
+.mk-getting { font-family: var(--ui); font-size: .8rem; font-weight: 700; color: #474442; }
+.mk-empty { font-family: var(--ui); font-size: 1.05rem; font-weight: 700; color: #474442; text-align: center; padding: 30px 0 10px; }
+
+/* ---------- how it works ---------- */
+.mk-how { margin-top: 46px; display: flex; flex-wrap: wrap; gap: 18px 40px; align-items: center; transform: none; padding: 24px 28px !important; }
+.mk-how h2 { flex: 1 1 220px; font-size: 1.6rem; line-height: 1.1; margin: 0; }
+.mk-how ol { flex: 3 1 520px; list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; counter-reset: mk; font-family: var(--ui); font-size: .92rem; font-weight: 700; line-height: 1.4; }
+.mk-how li { counter-increment: mk; display: flex; flex-direction: column; gap: 6px; }
+.mk-how li::before { content: counter(mk); width: 30px; height: 30px; border: 2.5px solid var(--doodle); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; background: #fff; }
+@media (max-width: 640px) { .mk-how ol { grid-template-columns: 1fr; } }
+
+/* ---------- "have something to sell?" band ---------- */
+.mk-band { margin-top: 44px; background: var(--citron); border-radius: 22px 16px 24px 18px; padding: 26px 30px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; }
+.mk-band p { font-family: var(--ui); font-size: 1rem; max-width: 560px; margin: 6px 0 0; }
+.mk-band .mk-band-title { font-family: 'Baloo 2', sans-serif; font-size: 1.85rem; font-weight: 800; line-height: 1.1; margin: 0; }
+.mk-btn { display: inline-block; background: #8438C0; color: #fff; font-family: var(--ui); font-weight: 800; padding: 14px 24px; border-radius: 999px; box-shadow: 0 4px 0 #5E2490; text-decoration: none; }
+.mk-btn:hover { transform: translateY(-2px); }
+
+/* ---------- order panel ---------- */
+.mk-dialog { margin: auto; inset: 0; overflow-y: auto; width: min(560px, calc(100vw - 24px)); max-height: calc(100vh - 32px); border: 2.5px solid var(--doodle); border-radius: 26px 20px 28px 22px; background: #FFFDF9; padding: 22px 24px 20px; box-shadow: 9px 10px 0 var(--citron); color: var(--ink); text-align: left; }
+.mk-dialog::backdrop { background: rgba(40, 30, 60, .45); }
+.mk-dialog-close { position: absolute; top: 8px; right: 10px; }
+.mk-dialog-close button { font: 800 1.7rem/1 'Baloo 2', sans-serif; width: 42px; height: 42px; border: 0; background: transparent; cursor: pointer; color: var(--ink); border-radius: 50%; }
+.mk-dialog-close button:hover { background: #F1EAFD; }
+.mkd-top { display: grid; grid-template-columns: 130px minmax(0, 1fr); gap: 18px; align-items: start; padding-right: 30px; }
+.mkd-pic { display: block; background: #fff; padding: 6px 6px 20px; transform: rotate(-3deg); box-shadow: 0 1px 2px rgba(40,30,60,.12), 0 8px 18px -8px rgba(40,30,60,.3); }
+.mkd-pic img, .mkd-nopic { display: block; width: 100%; aspect-ratio: 3 / 4; object-fit: cover; }
+.mkd-nopic { background: #F1EAFD; display: flex; align-items: center; justify-content: center; text-align: center; font-family: 'Reenie Beanie', cursive; font-size: 1.3rem; color: #6b5a8a; }
+.mkd-text h2 { font-size: 1.5rem; line-height: 1.1; margin: 0; }
+.mkd-for { font-family: 'Baloo 2', sans-serif !important; font-weight: 800; font-size: 1.5rem; line-height: 1; color: var(--tomato); margin: 4px 0 0; }
+.mkd-by { font-size: .88rem; font-weight: 700; color: #474442; margin: 4px 0 0; }
+.mkd-desc { font-size: .95rem; line-height: 1.5; margin: 8px 0 0; }
+.mkd-words { font-size: .95rem; line-height: 1.5; margin: 18px 0 10px; }
+.mkd-picks { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.mkd-own { display: flex; align-items: center; gap: 8px; font-family: var(--ui); font-size: .88rem; font-weight: 700; margin-left: 4px; }
+.mkd-input { display: inline-flex; align-items: center; gap: 2px; border: 2.5px solid #CEA6E0; border-radius: 999px; padding: 4px 12px; background: #fff; font-weight: 800; }
+.mkd-input input { width: 70px; border: 0; font: inherit; font-weight: 800; background: transparent; outline: none; }
+.mkd-input:focus-within { border-color: var(--lilac-deep); }
+.mkd-input input[aria-invalid="true"] { color: var(--tomato); }
+.mkd-hint { font-size: .85rem; font-weight: 700; color: var(--tomato); margin: 6px 0 0; }
+.mkd-ways { border: 0; margin: 14px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.mkd-ways legend { font-family: var(--ui); font-weight: 800; font-size: .92rem; margin-bottom: 6px; }
+.mkd-ways input { position: absolute; opacity: 0; }
+.mkd-ways span { display: inline-block; font-family: var(--ui); font-weight: 800; font-size: .88rem; padding: 8px 14px; border-radius: 999px; border: 2px solid var(--doodle-soft); background: #fff; cursor: pointer; }
+.mkd-ways em, .mkd-way-one em { font-style: normal; font-weight: 600; opacity: .7; }
+.mkd-ways input:checked + span { background: var(--lilac); border-color: var(--doodle); box-shadow: 2px 3px 0 var(--doodle-soft); }
+.mkd-ways input:focus-visible + span { outline: 3px solid #8438C0; outline-offset: 2px; }
+.mkd-way-one { font-weight: 800; font-size: .92rem; margin: 14px 0 0; }
+.mkd-sum { margin-top: 14px; padding-top: 10px; border-top: 2px dashed var(--doodle-soft); font-family: var(--ui); font-size: .95rem; }
+.mk-dialog .order-btn { margin: 16px 26px 0; }
+.mkd-after { text-align: center; font-size: .88rem; font-weight: 700; color: #474442; margin: 10px 0 0; }
+.mkd-soldnote { font-weight: 700; margin: 18px 0 4px; }
+.mkd-soldnote a { color: #7A45D6; }
+@media (max-width: 480px) { .mkd-top { grid-template-columns: 96px minmax(0, 1fr); gap: 14px; } .mk-dialog { padding: 18px 16px; } }
+@media (prefers-reduced-motion: reduce) { .mk-item, .mk-pet { transition: none; } }

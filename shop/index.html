@@ -1,0 +1,62 @@
+---
+# The Shop: every item from every maker whose "Show in the Shop" is on. No need to edit this page when a maker joins.
+# Add ?preview to the address (goodpals.ca/shop/?preview) to also see makers that are still hidden.
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shop | Good Pals &amp; Co.</title>
+  <meta name="description" content="Things made with love by makers supporting pets with big vet bills. 100% of your contribution goes directly to the pet's vet care.">
+  <!-- Hidden from Google until launch. Delete this line when the shop is ready to go public. -->
+  <meta name="robots" content="noindex">
+
+  <link rel="icon" href="/favicon.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Reenie+Beanie&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css?v=46">
+  <link rel="stylesheet" href="/pals/pal.css?v=39">
+  <link rel="stylesheet" href="/makers/makers.css?v=1">
+</head>
+<body class="pal-page mk-page mk-shop">
+<svg class="gp-filters" width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <filter id="gp-wobble" x="-4%" y="-4%" width="108%" height="108%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="5" xChannelSelector="R" yChannelSelector="G"/></filter>
+  <filter id="gp-crayon" x="-4%" y="-6%" width="108%" height="112%"><feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" seed="9" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="6" xChannelSelector="R" yChannelSelector="G" result="d"/><feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="1" seed="2" result="g"/><feColorMatrix in="g" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -2.2 1.9" result="ga"/><feComposite in="d" in2="ga" operator="in"/></filter>
+</svg>
+
+<main class="mk">
+  <a href="/" class="logo-link"><img class="logo" src="/logo.png" alt="Good Pals &amp; Co."></a>
+  <p class="note">made with love</p>
+  <h1>The <span class="nowrap"><span class="swash">shop</span><svg class="sparks" viewBox="0 0 40 40" aria-hidden="true"><path d="M8 16 L13 3"/><path d="M17 23 L30 11"/><path d="M21 34 L36 31"/></svg></span></h1>
+  <p class="mp-intro">Things made by makers who are supporting a pet with big vet bills. Pick something you love, choose your contribution, and 100% of it goes directly to that pet's vet care.</p>
+
+  <section class="mk-items" aria-label="Everything in the shop">
+    <div class="mk-items-head">
+      <h2><span class="mk-hl">Everything</span> <small class="mk-count" aria-live="polite"></small></h2>
+      <div class="mk-filters" role="group" aria-label="Filter"></div>
+    </div>
+    <div class="mk-grid">
+      {% assign makers = site.makers | sort: "title" %}
+      {% for mk in makers %}{% if mk.published != false %}{% assign mk_hidden = true %}{% if mk.listed %}{% assign mk_hidden = false %}{% endif %}
+        {% for it in mk.items %}{% assign it_id = it.title | slugify %}{% capture it_link %}{{ mk.url }}#item-{{ it_id }}{% endcapture %}{% include maker-item.html item=it maker=mk link=it_link show_maker=true hidden=mk_hidden %}{% endfor %}
+      {% endif %}{% endfor %}
+    </div>
+    <p class="mk-empty" hidden>The shop is opening soon. Our first makers are getting their items ready.</p>
+  </section>
+
+  <section class="mk-band">
+    <div>
+      <p class="mk-band-title">Have something to sell?</p>
+      <p>Makers get their own shop with everything they make. We handle checkout and the page, and every order supports a pet's vet care.</p>
+    </div>
+    <a class="mk-btn" href="https://order.goodpals.ca/join" target="_blank" rel="noopener">Tell us about you</a>
+  </section>
+
+  <p class="page-links"><a href="/">Home</a> · <a href="/pals/">Meet the pals</a> · <a href="/about.html">About us</a> · <a href="/faq.html">FAQ</a></p>
+</main>
+
+<script src="/makers/makers.js?v=1"></script>
+</body>
+</html>
