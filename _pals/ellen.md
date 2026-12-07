@@ -11,7 +11,9 @@ photo: /images/pals/ellen/nala-hi.jpg
 photo_alt: Nala raising her paw to say hi
 feature: /images/pals/ellen/portrait-dog-watercolour.jpg
 feature_alt: Watercolour portrait of a border collie
+feature_frame: order
 feature_note: Flynn
+show_header: true
 instagram: goodpals.ca
 about:
   title: About Ellen
@@ -25,7 +27,6 @@ about:
     volunteering or a side job hard to commit to, so she paints in those gaps
     instead, turning what she loves into a way to help.
 pet_story:
-  note: she says hi
   title: Meet Nala
   text: >-
     She's a six-year-old snuggle expert, and the neighbourhood can attest to her
@@ -44,14 +45,18 @@ cause:
     and has a great chance at remission. A journey ahead, but hopeful!
 why:
   title: Why I do this
-  text: >-
-    When Nala got sick in August, the vet bills piled up fast, and so did the
-    worry. I was feeling quite lost about the emotional and financial load.
+  text: >+
+    It started in August with atypical symptoms. The vet bills piled up fast,
+    and so did the worry. When the diagnosis came, lymphoma, I was feeling quite
+    lost under the emotional and financial load. That's when it hit me - if we
+    are going through this, so must many others. That's how Good Pals & Co.
+    started. And we are just at the beginning. 
 
 
-    I love making personal pieces about the ones we love most, so I'm painting
-    your pets to help pay for hers. I can do it from home, right next to her, so
-    I can keep an eye on her and squeeze in all the snuggles.
+    Nala started treatment on November 18 and has a good chance at remission! We
+    have a journey ahead, but we're snuggling our way through it and feeling
+    hopeful.
+
   signoff: Nala & Ellen
 steps:
   - Pick your amount
