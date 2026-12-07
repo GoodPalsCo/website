@@ -37,12 +37,6 @@ pet_story:
     - /images/pals/ellen/nala-hi.jpg
     - /images/pals/ellen/nala-outdoors.jpg
     - /images/pals/ellen/nala-snuggles.jpg
-cause:
-  title: What it's for
-  text: >-
-    It started in August with atypical symptoms. It took two months and many vet
-    bills to get answers: nasal lymphoma. Nala started treatment on November 18
-    and has a great chance at remission. A journey ahead, but hopeful!
 why:
   title: Why I do this
   text: >
@@ -72,8 +66,8 @@ slider:
   step: 5
   custom_amount: true
   you_get: >-
-    A postcard-sized original portrait of your pet, in a 4×6 in mat (outer
-    size). Same size painting at every price.
+    A postcard-sized original portrait of your pet, in a 4×6' mat (outer size).
+    Same size painting at every price.
   start_covers: Her eye drops
   start_reaction: she's blinking slowly at you
   covers_note: The whole amount goes to Nala. The portrait is our thank-you.
