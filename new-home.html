@@ -22,7 +22,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Reenie+Beanie&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="home.css?v=1">
+  <link rel="stylesheet" href="home.css?v=2">
 </head>
 <body>
 
@@ -141,6 +141,48 @@
     <p>Good Pals isn't a registered charity, so we can't issue tax receipts.</p>
   </div>
 </footer>
+
+<!-- Giveaway pop-up: home page only. Shows once per visitor, a few seconds after the page opens, and switches itself off when entries close (Dec 21, 11:59 pm Pacific). Add ?giveaway=1 to the address to see it again. -->
+<dialog class="gw" id="giveaway" aria-labelledby="gw-title">
+  <div class="gw-card">
+    <button class="gw-x" type="button" data-close aria-label="Close">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#1e1e1e" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+    <div class="gw-pic" aria-hidden="true">
+      <span class="kraft"></span>
+      <span class="polaroid"><img src="images/pals/ellen/portrait-dog-watercolour.jpg" alt=""></span>
+      <img class="gw-star" src="images/pals/doodles/star-purple.png" alt="">
+    </div>
+    <p class="note-hand">psst, pal…</p>
+    <h2 id="gw-title">Win a holiday pet portrait</h2>
+    <p>2 of our 24 Pals of Christmas are free! Enter for a chance to have your pal painted as a postcard-sized original watercolour.</p>
+    <p class="gw-dates"><span>Draws:</span> Dec 15 and Dec 22, one pal each</p>
+    <div class="gw-btns">
+      <a class="btn btn-main" href="https://order.goodpals.ca/giveaway">Enter my pal</a>
+      <button class="gw-later" type="button" data-close>Maybe later</button>
+    </div>
+    <p class="gw-small">No purchase necessary. Open to residents of Canada (excluding Quebec), 18 and older.</p>
+  </div>
+</dialog>
+<script>
+(function () {
+  var d = document.getElementById('giveaway');
+  if (!d || typeof d.showModal !== 'function') return;
+  var KEY = 'gp-giveaway-seen';
+  var closes = Date.UTC(2026, 11, 22, 7, 59); // Dec 21, 11:59 pm Pacific
+  var force = /[?&]giveaway=1/.test(location.search);
+  var seen = false;
+  try { seen = localStorage.getItem(KEY) === '1'; } catch (e) {}
+  if (!force && (seen || Date.now() > closes)) return;
+  function remember() { try { localStorage.setItem(KEY, '1'); } catch (e) {} }
+  d.addEventListener('close', remember);
+  d.addEventListener('click', function (e) {
+    if (e.target === d || e.target.closest('[data-close]')) d.close();
+  });
+  d.querySelector('.btn-main').addEventListener('click', remember);
+  setTimeout(function () { if (!d.open) d.showModal(); }, force ? 300 : 4000);
+})();
+</script>
 
 </body>
 </html>
