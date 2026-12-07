@@ -60,13 +60,25 @@ content:
         type: string
         description: e.g. Burnaby, BC
       - name: photo
-        label: Main photo
+        label: Pet photo
         type: image
-        description: Ideally the pet. Shown in an arch, so a portrait (taller than wide) photo with the face near the middle works best.
+        description: Their pet. Shows on the "Meet the pals" card, and at the top of their page if there's no main image below. Shown in an arch, so a portrait (taller than wide) photo with the face near the middle works best.
       - name: photo_alt
-        label: Describe the main photo
+        label: Describe the pet photo
         type: string
         description: For screen readers, e.g. "Max the beagle with a tennis ball".
+      - name: feature
+        label: Main image (what they make)
+        type: image
+        description: Optional. The big picture at the top of their page and in link previews, e.g. one of their paintings. Leave empty to show the pet photo there instead. Taller than wide works best.
+      - name: feature_alt
+        label: Describe the main image
+        type: string
+        description: For screen readers, e.g. "Watercolour portrait of a black and white dog".
+      - name: feature_note
+        label: Handwritten line under the main image (optional)
+        type: string
+        description: Short, e.g. "one I painted earlier".
       - name: intro
         label: Short intro
         type: text
@@ -220,6 +232,10 @@ content:
             label: What the starting price covers for the pet
             type: string
             description: A real cost the whole starting amount pays for. e.g. "Her eye drops". Shown as "Your $50 to Nala covers her eye drops"
+          - name: start_reaction
+            label: The pet's reaction at the starting price (optional)
+            type: string
+            description: A little handwritten line under it, e.g. "she's blinking slowly at you"
           - name: covers_note
             label: Small note under the slider (optional)
             type: string
@@ -239,6 +255,10 @@ content:
                 label: What this whole amount covers
                 type: string
                 description: A real cost about equal to this amount. e.g. "A blood draw at her specialist"
+              - name: reaction
+                label: The pet's reaction (optional)
+                type: string
+                description: A little handwritten line, e.g. "she's head-booping you"
           - name: gift
             label: Offer a gift option
             type: boolean
