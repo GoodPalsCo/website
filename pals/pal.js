@@ -180,8 +180,8 @@
     html += '<section class="card order" id="order">';
     html += "<h2>" + esc(S.title || (pet ? "Order for " + pet : "Order")) + "</h2>";
     // order-style feature: the artwork floats top-right in the order card ("what you get" and the price sit beside it)
-    if (P.feature && fStyle === "order") html += '<figure class="art-frame af-polaroid af-order"><span class="af-img"><img src="' + esc(P.feature) +
-      '" alt="' + esc(P.featureAlt || "Work by " + P.name) + '"></span></figure>';
+    if (P.feature && fStyle === "order") html += '<div class="af-order"><figure class="art-frame af-polaroid"><span class="af-img"><img src="' + esc(P.feature) +
+      '" alt="' + esc(P.featureAlt || "Work by " + P.name) + '"></span></figure></div>';
     // what the buyer gets, as a small line under the heading (the slider already shows the starting price)
     if (String(S.you_get || "").trim()) html += '<p class="starts">' + txt(S.you_get) + "</p>";
     html += '<div class="amount-row"><span class="amount" id="amt">' + money(start) + '</span><span class="tier" id="tier"></span></div>';
