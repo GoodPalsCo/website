@@ -10,7 +10,8 @@ location: Burnaby, BC
 photo: /images/pals/ellen/nala-hi.jpg
 photo_alt: Nala raising her paw to say hi
 feature: /images/pals/ellen/portrait-dog-watercolour.jpg
-feature_alt: Watercolour portrait of Nala's friend Flynn (postcard sized)
+feature_alt: Watercolour portrait of a border collie
+feature_note: Flynn
 instagram: goodpals.ca
 about:
   title: About Ellen
