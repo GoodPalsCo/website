@@ -788,3 +788,8 @@ body.pal-page main { position: relative; }
 /* zoom in a little on the artwork in the order-box polaroid */
 .af-order .af-img { overflow: hidden; }
 .af-order .af-img img { transform: scale(1.2); transform-origin: 50% 40%; }
+/* handwritten "starting at:" over the price */
+.amt-wrap { position: relative; display: inline-block; }
+.start-note { position: absolute; left: 4px; bottom: 100%; margin-bottom: -2px; white-space: nowrap; transform: rotate(-4deg); transform-origin: left bottom;
+  font-family: 'Reenie Beanie', cursive; font-size: 1.6rem; line-height: 1; color: #8438C0; pointer-events: none; }
+@media (max-width: 860px) { .start-note { font-size: 1.4rem; } }

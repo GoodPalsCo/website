@@ -180,7 +180,8 @@
     html += '<section class="card order" id="order">';
     html += "<h2>" + esc(S.title || (pet ? "Order for " + pet : "Order")) + "</h2>";
     // order-style feature: the artwork sits on the right; "what you get" on the left, with the price at the bottom so it sits right on top of the slider
-    var amountRow = '<div class="amount-row"><span class="amount" id="amt">' + money(start) + '</span><span class="tier" id="tier"></span></div>';
+    // handwritten "starting at:" over the price; only shown while the price is the starting price
+    var amountRow = '<div class="amount-row"><span class="amt-wrap"><span class="start-note" id="startNote">starting at:</span><span class="amount" id="amt">' + money(start) + '</span></span><span class="tier" id="tier"></span></div>';
     var getsHtml = String(S.you_get || "").trim() ? '<p class="starts">' + txt(S.you_get) + "</p>" : "";
     if (P.feature && fStyle === "order") {
       html += '<div class="order-head"><div class="oh-text">' + getsHtml + amountRow + "</div>" +
@@ -275,6 +276,8 @@
       var sv = Math.min(Math.max(v, start), max);
       slider.style.setProperty("--pct", ((sv - start) / (max - start) * 100) + "%");
       amtEl.textContent = money(v);
+      var sn = document.getElementById("startNote");
+      if (sn) sn.style.visibility = v === start ? "visible" : "hidden";
       slider.setAttribute("aria-valuetext", money(v));
 
       var t = null;
