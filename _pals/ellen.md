@@ -11,10 +11,6 @@ photo: /images/pals/ellen/nala-hi.jpg
 photo_alt: Nala raising her paw to say hi
 feature: /images/pals/ellen/portrait-dog-watercolour.jpg
 feature_alt: Watercolour portrait of Nala's friend Flynn (postcard sized)
-intro: >-
-  Ellen is the self-proclaimed crazy pet lady behind Good Pals & Co. and a
-  makeup artist in the film industry. She's painting postcard-sized portraits of
-  your pets, and your contribution goes toward Nala's vet bills.
 instagram: goodpals.ca
 about:
   title: About Ellen
