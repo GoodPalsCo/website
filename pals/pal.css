@@ -739,8 +739,8 @@ body.pal-page main { position: relative; }
 }
 .order-head { display: grid; grid-template-columns: minmax(0, 1fr) 44%; gap: 22px; align-items: stretch; margin: 2px 0 6px; }
 .order-head .oh-text { display: flex; flex-direction: column; }
-.order-head .starts { margin: 0 !important; }
-.order-head .amount-row { margin: auto 0 4px; padding-top: 14px; }
+.order-head .starts { margin: auto 0 !important; } /* centred in the space between the heading and the price */
+.order-head .amount-row { margin: 0 0 4px; padding-top: 14px; }
 .af-order { width: 100%; max-width: 175px; justify-self: end; margin: 12px 4px 14px 0; position: relative; isolation: isolate; }
 .af-order .af-polaroid { padding: 8px 8px 30px; transform: rotate(2.5deg); }
 /* Ellen's crumpled kraft paper behind the polaroid */
