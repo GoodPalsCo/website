@@ -407,3 +407,30 @@ img { max-width: 100%; }
   .gw h2 { font-size: 1.6rem; }
 }
 @media (prefers-reduced-motion: reduce) { .gw[open] { animation: none; } }
+
+/* more colour (Dec 7): lilac card, crayon confetti, date tickets */
+.gw-card { background: var(--lilac-soft); border-color: var(--ink); box-shadow: 10px 11px 0 var(--citron), 10px 11px 0 2.5px var(--ink); overflow: visible; }
+.gw-d { position: absolute; height: auto; pointer-events: none; }
+.gw-d.d1 { left: 18px; top: 22px; width: 44px; transform: rotate(-14deg); }
+.gw-d.d2 { left: 70px; top: 58px; width: 34px; transform: scaleX(-1) rotate(-8deg); }
+.gw-d.d3 { left: 16px; bottom: 70px; width: 46px; transform: rotate(10deg); }
+.gw-d.d4 { right: 22px; bottom: 96px; width: 26px; transform: rotate(16deg); }
+.gw-d.d5 { right: 84px; top: 70px; width: 36px; transform: rotate(-10deg); opacity: .85; }
+.gw-card:focus { outline: none; }
+.gw .note-hand { color: #C8331F; }
+.gw h2 .swipe { background-size: 100% 42%; }
+.gw .gw-dates { font-weight: 800; font-size: 1rem; line-height: 2; }
+.gw .gw-dates .tix { display: inline-block; padding: 1px 12px; border: 2px solid var(--ink); border-radius: 8px 12px 9px 13px; font-family: var(--display); font-size: 1.1rem; line-height: 1.5; }
+.gw .gw-dates .t1 { background: var(--citron); transform: rotate(-3deg); }
+.gw .gw-dates .t2 { background: #FFB4A6; transform: rotate(2.5deg); }
+.gw-x { background: var(--paper); border-color: var(--ink); }
+.gw-x:focus-visible, .gw-later:focus-visible { outline: 3px solid var(--purple); outline-offset: 2px; }
+.gw-btns .btn:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+.gw-later { color: var(--ink); }
+.gw .gw-small { color: #3a3638; }
+@media (max-width: 700px) {
+  .gw-d.d2 { left: 54px; top: 46px; width: 28px; }
+  .gw-d.d3 { left: 8px; bottom: 84px; width: 34px; }
+  .gw-d.d4 { right: 12px; bottom: 110px; width: 22px; }
+  .gw-d.d5 { right: 60px; top: 74px; width: 28px; }
+}

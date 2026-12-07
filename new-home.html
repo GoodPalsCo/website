@@ -22,7 +22,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Reenie+Beanie&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="home.css?v=2">
+  <link rel="stylesheet" href="home.css?v=3">
 </head>
 <body>
 
@@ -144,7 +144,12 @@
 
 <!-- Giveaway pop-up: home page only. Shows once per visitor, a few seconds after the page opens, and switches itself off when entries close (Dec 21, 11:59 pm Pacific). Add ?giveaway=1 to the address to see it again. -->
 <dialog class="gw" id="giveaway" aria-labelledby="gw-title">
-  <div class="gw-card">
+  <div class="gw-card" tabindex="-1" autofocus>
+    <img class="gw-d d1" src="images/pals/doodles/heart-red.png" alt="">
+    <img class="gw-d d2" src="images/pals/doodles/sparks-citron.png" alt="">
+    <img class="gw-d d3" src="images/pals/doodles/flower-purple.png" alt="">
+    <img class="gw-d d4" src="images/pals/doodles/heart-small-red.png" alt="">
+    <img class="gw-d d5" src="images/pals/doodles/paw-ink.png" alt="">
     <button class="gw-x" type="button" data-close aria-label="Close">
       <svg viewBox="0 0 24 24" fill="none" stroke="#1e1e1e" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
     </button>
@@ -154,9 +159,9 @@
       <img class="gw-star" src="images/pals/doodles/star-purple.png" alt="">
     </div>
     <p class="note-hand">psst, pal…</p>
-    <h2 id="gw-title">Win a holiday pet portrait</h2>
+    <h2 id="gw-title">Win a <span class="swipe">holiday pet portrait</span></h2>
     <p>2 of our 24 Pals of Christmas are free! Enter for a chance to have your pal painted as a postcard-sized original watercolour.</p>
-    <p class="gw-dates"><span>Draws:</span> Dec 15 and Dec 22, one pal each</p>
+    <p class="gw-dates">Draws on <span class="tix t1">Dec 15</span> and <span class="tix t2">Dec 22</span><br>one pal each</p>
     <div class="gw-btns">
       <a class="btn btn-main" href="https://order.goodpals.ca/giveaway">Enter my pal</a>
       <button class="gw-later" type="button" data-close>Maybe later</button>
