@@ -45,18 +45,17 @@ cause:
     and has a great chance at remission. A journey ahead, but hopeful!
 why:
   title: Why I do this
-  text: >+
+  text: >
     It started in August with atypical symptoms. The vet bills piled up fast,
-    and so did the worry. When the diagnosis came, lymphoma, I was feeling quite
-    lost under the emotional and financial load. That's when it hit me - if we
-    are going through this, so must many others. That's how Good Pals & Co.
+    and so did the worry. When the diagnosis came, I was feeling quite lost
+    under the emotional and financial load: lymphoma. That's when it hit me - if
+    we are going through this, so must many others. That's how Good Pals & Co.
     started. And we are just at the beginning. 
 
 
     Nala started treatment on November 18 and has a good chance at remission! We
     have a journey ahead, but we're snuggling our way through it and feeling
     hopeful.
-
   signoff: Nala & Ellen
 steps:
   - Pick your amount
