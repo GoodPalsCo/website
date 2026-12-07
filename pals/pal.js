@@ -53,6 +53,15 @@
       '<image href="' + f.src + '" x="0" y="0" width="' + f.w + '" height="' + f.h + '"/>' +
       "</svg></figure>";
   }
+  // hand-drawn charcoal outline for artwork (two loose, overlapping strokes)
+  var CHARCOAL = '<svg class="af-line" viewBox="0 0 100 130" preserveAspectRatio="none" aria-hidden="true">' +
+    '<path d="M3 4 C28 2.5 62 4.5 97.5 3 C96.5 40 98 88 96.8 127 C66 128.5 34 126.5 2.5 127.8 C4 88 2 42 3 4 Z"/>' +
+    '<path d="M5.5 1.5 C40 4.2 70 1.8 95 5.5 C98.5 48 95 92 98.8 124.5 C64 126.8 30 129.5 1 125.5 C3.5 84 0.8 40 5.5 1.5"/></svg>';
+  // spiral binding for the sketchbook: one ring per 26px, drawn as a repeating pattern
+  var RINGS = '<svg class="sb-rings" aria-hidden="true" width="100%" height="34"><defs><pattern id="sbRing" width="26" height="34" patternUnits="userSpaceOnUse">' +
+    '<circle cx="13" cy="24" r="3.2" fill="#E9DFCF"/>' +
+    '<path d="M9.5 24 C8 15 9 6 13.5 4 C18 2.5 18.5 10 16.5 23.5" fill="none" stroke="#3A3440" stroke-width="2.4" stroke-linecap="round"/></pattern></defs>' +
+    '<rect x="6" y="0" width="calc(100% - 12px)" height="34" fill="url(#sbRing)"/></svg>';
   var SPARKS = '<svg class="sparks" viewBox="0 0 40 40" aria-hidden="true"><path d="M8 16 L13 3"/><path d="M17 23 L30 11"/><path d="M21 34 L36 31"/></svg>';
   function photo(src, alt, cls) {
     if (!src) return "";
@@ -104,14 +113,25 @@
   /* ---------- top bar ---------- */
   html += '<a href="/" class="logo-link"><img class="logo" src="/logo.png" alt="Good Pals &amp; Co."></a>';
 
-  html += '<div class="pal-top">';
+  var noHead = P.showHeader === false;
+  var sketch = !!P.feature && String(P.featureFrame || "").toLowerCase() === "sketchbook";
+  html += '<div class="pal-top' + (noHead ? " no-head" : "") + (sketch ? " has-sketch" : "") + '">';
 
   /* ---------- intro (no card, keeps it light) ---------- */
+  var headStart = html.length;
   html += '<section class="pal-intro">';
   // Main image: "feature" (what they make) if set, otherwise the pet photo. A feature sits in the wonky rectangle (Ellen's frame for artwork).
-  if (P.feature) {
+  var fNote = String(P.featureNote || "").trim();
+  var fStyle = String(P.featureFrame || "order").toLowerCase();
+  if (P.feature && (fStyle === "polaroid" || fStyle === "charcoal")) {
+    // clean frame for the artwork: a polaroid, or a hand-drawn charcoal outline (no stickers)
+    html += '<div class="main-wrap"><figure class="art-frame af-' + fStyle + '">' +
+      '<span class="af-img"><img src="' + esc(P.feature) + '" alt="' + esc(P.featureAlt || "Work by " + P.name) + '">' +
+      (fStyle === "charcoal" ? CHARCOAL : "") + "</span>" +
+      (fNote ? "<figcaption>" + esc(fNote) + "</figcaption>" : "") + "</figure></div>";
+  } else if (P.feature && fStyle !== "order") {
     html += '<div class="main-wrap">' + framed("d2", P.feature, P.featureAlt || "Work by " + P.name, "main is-feature") +
-      (String(P.featureNote || "").trim() ? '<p class="feature-note">' + esc(P.featureNote) + "</p>" : "") + "</div>";
+      (fNote ? '<p class="feature-note">' + esc(fNote) + "</p>" : "") + "</div>";
   } else {
     html += framed("d1", P.photo, P.photoAlt || pet || P.name, "main");
   }
@@ -134,6 +154,15 @@
     linksHtml += "</p>";
   }
   html += dd("paw-ink", "dd-intro") + "</section>";
+  // "Show the name header" off in the CMS: drop the photo/name block and keep a heading for screen readers only
+  if (noHead) html = html.slice(0, headStart) + '<h1 class="sr-only">' + esc(P.note ? P.note.charAt(0).toUpperCase() + P.note.slice(1) : (pet ? pet + " & " + P.name : P.name)) + "</h1>";
+  // sketchbook style: the artwork, big, in a spiral sketchbook on the background (takes the header's place)
+  if (P.feature && fStyle === "sketchbook") {
+    html = html.slice(0, headStart) + (noHead ? html.slice(headStart) : "") +
+      '<section class="pal-sketch"><figure class="sketchbook"><div class="sb-cover" aria-hidden="true"></div><div class="sb-page">' + RINGS +
+      '<img src="' + esc(P.feature) + '" alt="' + esc(P.featureAlt || "Work by " + P.name) + '">' +
+      (fNote ? "<figcaption>" + esc(fNote) + "</figcaption>" : "") + "</div></figure></section>";
+  }
 
   /* ---------- order card ---------- */
   if (start) {
@@ -150,6 +179,9 @@
     }
     html += '<section class="card order" id="order">';
     html += "<h2>" + esc(S.title || (pet ? "Order for " + pet : "Order")) + "</h2>";
+    // order-style feature: the artwork floats top-right in the order card ("what you get" and the price sit beside it)
+    if (P.feature && fStyle === "order") html += '<figure class="art-frame af-polaroid af-order"><span class="af-img"><img src="' + esc(P.feature) +
+      '" alt="' + esc(P.featureAlt || "Work by " + P.name) + '"></span></figure>';
     // what the buyer gets, as a small line under the heading (the slider already shows the starting price)
     if (String(S.you_get || "").trim()) html += '<p class="starts">' + txt(S.you_get) + "</p>";
     html += '<div class="amount-row"><span class="amount" id="amt">' + money(start) + '</span><span class="tier" id="tier"></span></div>';
@@ -185,17 +217,19 @@
   }
   /* ---------- the story, in tabs ---------- */
   var about = P.about || {}, ps = P.petStory || {}, cause = P.cause || {}, why = P.why || {};
-  var tabs = [];
+  var tabs = [], topPhotos = "";
   if (filled(ps)) {
     var pp = (ps.photos || []).slice(0, 3).map(function (s, k) { return framed(["d3", "d2", "d5"][k % 3], s, pet ? "Photo of " + pet : "", "small"); }).join("");
-    tabs.push({ id: "pet", label: ps.title || (pet ? "Meet " + pet : "Their pet"), body: paras(ps.text) + (pp ? '<div class="pet-row">' + pp + "</div>" : "") });
+    if (pp && noHead) topPhotos = '<div class="pet-row pet-top">' + pp + "</div>";
+    // without the name header, the pet photos open the story card instead of sitting in the "Meet" tab
+    tabs.push({ id: "pet", label: ps.title || (pet ? "Meet " + pet : "Their pet"), body: paras(ps.text) + (pp && !noHead ? '<div class="pet-row">' + pp + "</div>" : "") });
   }
   if (filled(about)) tabs.push({ id: "about", label: about.title || "About " + P.name, body: paras(about.text) });
   if (filled(cause)) tabs.push({ id: "cause", label: cause.title || "What it's for", body: paras(cause.text) });
   if (filled(why)) tabs.push({ id: "why", label: why.title || "Why I do this",
     body: '<blockquote>' + paras(why.text) + "</blockquote>" + (why.signoff ? '<p class="signoff"><span>' + esc(why.signoff) + "</span></p>" : "") });
   if (tabs.length || leadHtml || linksHtml) {
-    html += '<section class="card story">' + dd("flower-purple", "dd-story-tl") + dd("fish", "dd-story-br") + leadHtml + (tabs.length ? '<div class="tabs" role="tablist">' : "");
+    html += '<section class="card story">' + dd("flower-purple", "dd-story-tl") + dd("fish", "dd-story-br") + topPhotos + leadHtml + (tabs.length ? '<div class="tabs" role="tablist">' : "");
     tabs.forEach(function (t, i) {
       html += '<button type="button" role="tab" id="tab-' + t.id + '" aria-controls="panel-' + t.id + '" aria-selected="' + (i === 0) + '"' + (i ? ' tabindex="-1"' : "") + ">" + esc(t.label) + "</button>";
     });

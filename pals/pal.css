@@ -715,3 +715,57 @@ body.pal-page main { position: relative; }
 .feature-note { position: relative; z-index: 2; margin: 2px 0 0; text-align: center; transform: rotate(-3deg);
   font-family: 'Reenie Beanie', cursive; font-size: 1.6rem; line-height: 0.95; color: #8438C0; }
 @media (max-width: 860px) { .feature-note { font-size: 1.3rem; } }
+
+/* ---------- artwork frames: polaroid / charcoal (featureFrame) ---------- */
+.art-frame { margin: 0; position: relative; }
+.art-frame .af-img { display: block; position: relative; aspect-ratio: 3 / 4; }
+.art-frame img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.art-frame figcaption { font-family: 'Reenie Beanie', cursive; line-height: 1; text-align: center; }
+.af-polaroid { background: #fff; padding: 10px 10px 0; transform: rotate(-2deg);
+  box-shadow: 0 1px 2px rgba(40,30,60,.12), 0 10px 22px -8px rgba(40,30,60,.28); }
+.af-polaroid figcaption { font-size: 1.55rem; color: #3a3340; padding: 8px 4px 10px; min-height: 40px; }
+.af-polaroid:not(:has(figcaption)) { padding-bottom: 40px; }
+.af-line { position: absolute; inset: -9px -10px; width: calc(100% + 20px); height: calc(100% + 18px); overflow: visible; pointer-events: none; }
+.af-line path { fill: none; stroke: #2E2A30; stroke-width: 2.6px; vector-effect: non-scaling-stroke; stroke-linecap: round; filter: url(#gp-crayon); opacity: .9; }
+.af-line path + path { stroke-width: 1.6px; opacity: .65; }
+.art-frame.af-charcoal { transform: rotate(-1deg); }
+.art-frame.af-charcoal figcaption { font-size: 1.6rem; color: #2E2A30; margin-top: 16px; transform: rotate(-2deg); }
+@media (max-width: 860px) {
+  .af-polaroid { padding: 6px 6px 0; }
+  .af-polaroid figcaption { font-size: 1.15rem; padding: 5px 2px 7px; min-height: 26px; }
+  .af-polaroid:not(:has(figcaption)) { padding-bottom: 24px; }
+  .art-frame.af-charcoal figcaption { font-size: 1.2rem; margin-top: 12px; }
+  .af-line { inset: -6px -6px; width: calc(100% + 12px); height: calc(100% + 12px); }
+}
+.af-order { float: right; width: 46%; max-width: 190px; margin: 6px -8px 10px 14px; padding: 8px 8px 30px; transform: rotate(2.5deg); }
+.order #slider, .order .ends { clear: both; }
+@media (max-width: 860px) { .af-order { width: 40%; padding: 6px 6px 22px; margin: 6px -4px 8px 12px; } }
+/* no name header (show_header: false): the story card moves up next to the order card */
+@media (min-width: 861px) { .pal-top.no-head > .story { grid-row: 1; margin-top: 0 !important; } }
+.pal-top.no-head { grid-template-rows: auto; }
+.sr-only { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.pal-page .pet-row.pet-top { margin: 0 0 18px; }
+.pal-page .pet-row.pet-top .pet-photo { margin-top: 0; }
+/* ---------- sketchbook (feature_frame: sketchbook) ---------- */
+.pal-sketch { padding: 8px 10px 6px; }
+.sketchbook { position: relative; margin: 0 auto; width: min(100%, 370px); transform: rotate(-2deg); isolation: isolate; }
+/* Ellen's crumpled kraft paper, tilted behind the sketchbook */
+.sketchbook::before { content: ""; position: absolute; inset: -34px -46px -30px -40px; z-index: -1; transform: rotate(5deg);
+  background: url(/images/pals/kraft-scrap.webp) center / 100% 100% no-repeat; filter: drop-shadow(0 6px 10px rgba(120,80,40,.18)); }
+.sb-cover { display: none; }
+.sb-page { position: relative; background: linear-gradient(180deg, #EAEBEA 0%, #DEDFDE 55%, #D0D0CF 100%); border-radius: 3px; padding: 30px 26px 18px; box-shadow: 0 4px 12px -4px rgba(90,60,30,.3); }
+.sb-rings { position: absolute; top: -18px; left: 0; right: 0; width: 100%; overflow: visible; }
+.sb-page img { display: block; width: 100%; aspect-ratio: 3 / 4; object-fit: cover;
+  -webkit-mask-image: radial-gradient(ellipse 68% 68% at 50% 48%, #000 62%, transparent 100%); mask-image: radial-gradient(ellipse 68% 68% at 50% 48%, #000 62%, transparent 100%); }
+.sb-page figcaption { font-family: 'Reenie Beanie', cursive; font-size: 1.8rem; line-height: 1; color: #3A3440; text-align: right; margin: 4px 6px 0 0; transform: rotate(-2deg); }
+@media (min-width: 861px) {
+  .pal-top.has-sketch > .pal-sketch { grid-column: 1; grid-row: 1; }
+  .pal-top.has-sketch > .story { grid-column: 1; grid-row: 2 !important; margin-top: 18px !important; }
+  .pal-top.has-sketch > .order-col { grid-column: 2; grid-row: 1 / span 2; }
+}
+@media (max-width: 860px) {
+  .sketchbook { width: min(72%, 300px); margin-top: 26px; }
+  .sketchbook::before { inset: -14px -24px -16px -22px; }
+  .sb-page { padding: 24px 20px 14px; }
+  .sb-page figcaption { font-size: 1.45rem; }
+}
