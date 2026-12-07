@@ -48,9 +48,9 @@ content:
         default: true
         description: Keep on until launch. People with the link can still see the page.
       - name: note
-        label: Handwritten note at the top
+        label: Page title (tabs and link previews)
         type: string
-        description: Short and cheeky, e.g. "fixing bikes for Max".
+        description: Shown as the title in browser tabs and when the link is shared, e.g. "painting for Nala". Also shown on the "Meet the pals" card.
       - name: offer
         label: What they offer
         type: string
@@ -75,10 +75,27 @@ content:
         label: Describe the main image
         type: string
         description: For screen readers, e.g. "Watercolour portrait of a black and white dog".
+      - name: feature_frame
+        label: Where the main image goes
+        type: select
+        default: order
+        options:
+          values:
+            - { value: sketchbook, label: "Big, in a sketchbook at the top" }
+            - { value: order, label: "In the order box, as a polaroid" }
+            - { value: polaroid, label: "At the top, as a polaroid" }
+            - { value: charcoal, label: "At the top, with a charcoal outline" }
+            - { value: doodle, label: "At the top, in a doodle frame" }
+        description: Sketchbook = big, top left on desktop (above the story box), at the very top on phones. Order box = small polaroid next to the price.
       - name: feature_note
         label: Handwritten line under the main image (optional)
         type: string
-        description: Short, e.g. "one I painted earlier".
+        description: Short, e.g. "one I painted earlier". Shown in the sketchbook and under top frames, not in the order box.
+      - name: show_header
+        label: Show the name header at the top
+        type: boolean
+        default: true
+        description: The photo + "painting for Nala / Nala & Ellen" block at the top. Off = the page starts with the order box and the story box, and the pet photos move to the top of the story box.
       - name: intro
         label: Short intro
         type: text
@@ -87,6 +104,25 @@ content:
         label: Instagram handle
         type: string
         description: Without the @. Leave empty to hide.
+      - name: instagram_posts
+        label: Latest Instagram posts (up to 6)
+        type: object
+        list:
+          max: 6
+        description: Optional. Shown as little polaroids at the bottom of the page. Add your newest posts here, newest first.
+        fields:
+          - name: image
+            label: Picture
+            type: image
+            description: The post's photo (a screenshot works too). Square crops look best.
+          - name: link
+            label: Post link
+            type: string
+            description: On Instagram, tap ... on the post, then Copy link, and paste it here.
+          - name: caption
+            label: Describe the picture
+            type: string
+            description: For screen readers, e.g. "Watercolour of Flynn the dog".
       - name: website
         label: Website
         type: string
@@ -125,10 +161,6 @@ content:
         label: Their pet
         type: object
         fields:
-          - name: note
-            label: Handwritten note
-            type: string
-            description: e.g. "she says hi"
           - name: title
             label: Heading
             type: string
