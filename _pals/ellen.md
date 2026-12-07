@@ -18,14 +18,9 @@ instagram: goodpals.ca
 about:
   title: About Ellen
   text: >-
-    Ellen spent years in marketing and business before following her heart into
-    art, and today she works as a makeup artist in the film industry.
-
-
-    Film schedules are always changing. When she's on a project she's busy, but
-    there are often days or weeks off between projects. That makes regular
-    volunteering or a side job hard to commit to, so she paints in those gaps
-    instead, turning what she loves into a way to help.
+    Ellen is the self-proclaimed crazy pet lady behind Good Pals & Co., and
+    Nala's human. She spent years in marketing and business before following her
+    heart into art, and today she works as a makeup artist in the film industry.
 pet_story:
   title: Meet Nala
   text: >-
