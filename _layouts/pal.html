@@ -11,14 +11,15 @@
   {% if page.hide_from_google %}<meta name="robots" content="noindex">{% endif %}
   <meta property="og:title" content="{{ gp_title }}">
   <meta property="og:site_name" content="Good Pals &amp; Co.">
-  {% if page.photo %}<meta property="og:image" content="{{ page.photo | absolute_url }}">{% endif %}
+  {% assign gp_img = page.feature | default: page.photo %}
+  {% if gp_img %}<meta property="og:image" content="{{ gp_img | absolute_url }}">{% endif %}
 
   <link rel="icon" href="/favicon.ico">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Reenie+Beanie&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/style.css?v=46">
-  <link rel="stylesheet" href="/pals/pal.css?v=27">
+  <link rel="stylesheet" href="/pals/pal.css?v=28">
   <script>
     /* Filled in automatically from the Pages CMS form. Edit the profile in Pages CMS, not here. */
     window.PAL = {
@@ -34,6 +35,9 @@
       where: {{ page.location | jsonify }},
       photo: {{ page.photo | jsonify }},
       photoAlt: {{ page.photo_alt | jsonify }},
+      feature: {{ page.feature | jsonify }},
+      featureAlt: {{ page.feature_alt | jsonify }},
+      featureNote: {{ page.feature_note | jsonify }},
       intro: {{ page.intro | jsonify }},
       instagram: {{ page.instagram | jsonify }},
       website: {{ page.website | jsonify }},
@@ -53,6 +57,6 @@
 </svg>
 
   <main id="pal"></main>
-  <script src="/pals/pal.js?v=27"></script>
+  <script src="/pals/pal.js?v=28"></script>
 </body>
 </html>

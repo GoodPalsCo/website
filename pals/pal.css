@@ -708,3 +708,10 @@ body.pal-page main { position: relative; }
 .pal-page .covers p.c-react { font-family: 'Reenie Beanie', cursive; font-weight: 400; font-size: 1.85rem !important; line-height: 1 !important; color: #8438C0; margin: 6px 0 8px 30px !important; transform: rotate(-1.5deg); transform-origin: left; }
 .pal-page .covers p.c-react::before { content: "\2665"; font-family: var(--ui); font-size: 0.9rem; color: #E64B3B; margin-right: 8px; position: relative; top: -3px; }
 @media (max-width: 600px) { .pal-page .covers p.c-react { font-size: 1.6rem !important; margin-left: 24px !important; } }
+
+/* ---------- main image = what they make (feature) ---------- */
+.main-wrap { position: relative; }
+.main-wrap .pet-photo.main.is-feature { margin: -10px -8px -6px; transform: rotate(1.5deg); }
+.feature-note { position: relative; z-index: 2; margin: 2px 0 0; text-align: center; transform: rotate(-3deg);
+  font-family: 'Reenie Beanie', cursive; font-size: 1.6rem; line-height: 0.95; color: #8438C0; }
+@media (max-width: 860px) { .feature-note { font-size: 1.3rem; } }

@@ -108,7 +108,13 @@
 
   /* ---------- intro (no card, keeps it light) ---------- */
   html += '<section class="pal-intro">';
-  html += framed("d1", P.photo, P.photoAlt || pet || P.name, "main");
+  // Main image: "feature" (what they make) if set, otherwise the pet photo. A feature sits in the wonky rectangle (Ellen's frame for artwork).
+  if (P.feature) {
+    html += '<div class="main-wrap">' + framed("d2", P.feature, P.featureAlt || "Work by " + P.name, "main is-feature") +
+      (String(P.featureNote || "").trim() ? '<p class="feature-note">' + esc(P.featureNote) + "</p>" : "") + "</div>";
+  } else {
+    html += framed("d1", P.photo, P.photoAlt || pet || P.name, "main");
+  }
   html += '<div class="intro-text">';
   if (P.note) html += '<p class="note">' + esc(P.note) + "</p>";
   var big = pet || P.name;
