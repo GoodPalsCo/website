@@ -903,3 +903,17 @@ body.pal-page.mp-page { padding-bottom: clamp(240px, 30vw, 420px); }
   .pal-intro .pet-photo.main { width: 250px; margin: -6px 0 0 -10px; }
   .pal-intro .intro-text { width: 100%; }
 }
+
+/* order card: "Order a portrait" sits beside the artwork (Dec 7); laptops get an even wider order card */
+.order-head > .oh-text > h2 { grid-column: 1 / -1; grid-row: 1; align-self: start; }
+.order-head .starts { grid-row: 2; }
+.order-head .af-order { grid-row: 2; }
+.order-head .amount-row { grid-row: 3; }
+@media (min-width: 861px) {
+  .pal-top { grid-template-columns: minmax(0, 1fr) minmax(0, 580px); gap: 36px; }
+  body.pal-page main { max-width: 1080px; }
+  .order-head { grid-template-columns: minmax(0, 1fr) 40%; row-gap: 4px; }
+  .order-head > .oh-text > h2 { grid-column: 1; grid-row: 1; margin-top: 4px; }
+  .order-head .af-order { grid-row: 1 / span 2; margin-top: 0; }
+  .order-head .starts { align-self: center; }
+}

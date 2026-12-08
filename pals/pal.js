@@ -176,13 +176,14 @@
         "</div>";
     }
     html += '<section class="card order" id="order">';
-    html += "<h2>" + esc(S.title || (pet ? "Order for " + pet : "Order")) + "</h2>";
+    var orderH2 = "<h2>" + esc(S.title || (pet ? "Order for " + pet : "Order")) + "</h2>";
+    if (!(P.feature && fStyle === "order")) html += orderH2; // with the order-style artwork, the heading sits beside it (inside .order-head)
     // order-style feature: the artwork sits on the right; "what you get" on the left, with the price at the bottom so it sits right on top of the slider
     // handwritten "starting at:" over the price; only shown while the price is the starting price
     var amountRow = '<div class="amount-row"><span class="amt-wrap"><span class="start-note" id="startNote">starting at:</span><span class="amount" id="amt">' + money(start) + '</span></span><span class="tier" id="tier"></span></div>';
     var getsHtml = String(S.you_get || "").trim() ? '<p class="starts">' + txt(S.you_get) + "</p>" : "";
     if (P.feature && fStyle === "order") {
-      html += '<div class="order-head"><div class="oh-text">' + getsHtml + amountRow + "</div>" +
+      html += '<div class="order-head"><div class="oh-text">' + orderH2 + getsHtml + amountRow + "</div>" +
         '<div class="af-order"><figure class="art-frame af-polaroid"><span class="af-img"><img src="' + esc(P.feature) +
         '" alt="' + esc(P.featureAlt || "Work by " + P.name) + '"></span></figure></div></div>';
     } else {
