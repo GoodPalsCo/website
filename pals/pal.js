@@ -307,7 +307,7 @@
       var c = "";
       if (reached.length) {
         var cur = reached[reached.length - 1];
-        c += '<p class="c-now"><span class="chk">\u2713</span><span>Your ' + money(v) + esc(who) + " covers " + txt(lower(cur.covers)) + "</span></p>";
+        c += '<p class="c-now"><span class="chk">\u2713</span><span>Covers ' + txt(lower(cur.covers)) + "</span></p>";
         // the pet's little reaction, in handwriting (optional, per slider line)
         if (String(cur.reaction || "").trim()) c += '<p class="c-react">' + txt(cur.reaction) + "</p>";
       }
@@ -335,11 +335,34 @@
     };
     // redraw at most once per screen frame while dragging (phones fire "input" much faster than they can repaint)
     var rafId = 0;
-    slider.addEventListener("input", function () {
+    var onSlide = function () {
       if (customV !== null) { customV = null; var ci = document.getElementById("customAmt"); if (ci) { ci.value = ""; ci.removeAttribute("aria-invalid"); } }
       if (rafId) return;
       rafId = requestAnimationFrame(function () { rafId = 0; update(); });
+    };
+    slider.addEventListener("input", onSlide);
+
+    // Touch screens: follow the finger directly. A phone's own slider only moves once you've grabbed the little paw
+    // exactly, and waits to see if you meant to scroll. Here a touch anywhere on the bar jumps there and drags right away.
+    // (Mouse and keyboard keep the normal slider behaviour.)
+    var dragging = false;
+    var setFromX = function (x) {
+      var r = slider.getBoundingClientRect(), thumb = 34;
+      var f = Math.min(1, Math.max(0, (x - r.left - thumb / 2) / (r.width - thumb)));
+      var v = start + Math.round(f * (max - start) / step) * step;
+      if (String(v) !== slider.value) { slider.value = v; onSlide(); }
+    };
+    slider.addEventListener("pointerdown", function (e) {
+      if (e.pointerType !== "touch") return;
+      e.preventDefault();
+      dragging = true;
+      try { slider.setPointerCapture(e.pointerId); } catch (err) {}
+      setFromX(e.clientX);
     });
+    slider.addEventListener("pointermove", function (e) { if (dragging && e.pointerType === "touch") { e.preventDefault(); setFromX(e.clientX); } });
+    var stop = function () { if (dragging) { dragging = false; slider.dispatchEvent(new Event("change", { bubbles: true })); } };
+    slider.addEventListener("pointerup", stop);
+    slider.addEventListener("pointercancel", stop);
     var cToggle = document.getElementById("customToggle"), cField = document.getElementById("customField"), cInput = document.getElementById("customAmt"), cHint = document.getElementById("customHint");
     if (cToggle && cField && cInput) {
       cToggle.addEventListener("click", function () {
