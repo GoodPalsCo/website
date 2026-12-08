@@ -159,15 +159,31 @@
       html{scroll-behavior:auto}
       *{transition:none !important}
     }
+    /* shared menu bar sits flush at the top, full width */
+    body.has-site-head > .site-head{margin:0 -16px 30px}
+    @media (max-width:700px){ body.has-site-head > .site-head{margin:0 -12px 22px} }
   </style>
+  <link rel="stylesheet" href="/site-head.css?v=3">
 </head>
-<body>
+<body class="has-site-head">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="wrap">
+    <a class="logo-link" href="/" aria-label="Good Pals &amp; Co. home"><img src="/logo.png" alt="Good Pals &amp; Co."></a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="/shop/">Shop &amp; support</a>
+      <a href="/pals/">Meet the pals</a>
+      <a href="/about.html">About</a>
+      <a href="/faq.html" aria-current="page">FAQ</a>
+    </nav>
+    <div class="head-right">
+      <a class="ig-btn" href="https://www.instagram.com/goodpals.ca/" target="_blank" rel="noopener" aria-label="Good Pals on Instagram (opens in a new tab)"><svg viewBox="0 0 24 24" fill="none" stroke="#1e1e1e" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r="0.6"></circle></svg></a>
+      <a class="btn" href="/sell/">Have something to sell?</a>
+    </div>
+  </div>
+</header>
 
-  <header class="top">
-    <a class="logo" href="index.html" aria-label="Good Pals &amp; Co. home"><img src="logo.png" alt="Good Pals &amp; Co."></a>
-  </header>
-
-  <main class="card">
+  <main class="card" id="main">
     <p class="note">Sniffing around? Love that.</p>
     <h1>Questions, <span class="swash">pal</span><svg class="whiskers" viewBox="0 0 40 40" aria-hidden="true"><g stroke="#9B6BE8" stroke-width="4.5" stroke-linecap="round" fill="none"><path d="M6 20 Q8 12 10 4"/><path d="M17 23 Q22 15 28 8"/><path d="M22 32 Q30 28 37 24"/></g></svg></h1>
     <p class="intro">Everything you might be wondering about Good Pals &amp; Co., all in one place. Can't find what you're looking for? Just ask.</p>
@@ -198,7 +214,7 @@
       <details>
         <summary>How does it work?</summary>
         <div class="answer">
-          <p>Each pal's offering works a little differently. For our first round of art, here's how it goes:</p>
+          <p>Each pal's offering works a little differently. For our pilot pal, Nala, here's how it goes:</p>
           <ol>
             <li>Pick your amount on a pal's page, starting at their minimum (for <a href="pals/nala-1/">Nala</a>, that's $50).</li>
             <li>Send a photo of your pet (or, for a gift, let them send their favourite later).</li>
