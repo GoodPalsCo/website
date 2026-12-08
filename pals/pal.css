@@ -886,3 +886,13 @@ body.pal-page.mp-page { padding-bottom: clamp(240px, 30vw, 420px); }
 @media (min-width: 861px) { .mp-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 1020px; } }
 @media (min-width: 561px) and (max-width: 860px) { .mp-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 560px) { .mp-grid { grid-template-columns: minmax(0, 1fr); } }
+
+/* laptops: wider order card, narrower story column; the price row always spans the order card so the tier badge never hides behind the artwork */
+@media (min-width: 861px) {
+  .pal-top { grid-template-columns: minmax(0, 1fr) minmax(0, 500px); gap: 40px; }
+  .pal-intro { grid-template-columns: 200px minmax(0, 1fr); gap: 24px; }
+}
+.order-head .oh-text { display: contents; }
+.order-head .starts { grid-column: 1; grid-row: 1; }
+.order-head .af-order { grid-column: 2; grid-row: 1; }
+.order-head .amount-row { grid-column: 1 / -1; grid-row: 2; padding-top: 6px; }
