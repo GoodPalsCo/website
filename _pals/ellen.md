@@ -63,7 +63,7 @@ slider:
   custom_amount: true
   you_get: >-
     A postcard-sized original portrait of your pet, in a 4×6" mat (outer size).
-    Same size painting at every price. Frames not included.
+    Same size painting at every price. Frame not included.
   start_covers: Her eye drops
   start_reaction: she's blinking slowly at you
   covers_note: The whole amount goes to Nala. The portrait is our thank-you.
