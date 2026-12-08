@@ -23,7 +23,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Reenie+Beanie&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="home.css?v=7">
+  <link rel="stylesheet" href="home.css?v=8">
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -32,6 +32,7 @@
   <div class="wrap">
     <a class="logo-link" href="./" aria-label="Good Pals &amp; Co. home"><img src="logo.png" alt="Good Pals &amp; Co."></a>
     <nav class="site-nav" aria-label="Main">
+      <a href="/" aria-current="page">Home</a>
       <a href="shop/">Shop &amp; support</a>
       <a href="pals/">Meet the pals</a>
       <a href="about.html">About</a>
@@ -96,6 +97,7 @@
           <span class="bar" aria-hidden="true"><span style="width: max(4%, {{ pct }}%)"></span></span>
         </div>
         {%- endif %}
+        <p class="drop"><span>🎁 Giveaway:</span> 2 free pet portraits, drawn Dec 15 and Dec 22.</p>
         <div class="btns">
           <a class="btn btn-main" href="{{ pal.url | relative_url }}">Order &amp; support {{ pal.pet | default: pal.title }}</a>
           <a class="btn btn-line" href="https://order.goodpals.ca/giveaway">Enter the giveaway</a>

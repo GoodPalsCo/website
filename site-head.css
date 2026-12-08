@@ -40,7 +40,7 @@ body.has-site-head > main { margin-left: auto; margin-right: auto; width: 100%; 
 @media (max-width: 700px) {
   .site-head .wrap { padding: 10px 14px; gap: 6px 12px; }
   .site-head .logo-link img { width: 84px; }
-  .site-head .site-nav { order: 3; flex-basis: 100%; gap: 0 16px; font-size: .94rem; }
+  .site-head .site-nav { order: 3; flex-basis: 100%; gap: 0 10px; font-size: .88rem; justify-content: space-between; flex-wrap: nowrap; white-space: nowrap; }
   .site-head .head-right { margin-left: auto; gap: 10px; }
   .site-head .btn { font-size: .86rem; padding: 11px 14px; }
   body.has-site-head > .site-head { margin-bottom: 24px; }
@@ -55,3 +55,5 @@ body.has-site-head .site-foot a { color: #1e1e1e; }
 body.has-site-head .site-foot a:hover { color: #7A45D6; }
 body.has-site-head .site-foot p { margin: 8px 0 0; color: #474442; }
 @media (max-width: 700px) { body.has-site-head .site-foot { padding: 0 16px 40px; margin-top: 44px; } }
+@media (max-width: 370px) { .site-head .site-nav { font-size: .8rem; gap: 0 6px; } }
+@media (min-width: 701px) and (max-width: 1120px) { .site-head .site-nav { gap: 4px 18px; font-size: 1rem; } }
