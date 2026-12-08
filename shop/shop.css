@@ -1,8 +1,10 @@
 /* Shop & support page (sits on top of home.css) */
+/* plain cream page, no kraft paper (kraft is for the Christmas pieces) */
+body.shop-page { background: var(--cream); }
 .shop-intro { max-width: 880px; padding-top: 52px; text-align: center; }
-.shop-intro .note-hand { font-size: 2.3rem; transform: rotate(-2deg); display: block; margin-bottom: 6px; text-shadow: 0 0 8px rgba(255,253,247,.9), 0 0 2px #fff; }
-.shop-intro h1 { font-family: var(--display); font-weight: 800; font-size: clamp(2.2rem, 5vw, 3.2rem); line-height: 1.05; margin: 4px 0 12px; background: var(--paper); display: inline-block; padding: 6px 18px 2px; border-radius: 18px 14px 20px 12px; border: 2.5px solid var(--lilac-line); box-shadow: 6px 7px 0 var(--citron); }
-.shop-intro .lead { max-width: 600px; margin: 14px auto 0; font-size: 1.1rem; font-weight: 700; background: var(--paper); padding: 12px 18px; border-radius: 14px; }
+.shop-intro .note-hand { font-size: 2.3rem; transform: rotate(-2deg); display: block; margin-bottom: 2px; }
+.shop-intro h1 { font-family: var(--display); font-weight: 800; font-size: clamp(2.3rem, 5.5vw, 3.4rem); line-height: 1.05; margin: 4px 0 8px; }
+.shop-intro .lead { max-width: 600px; margin: 10px auto 0; font-size: 1.12rem; line-height: 1.5; color: var(--charcoal); }
 
 .shop-list { padding-top: 34px; padding-bottom: 70px; }
 .filters { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
@@ -10,7 +12,7 @@
 .chip:hover { background: var(--lilac-wash); transform: translateY(-2px); }
 .chip[aria-pressed="true"] { background: var(--purple); border-color: var(--purple); color: #fff; box-shadow: 0 4px 0 var(--purple-dark); }
 .chip:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
-.shop-count { text-align: center; margin: 14px 0 26px; font-weight: 800; color: var(--paper); text-shadow: 0 1px 2px rgba(0,0,0,.5); }
+.shop-count { text-align: center; margin: 14px 0 26px; font-weight: 800; color: var(--charcoal); }
 
 .shop-grid { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 34px; align-items: start; }
 .offer-card { padding: 0; overflow: hidden; display: flex; flex-direction: column; }
@@ -28,7 +30,7 @@
 .offer-raised { font-weight: 700; font-size: .95rem; margin-top: 4px; }
 .offer-raised b { font-family: var(--display); }
 .offer-btn { margin-top: 12px; align-self: flex-start; font-size: 1rem; padding: 12px 22px; }
-.offer-soon { border: 2.5px dashed var(--lilac-soft); border-radius: 24px; padding: 30px 24px; text-align: center; background: rgba(255,253,247,.88); display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.offer-soon { border: 2.5px dashed var(--lilac-line); border-radius: 24px; padding: 30px 24px; text-align: center; background: transparent; display: flex; flex-direction: column; align-items: center; gap: 8px; }
 .offer-soon .note-hand { font-size: 1.9rem; }
 .offer-soon h3 { font-family: var(--display); font-weight: 800; font-size: 1.4rem; }
 .offer-soon .btn { margin-top: 8px; font-size: 1rem; }
