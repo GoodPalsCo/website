@@ -180,7 +180,9 @@
     if (!(P.feature && fStyle === "order")) html += orderH2; // with the order-style artwork, the heading sits beside it (inside .order-head)
     // order-style feature: the artwork sits on the right; "what you get" on the left, with the price at the bottom so it sits right on top of the slider
     // handwritten "starting at:" over the price; only shown while the price is the starting price
-    var amountRow = '<div class="amount-row"><span class="amt-wrap"><span class="start-note" id="startNote">starting at:</span><span class="amount" id="amt">' + money(start) + '</span></span><span class="tier" id="tier"></span></div>';
+    // "Or type your own amount" sits at the right end of the price row (Dec 7)
+    var toggleHtml = S.custom_amount ? '<button type="button" class="custom-toggle" id="customToggle" aria-expanded="false" aria-controls="customField">Or type your own amount</button>' : "";
+    var amountRow = '<div class="amount-row' + (toggleHtml ? " has-toggle" : "") + '"><span class="amt-wrap"><span class="start-note" id="startNote">starting at:</span><span class="amount" id="amt">' + money(start) + '</span></span><span class="tier" id="tier"></span>' + toggleHtml + '</div>';
     var getsHtml = String(S.you_get || "").trim() ? '<p class="starts">' + txt(S.you_get) + "</p>" : "";
     if (P.feature && fStyle === "order") {
       html += '<div class="order-head"><div class="oh-text">' + orderH2 + getsHtml + amountRow + "</div>" +
@@ -190,9 +192,7 @@
       html += getsHtml + amountRow;
     }
     html += '<input type="range" id="slider" min="' + start + '" max="' + max + '" step="' + step + '" value="' + start + '" aria-label="Your amount in dollars">';
-    // the $min / $max labels under the slider, with "Or type your own amount" in the middle of the same line (Dec 7)
-    var toggleHtml = S.custom_amount ? '<button type="button" class="custom-toggle" id="customToggle" aria-expanded="false" aria-controls="customField">Or type your own amount</button>' : "";
-    html += '<div class="ends' + (toggleHtml ? " has-toggle" : "") + '"><span class="end-lbl" aria-hidden="true">' + money(start) + "</span>" + toggleHtml + '<span class="end-lbl" aria-hidden="true">' + money(max) + "</span></div>";
+    html += '<div class="ends" aria-hidden="true"><span>' + money(start) + "</span><span>" + money(max) + "</span></div>";
     // optional "type your own amount" (slider.custom_amount: true). Whole dollars, from the starting price up to CUSTOM_MAX.
     if (S.custom_amount) {
       html += '<div class="custom-amt">' +

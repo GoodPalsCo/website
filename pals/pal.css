@@ -926,9 +926,13 @@ body.pal-page.mp-page { padding-bottom: clamp(240px, 30vw, 420px); }
   .pal-page .tier { transition: none; }
 }
 
-/* "Or type your own amount" sits in the middle of the $50 … $120 line under the slider */
-.ends.has-toggle { align-items: center; opacity: 1; gap: 8px; }
-.ends.has-toggle .end-lbl { opacity: .55; flex: none; }
-.ends.has-toggle .custom-toggle { padding: 4px 2px; text-align: center; line-height: 1.25; }
+/* "Or type your own amount" sits at the right end of the price row, level with the big price (Dec 7) */
+.amount-row.has-toggle .custom-toggle { margin-left: auto; align-self: flex-end; padding: 4px 0 8px; text-align: right; line-height: 1.25; max-width: 9.5em; }
 .custom-amt { margin: 0 0 2px; }
 .custom-amt .custom-field { margin-top: 8px; }
+.amount-row.has-toggle .tier { flex: none; }
+/* phones: not enough room for price + badge + link on one line, so the link sits just above, on the right */
+@media (max-width: 600px) {
+  .amount-row.has-toggle { flex-wrap: wrap; row-gap: 0; }
+  .amount-row.has-toggle .custom-toggle { order: -1; flex-basis: 100%; max-width: none; padding: 0 0 6px; margin-bottom: 0; font-size: .85rem; text-align: right; position: relative; z-index: 1; }
+}
