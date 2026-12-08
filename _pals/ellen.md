@@ -61,7 +61,7 @@ slider:
   step: 5
   custom_amount: true
   you_get: >-
-    A postcard-sized original portrait of your pet, in a 4×6' mat (outer size).
+    A postcard-sized original portrait of your pet, in a 4×6" mat (outer size).
     Same size painting at every price.
   start_covers: Her eye drops
   start_reaction: she's blinking slowly at you
