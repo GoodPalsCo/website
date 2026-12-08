@@ -51,10 +51,9 @@ steps:
   - Send a photo of your pet
   - Ellen paints your portrait
 progress:
-  offline: 300
-  raised: 300
+  offline: 85
+  raised: 0
   bills: 11302
-  updated: Dec 6
 slider:
   title: Order a portrait
   start: 50
