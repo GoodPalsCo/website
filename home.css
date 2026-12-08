@@ -445,3 +445,23 @@ img { max-width: 100%; }
 .skip-link:focus { top: 12px; color: #fff; outline: 3px solid var(--citron); outline-offset: 2px; }
 .site-head a:focus-visible { outline: 3px solid var(--purple); outline-offset: 3px; border-radius: 6px; }
 .site-head .btn:focus-visible { outline-color: var(--ink); border-radius: 999px; }
+
+/* ---------- giveaway pop-up, kraft version (Dec 7): Flynn peeking through torn kraft paper, content on a lilac card ---------- */
+.gw-kraft .gw-card { background: #9b835f url("images/kraft-tile.jpg?v=1") center / 560px auto; padding: 0 0 16px; border: 2.5px solid var(--ink); overflow: hidden; }
+.gw-kraft .gw-photo { position: relative; height: 230px; }
+.gw-kraft .gw-photo > img:first-child { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
+.gw-kraft .gw-d.d1 { left: 16px; top: auto; bottom: 46px; width: 42px; transform: rotate(-14deg); }
+.gw-kraft .gw-d.d2 { left: 22px; top: 18px; width: 34px; transform: rotate(-8deg); }
+.gw-kraft .gw-d.d3 { right: 70px; top: 22px; left: auto; width: 34px; transform: rotate(12deg); }
+.gw-kraft .gw-panel { position: relative; margin: -34px 14px 0; background: var(--lilac-soft); border: 2.5px solid var(--ink); border-radius: 22px 16px 24px 14px / 16px 24px 14px 22px; padding: 16px 18px 12px; box-shadow: 0 4px 0 rgba(30,30,30,.18); }
+.gw-kraft .gw-panel > p { margin-top: 10px; font-size: 1rem; line-height: 1.5; }
+.gw-kraft .gw-panel > p.note-hand { margin-top: 0; font-size: 2.1rem; line-height: .9; }
+.gw-kraft h2 { font-size: 1.7rem; }
+.gw-kraft .gw-x { z-index: 3; }
+.gw-kraft .gw-small { margin-top: 4px !important; font-size: .78rem !important; }
+@media (max-width: 480px) {
+  .gw-kraft .gw-photo { height: 180px; }
+  .gw-kraft .gw-panel { margin: -26px 10px 0; padding: 14px 14px 10px; }
+  .gw-kraft h2 { font-size: 1.45rem; }
+  .gw-kraft .gw-panel > p { font-size: .95rem; }
+}
