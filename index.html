@@ -1,46 +1,193 @@
+---
+# Home page (live since launch, Dec 2026). Jekyll fills in the featured pal from Pages CMS (Pal profiles), so the raised amount updates on its own.
+---
+{%- assign pal = site.pals | where: "slug", "nala-1" | first -%}
+{%- unless pal -%}{%- assign pal = site.pals | first -%}{%- endunless -%}
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Good Pals & Co.</title>
-  <meta name="description" content="Creative ways to support our goodest pals in need.">
+  <title>Good Pals &amp; Co. | Creative ways to support our goodest pals in need</title>
+  <meta name="description" content="Order art and handmade things from people who love animals. You choose your contribution, and 100% of it goes directly to a pet's vet care.">
+  <meta property="og:title" content="Good Pals &amp; Co.">
+  <meta property="og:description" content="Creative ways to support our goodest pals in need.">
+  <meta property="og:site_name" content="Good Pals &amp; Co.">
+  {%- if pal.feature %}
+  <meta property="og:image" content="{{ pal.feature | absolute_url }}">
+  {%- endif %}
 
   <link rel="icon" href="favicon.ico">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Reenie+Beanie&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=46">
+  <link rel="stylesheet" href="home.css?v=3">
 </head>
 <body>
-  <main>
-    <!-- Logo (upload your logo as logo.png). Shows a text version until it's there. -->
-    <img class="logo" src="logo.png" alt="Good Pals & Co."
-         onerror="this.style.display='none';document.getElementById('wordmark').hidden=false;">
-    <p id="wordmark" class="wordmark" hidden>Good Pals <span class="amp">&amp;</span> Co.</p>
 
-    <p class="note">Ears up, pal.<br class="br-mobile"> Something’s coming</p>
-    <p class="tagline">Creative ways to support<br class="br-mobile"> our <span class="swipe">goodest pals</span> in need.</p>
+<header class="site-head">
+  <div class="wrap">
+    <a class="logo-link" href="./" aria-label="Good Pals &amp; Co. home"><img src="logo.png" alt="Good Pals &amp; Co."></a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="pals/">Meet the pals</a>
+      <a href="about.html">About</a>
+      <a href="faq.html">FAQ</a>
+    </nav>
+    <div class="head-right">
+      <a class="ig-btn" href="https://www.instagram.com/goodpals.ca/" target="_blank" rel="noopener" aria-label="Good Pals on Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="#1e1e1e" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r="0.6"></circle></svg></a>
+      <a class="btn btn-main" href="https://order.goodpals.ca/join">Have something to sell?</a>
+    </div>
+  </div>
+</header>
 
-    <div class="card">
+<main>
+  <section class="section hero" aria-label="Welcome">
+    <div class="paper-card">
+      <img class="doodle d-sparks" src="images/pals/doodles/sparks-citron.png" alt="">
+      <img class="doodle d-heart" src="images/pals/doodles/heart-red.png" alt="">
+      <p class="note-hand">ears up, pal. we're open!</p>
+      <h1>Creative ways to support our <span class="swipe">goodest pals</span> in need.</h1>
+      <p class="lead">Order art and handmade things from people who love animals. You choose your contribution, and 100% of it goes directly to a pet's vet care.</p>
+      <div class="btns">
+        <a class="btn btn-main" href="pals/">Meet the pals</a>
+        <a class="btn btn-line" href="#how">How it works</a>
+      </div>
+    </div>
+  </section>
+
+  {%- if pal %}
+  {%- assign raised = pal.progress.raised | default: 0 -%}
+  {%- assign bills = pal.progress.bills | default: 0 -%}
+  {%- assign pct = 0 -%}
+  {%- if bills > 0 -%}{%- assign pct = raised | times: 100 | divided_by: bills -%}{%- endif -%}
+  {%- if pct > 100 -%}{%- assign pct = 100 -%}{%- endif -%}
+  <section class="section" aria-labelledby="pal-name">
+    <div class="paper-card pal-card">
+      <p class="pal-tag">Pilot pal</p>
+      <div class="pal-pics">
+        <a class="framed" href="{{ pal.url | relative_url }}" tabindex="-1" aria-hidden="true">
+          <img class="photo" src="{{ pal.photo | relative_url }}" alt="">
+          <img class="frame" src="images/pals/frame-doodle1-plain.png?v=1" alt="">
+        </a>
+        {%- if pal.feature %}
+        <span class="kraft" aria-hidden="true"></span>
+        <figure class="polaroid"><img src="{{ pal.feature | relative_url }}" alt="{{ pal.feature_alt | default: 'A portrait painted for Good Pals' }}"></figure>
+        {%- endif %}
+      </div>
+      <div class="pal-info">
+        {%- if pal.note %}<p class="note-hand">{{ pal.note }}</p>{% endif %}
+        <h2 id="pal-name">{{ pal.pet | default: pal.title }}{% if pal.pet %} <span>&amp; {{ pal.title }}</span>{% endif %}</h2>
+        <p class="offer">{{ pal.offer }}{% if pal.location %} · {{ pal.location }}{% endif %}</p>
+        <p class="desc">Postcard-sized original watercolours of your pet, starting at ${{ pal.slider.start | default: 50 }}. 100% of your contribution goes directly to {{ pal.pet | default: pal.title }}'s vet care.</p>
+        {%- if bills > 0 %}
+        {%- if bills >= 1000 -%}
+          {%- assign b_k = bills | divided_by: 1000 -%}
+          {%- assign b_r = bills | modulo: 1000 | prepend: "00" | slice: -3, 3 -%}
+          {%- capture bills_txt %}{{ b_k }},{{ b_r }}{% endcapture -%}
+        {%- else -%}
+          {%- assign bills_txt = bills -%}
+        {%- endif %}
+        <div class="raised">
+          <p><b>${{ raised }}</b> raised so far, of ${{ bills_txt }} in vet bills</p>
+          <span class="bar" aria-hidden="true"><span style="width: max(4%, {{ pct }}%)"></span></span>
+        </div>
+        {%- endif %}
+        <p class="drop"><span>24 Pals of Christmas:</span> 22 holiday portraits, plus 2 free giveaway spots.</p>
+        <div class="btns">
+          <a class="btn btn-main" href="{{ pal.url | relative_url }}">Order &amp; support {{ pal.pet | default: pal.title }}</a>
+          <a class="btn btn-line" href="https://order.goodpals.ca/giveaway">Enter the giveaway</a>
+        </div>
+      </div>
+    </div>
+  </section>
+  {%- endif %}
+
+  <section class="section" id="how" aria-labelledby="how-title">
+    <div class="paper-card how-card">
+      <h2 id="how-title"><span>How it works</span></h2>
+      <ol class="steps">
+        <li><span class="num">1</span><h3>Pick a pal</h3><p>Every pal is a pet with big vet bills, and a human making something to help.</p></li>
+        <li><span class="num">2</span><h3>Choose your contribution</h3><p>Start at the pal's price and give what you feel comfortable with.</p></li>
+        <li><span class="num">3</span><h3>It's made for you</h3><p>100% of your contribution goes directly to the pet's vet care.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section duo" aria-label="Sell with us and newsletter">
+    <div class="sell-card">
+      <h2>Have something to sell?</h2>
+      <p>Sell what you make for a pet with big vet bills: your own pet, a rescue you're part of, or a pal who needs a hand.</p>
+      <a class="btn btn-dark" href="https://order.goodpals.ca/join">Tell us about you</a>
+    </div>
+    <div class="paper-card news-card" id="news">
+      <h2>Get pal news</h2>
+      <p>New pals, new drops and Nala updates.</p>
       <!-- Kit signup form (loads live from Kit — edit the form in Kit, not here) -->
       <script async data-uid="5cbea668c0" src="https://good-pals-co.kit.com/5cbea668c0/index.js"></script>
     </div>
+  </section>
+</main>
 
+<footer class="site-foot">
+  <div class="inner">
+    <nav aria-label="Footer">
+      <a href="pals/">Meet the pals</a>
+      <a href="about.html">About us</a>
+      <a href="faq.html">FAQ</a>
+      <a href="https://order.goodpals.ca/join">Have something to sell?</a>
+      <a href="https://www.instagram.com/goodpals.ca/" target="_blank" rel="noopener">@goodpals.ca</a>
+    </nav>
+    <p>Good Pals isn't a registered charity, so we can't issue tax receipts.</p>
+  </div>
+</footer>
 
-    <div class="say-hi">
-      <span class="scribble">
-        pspsps… come say hi
-        <svg class="arrow" viewBox="0 0 38 30" aria-hidden="true">
-          <path d="M3 4 C 14 2, 26 8, 30 22"/>
-          <path d="M23 18 L30 23 L33 14"/>
-        </svg>
-      </span>
-      <a class="sticker" href="https://www.instagram.com/goodpals.ca/" target="_blank" rel="noopener" aria-label="Good Pals on Instagram"><img class="ig" src="instagram-icon.png" alt="" onerror="this.remove()"><span>@goodpals.ca</span></a>
+<!-- Giveaway pop-up: home page only. Shows once per visitor, a few seconds after the page opens, and switches itself off when entries close (Dec 21, 11:59 pm Pacific). Add ?giveaway=1 to the address to see it again. -->
+<dialog class="gw" id="giveaway" aria-labelledby="gw-title">
+  <div class="gw-card" tabindex="-1" autofocus>
+    <img class="gw-d d1" src="images/pals/doodles/heart-red.png" alt="">
+    <img class="gw-d d2" src="images/pals/doodles/sparks-citron.png" alt="">
+    <img class="gw-d d3" src="images/pals/doodles/flower-purple.png" alt="">
+    <img class="gw-d d4" src="images/pals/doodles/heart-small-red.png" alt="">
+    <img class="gw-d d5" src="images/pals/doodles/paw-ink.png" alt="">
+    <button class="gw-x" type="button" data-close aria-label="Close">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#1e1e1e" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+    <div class="gw-pic" aria-hidden="true">
+      <span class="kraft"></span>
+      <span class="polaroid"><img src="images/pals/ellen/portrait-dog-watercolour.jpg" alt=""></span>
+      <img class="gw-star" src="images/pals/doodles/star-purple.png" alt="">
     </div>
-
-    <p class="page-links"><a href="about.html">About us</a> · <a href="faq.html">FAQ</a></p>
-  </main>
+    <p class="note-hand">psst, pal…</p>
+    <h2 id="gw-title">Win a <span class="swipe">holiday pet portrait</span></h2>
+    <p>2 of our 24 Pals of Christmas are free! Enter for a chance to have your pal painted as a postcard-sized original watercolour.</p>
+    <p class="gw-dates">Draws on <span class="tix t1">Dec 15</span> and <span class="tix t2">Dec 22</span><br>one pal each</p>
+    <p class="gw-bonus">📸 <b>Bonus entry</b> when you share your pal on Instagram and tag @goodpals.ca</p>
+    <div class="gw-btns">
+      <a class="btn btn-main" href="https://order.goodpals.ca/giveaway">Enter my pal</a>
+      <button class="gw-later" type="button" data-close>Maybe later</button>
+    </div>
+    <p class="gw-small">No purchase necessary. Open to residents of Canada (excluding Quebec), 18 and older.</p>
+  </div>
+</dialog>
+<script>
+(function () {
+  var d = document.getElementById('giveaway');
+  if (!d || typeof d.showModal !== 'function') return;
+  var KEY = 'gp-giveaway-seen';
+  var closes = Date.UTC(2026, 11, 22, 7, 59); // Dec 21, 11:59 pm Pacific
+  var force = /[?&]giveaway=1/.test(location.search);
+  var seen = false;
+  try { seen = localStorage.getItem(KEY) === '1'; } catch (e) {}
+  if (!force && (seen || Date.now() > closes)) return;
+  function remember() { try { localStorage.setItem(KEY, '1'); } catch (e) {} }
+  d.addEventListener('close', remember);
+  d.addEventListener('click', function (e) {
+    if (e.target === d || e.target.closest('[data-close]')) d.close();
+  });
+  d.querySelector('.btn-main').addEventListener('click', remember);
+  setTimeout(function () { if (!d.open) d.showModal(); }, force ? 300 : 4000);
+})();
+</script>
 
 </body>
 </html>
