@@ -944,3 +944,10 @@ body.pal-page.mp-page { padding-bottom: clamp(240px, 30vw, 420px); }
   .pal-page *, .pal-page *::before, .pal-page *::after { filter: none !important; }
   .pal-page .covers { contain: layout paint; }
 }
+
+/* "Who your order supports": only on phones/tablets, where the story comes after the order card */
+.story-kicker { display: none; }
+@media (max-width: 860px) {
+  .pal-page .story-kicker { display: inline-block; position: relative; z-index: 0; margin: 4px 0 14px -6px; padding: 0 8px; font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: 1.55rem; line-height: 1.15; color: #2B2730; }
+  .pal-page .story-kicker::before { content: ""; position: absolute; z-index: -1; left: 0; right: 0; top: 48%; bottom: 4%; border-radius: 10px 14px 9px 13px; background: var(--citron); transform: rotate(-1deg); }
+}
