@@ -1,0 +1,48 @@
+/* =========================================
+   Good Pals & Co. shared menu bar (header)
+   Used on pages that run on style.css (Meet the pals etc.).
+   The home page has the same header in home.css.
+   Everything is scoped to .site-head / .skip-link so it can't clash with page styles.
+   ========================================= */
+.skip-link {
+  position: absolute; left: 12px; top: -60px; z-index: 1000;
+  background: #1E1E1E; color: #fff; font-family: 'Nunito', system-ui, sans-serif; font-weight: 800;
+  padding: 10px 16px; border-radius: 12px; text-decoration: none;
+}
+.skip-link:focus { top: 12px; outline: 3px solid #D9E74A; outline-offset: 2px; }
+
+.site-head {
+  --sh-ink: #1E1E1E; --sh-purple: #8438C0; --sh-purple-dark: #5E2490; --sh-line: #A47BEF; --sh-paper: #FFFDF7;
+  background: var(--sh-paper); border-bottom: 2.5px solid var(--sh-line); box-shadow: 0 6px 0 rgba(30,30,30,.12);
+  font-family: 'Nunito', system-ui, sans-serif; text-align: left; width: 100%;
+}
+.site-head .wrap { max-width: 1120px; margin: 0 auto; padding: 14px 32px; display: flex; flex-wrap: wrap; align-items: center; gap: 14px 36px; }
+.site-head .logo-link { display: block; line-height: 0; }
+.site-head .logo-link img { width: 112px; height: auto; margin: 0; }
+.site-head .site-nav { flex: 1 1 320px; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 30px; font-weight: 800; font-size: 1.06rem; }
+.site-head .site-nav a { color: var(--sh-ink); text-decoration: none; padding: 10px 2px; border-radius: 6px; }
+.site-head .site-nav a:hover { color: var(--sh-purple); }
+.site-head .site-nav a[aria-current="page"] { color: var(--sh-purple); text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 6px; text-decoration-color: #D9E74A; }
+.site-head .head-right { display: flex; align-items: center; gap: 14px; }
+.site-head .ig-btn { width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; border: 2.5px solid var(--sh-line); border-radius: 16px 13px 17px 12px; background: var(--sh-paper); }
+.site-head .ig-btn svg { width: 22px; height: 22px; }
+.site-head .btn { display: inline-block; text-decoration: none; font-weight: 800; font-size: 1rem; line-height: 1.2; padding: 13px 22px; border-radius: 999px;
+  background: var(--sh-purple); color: #fff; box-shadow: 0 4px 0 var(--sh-purple-dark); transition: transform .15s ease, box-shadow .15s ease, background-color .15s ease; }
+.site-head .btn:hover { color: #fff; background: #7330AA; transform: translateY(-2px); box-shadow: 0 6px 0 var(--sh-purple-dark); }
+.site-head a:focus-visible { outline: 3px solid var(--sh-purple); outline-offset: 3px; }
+.site-head .btn:focus-visible { outline-color: var(--sh-ink); }
+
+/* pages on style.css: the body is a centred flex box, so stack the header on top, full width */
+body.has-site-head { flex-direction: column; align-items: stretch; justify-content: flex-start; padding-top: 0 !important; }
+body.has-site-head > .site-head { margin: 0 -16px 36px; width: auto; }
+body.has-site-head > main { margin-left: auto; margin-right: auto; width: 100%; }
+
+@media (max-width: 700px) {
+  .site-head .wrap { padding: 10px 14px; gap: 6px 12px; }
+  .site-head .logo-link img { width: 84px; }
+  .site-head .site-nav { order: 3; flex-basis: 100%; gap: 0 22px; font-size: 1rem; }
+  .site-head .head-right { margin-left: auto; gap: 10px; }
+  .site-head .btn { font-size: .86rem; padding: 11px 14px; }
+  body.has-site-head > .site-head { margin-bottom: 24px; }
+}
+@media (prefers-reduced-motion: reduce) { .site-head .btn { transition: none; } .site-head .btn:hover { transform: none; } }
