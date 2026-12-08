@@ -917,3 +917,11 @@ body.pal-page.mp-page { padding-bottom: clamp(240px, 30vw, 420px); }
   .order-head .af-order { grid-row: 1 / span 2; margin-top: 0; }
   .order-head .starts { align-self: center; }
 }
+
+/* phones and tablets (touch): the crayon "wobble" filters on the order card are redrawn every time the card changes,
+   which made the slider feel slow. On touch screens the order card keeps its shapes and colours without the filter. */
+@media (hover: none) and (pointer: coarse) {
+  .pal-page .card.order::before, .pal-page .card.order::after,
+  .pal-page .b-row.sum::before, .pal-page .order h2::before { filter: none; }
+  .pal-page .tier { transition: none; }
+}

@@ -331,9 +331,12 @@
       if (btn) btn.href = S.order_link + (S.order_link.indexOf("?") > -1 ? "&" : "?") + "amount=" + v + "&delivery=" + delivery +
         "&total=" + total.toFixed(2) + "&pal=" + encodeURIComponent(P.slug || P.name) + (isGift ? "&gift=yes" : "");
     };
+    // redraw at most once per screen frame while dragging (phones fire "input" much faster than they can repaint)
+    var rafId = 0;
     slider.addEventListener("input", function () {
       if (customV !== null) { customV = null; var ci = document.getElementById("customAmt"); if (ci) { ci.value = ""; ci.removeAttribute("aria-invalid"); } }
-      update();
+      if (rafId) return;
+      rafId = requestAnimationFrame(function () { rafId = 0; update(); });
     });
     var cToggle = document.getElementById("customToggle"), cField = document.getElementById("customField"), cInput = document.getElementById("customAmt"), cHint = document.getElementById("customHint");
     if (cToggle && cField && cInput) {
