@@ -876,3 +876,13 @@ body.pal-page.mp-page { padding-bottom: clamp(240px, 30vw, 420px); }
 
 /* "Have something to sell?" card while selling is closed (coming in 2027) */
 .mp-soon, .mp-soon:hover { cursor: default; transform: none; }
+
+/* Meet the pals cards: the pet is the star (bigger), the artwork is a smaller polaroid tucked in the corner */
+.mp-visual { height: auto; aspect-ratio: 1 / 0.97; }
+.mp-pet { width: 76%; }
+.mp-work { width: 33%; right: 2px; bottom: 4px; }
+@media (max-width: 480px) { .mp-visual { height: auto; } }
+/* 3 pals per row on laptops, 2 on tablets, 1 on phones */
+@media (min-width: 861px) { .mp-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 1020px; } }
+@media (min-width: 561px) and (max-width: 860px) { .mp-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .mp-grid { grid-template-columns: minmax(0, 1fr); } }
