@@ -190,10 +190,12 @@
       html += getsHtml + amountRow;
     }
     html += '<input type="range" id="slider" min="' + start + '" max="' + max + '" step="' + step + '" value="' + start + '" aria-label="Your amount in dollars">';
-    html += '<div class="ends" aria-hidden="true"><span>' + money(start) + "</span><span>" + money(max) + "</span></div>";
+    // the $min / $max labels under the slider, with "Or type your own amount" in the middle of the same line (Dec 7)
+    var toggleHtml = S.custom_amount ? '<button type="button" class="custom-toggle" id="customToggle" aria-expanded="false" aria-controls="customField">Or type your own amount</button>' : "";
+    html += '<div class="ends' + (toggleHtml ? " has-toggle" : "") + '"><span class="end-lbl" aria-hidden="true">' + money(start) + "</span>" + toggleHtml + '<span class="end-lbl" aria-hidden="true">' + money(max) + "</span></div>";
     // optional "type your own amount" (slider.custom_amount: true). Whole dollars, from the starting price up to CUSTOM_MAX.
     if (S.custom_amount) {
-      html += '<div class="custom-amt"><button type="button" class="custom-toggle" id="customToggle" aria-expanded="false" aria-controls="customField">Or type your own amount</button>' +
+      html += '<div class="custom-amt">' +
         '<div class="custom-field" id="customField" hidden><label for="customAmt">Your amount</label>' +
         '<span class="custom-input"><span aria-hidden="true">$</span><input type="number" id="customAmt" inputmode="numeric" min="' + start + '" max="' + CUSTOM_MAX + '" step="1" placeholder="' + start + '"></span>' +
         '<small id="customHint">From ' + money(start) + "</small></div></div>";

@@ -925,3 +925,10 @@ body.pal-page.mp-page { padding-bottom: clamp(240px, 30vw, 420px); }
   .pal-page .b-row.sum::before, .pal-page .order h2::before { filter: none; }
   .pal-page .tier { transition: none; }
 }
+
+/* "Or type your own amount" sits in the middle of the $50 … $120 line under the slider */
+.ends.has-toggle { align-items: center; opacity: 1; gap: 8px; }
+.ends.has-toggle .end-lbl { opacity: .55; flex: none; }
+.ends.has-toggle .custom-toggle { padding: 4px 2px; text-align: center; line-height: 1.25; }
+.custom-amt { margin: 0 0 2px; }
+.custom-amt .custom-field { margin-top: 8px; }
