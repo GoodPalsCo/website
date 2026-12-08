@@ -873,3 +873,6 @@ body.pal-page.mp-page { padding-bottom: clamp(240px, 30vw, 420px); }
   .order-head .af-order { grid-column: 2; grid-row: 1; }
   .order-head .amount-row { grid-column: 1 / -1; grid-row: 2; padding-top: 6px; }
 }
+
+/* "Have something to sell?" card while selling is closed (coming in 2027) */
+.mp-soon, .mp-soon:hover { cursor: default; transform: none; }

@@ -435,3 +435,7 @@ img { max-width: 100%; }
   .gw-d.d5 { right: 60px; top: 74px; width: 28px; }
 }
 .gw .gw-bonus { margin-top: 8px; font-size: .95rem; line-height: 1.45; background: var(--paper); border: 2px dashed var(--lilac-line); border-radius: 14px; padding: 8px 12px; }
+
+/* "Coming in 2027" placeholders (selling opens later) */
+.btn.soon, .btn.soon:hover { cursor: default; transform: none; background: var(--ink); opacity: .9; }
+.foot-soon { opacity: .75; }
