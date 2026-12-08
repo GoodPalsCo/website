@@ -235,8 +235,7 @@
   if (filled(why)) tabs.push({ id: "why", label: why.title || "Why I do this",
     body: '<blockquote>' + paras(why.text) + "</blockquote>" + (why.signoff ? '<p class="signoff"><span>' + esc(why.signoff) + "</span></p>" : "") });
   if (tabs.length || leadHtml || linksHtml) {
-    // phones only: a small heading so it's clear the story below is who the order helps (Dec 7)
-    html += '<section class="card story">' + '<h2 class="story-kicker">Who your order supports</h2>' + dd("flower-purple", "dd-story-tl") + dd("fish", "dd-story-br") + topPhotos + leadHtml + (tabs.length ? '<div class="tabs" role="tablist">' : "");
+    html += '<section class="card story">' + dd("flower-purple", "dd-story-tl") + dd("fish", "dd-story-br") + topPhotos + leadHtml + (tabs.length ? '<div class="tabs" role="tablist">' : "");
     tabs.forEach(function (t, i) {
       html += '<button type="button" role="tab" id="tab-' + t.id + '" aria-controls="panel-' + t.id + '" aria-selected="' + (i === 0) + '"' + (i ? ' tabindex="-1"' : "") + ">" + esc(t.label) + "</button>";
     });
