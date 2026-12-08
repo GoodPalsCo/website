@@ -95,10 +95,15 @@ def save_photo(url, key, sub_id):
 def read_orders(form_id, key, top_from, vip_from):
     """Returns (total contributions, number of orders, Pal Wall entries newest first)."""
     questions, subs = fetch_all(form_id, key)
-    ids = {(q.get("label") or "").strip(): q["id"] for q in questions}
+    def label(q):
+        t = q.get("title") or q.get("label") or ""
+        return re.sub(r"<[^>]+>", "", t).replace("\u2019", "'").strip()
+    ids = {label(q): q["id"] for q in questions if q.get("id")}
     qid = ids.get(AMOUNT_LABEL)
     if not qid:
-        sys.exit(f"Couldn't find the question '{AMOUNT_LABEL}' on form {form_id}")
+        if not subs:
+            return 0, 0, []          # no orders yet
+        sys.exit(f"Couldn't find the question '{AMOUNT_LABEL}' on form {form_id}. Questions seen: {list(ids)[:30]}")
     total, n, wall = 0.0, 0, []
     for s in subs:
         if not s.get("isCompleted"):
