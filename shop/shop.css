@@ -21,7 +21,7 @@ body.shop-page { background: #F8EEDF url("/bg-home.jpg?v=4") center top / cover 
 .offer-card { padding: 0; overflow: hidden; display: flex; flex-direction: column; }
 .offer-card[hidden] { display: none; }
 .offer-pic { display: block; aspect-ratio: 4 / 3; background: var(--lilac-wash); overflow: hidden; border-bottom: 2.5px solid var(--lilac-line); }
-.offer-pic img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 0%; display: block; transition: transform .25s ease; }
+.offer-pic img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 25%; display: block; transition: transform .25s ease; }
 .offer-card:hover .offer-pic img { transform: scale(1.04); }
 .offer-body { padding: 18px 22px 24px; display: flex; flex-direction: column; gap: 6px; }
 .offer-type { align-self: flex-start; background: var(--citron); border-radius: 999px; padding: 3px 12px; font-weight: 800; font-size: .85rem; }
