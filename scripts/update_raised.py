@@ -21,6 +21,9 @@ WALL_Q = "Want a spot on the Pal Wall?"
 WALL_NAME_Q = "What name should we put on the Pal Wall?"
 WALL_NOTE_Q = "A note for the Pal Wall"          # optional question; used if the form has it
 SURPRISE_Q = "Is it a surprise?"
+PHOTO_Q = "Pet photo"
+INSTA_Q = "Can we share your pal's portrait on Instagram?"   # photo goes on the wall only if they said yes here
+PHOTO_DIR = os.path.join("images", "palwall")
 WALL_FILE = os.path.join("_data", "palwall.json")
 API = "https://api.tally.so/forms/{}/submissions"
 
@@ -57,6 +60,38 @@ def answer_text(r):
         return str(a.get("name") or a.get("text") or "")
     return "" if a is None else str(a)
 
+def file_url(r):
+    a = r.get("answer") or r.get("formattedAnswer")
+    if isinstance(a, list) and a and isinstance(a[0], dict):
+        return a[0].get("url") or ""
+    return ""
+
+def save_photo(url, key, sub_id):
+    """Small round-cropped-ready square thumbnail, saved once per order. Returns the site path or ''."""
+    out = os.path.join(PHOTO_DIR, re.sub(r"[^A-Za-z0-9_-]", "", sub_id) + ".jpg")
+    if os.path.exists(out):
+        return "/" + out.replace(os.sep, "/")
+    if not url:
+        return ""
+    try:
+        from PIL import Image, ImageOps
+        try:
+            import pillow_heif; pillow_heif.register_heif_opener()
+        except Exception:
+            pass
+        import io
+        req = urllib.request.Request(url, headers={"Authorization": "Bearer " + key, "User-Agent": "goodpals-raised-bot"})
+        with urllib.request.urlopen(req, timeout=60) as r:
+            img = Image.open(io.BytesIO(r.read()))
+        img = ImageOps.exif_transpose(img).convert("RGB")
+        img = ImageOps.fit(img, (240, 240), Image.LANCZOS, centering=(0.5, 0.4))
+        os.makedirs(PHOTO_DIR, exist_ok=True)
+        img.save(out, "JPEG", quality=82, optimize=True, progressive=True)
+        return "/" + out.replace(os.sep, "/")
+    except Exception as ex:
+        print(f"  couldn't save photo for {sub_id}: {ex}")
+        return ""
+
 def read_orders(form_id, key, top_from, vip_from):
     """Returns (total contributions, number of orders, Pal Wall entries newest first)."""
     questions, subs = fetch_all(form_id, key)
@@ -79,6 +114,11 @@ def read_orders(form_id, key, top_from, vip_from):
         if want.strip().lower().startswith("yes") and name and not surprise.strip():
             tier = "VIP" if vip_from and amt >= vip_from else ("Top pal" if top_from and amt >= top_from else "Pal")
             e = {"name": name[:40], "tier": tier, "gift": "gift" in want.lower(), "date": (s.get("submittedAt") or "")[:10]}
+            insta = answer_text(by.get(ids.get(INSTA_Q), {})) if ids.get(INSTA_Q) else ""
+            if insta.strip().lower().startswith("yes") and ids.get(PHOTO_Q):
+                photo = save_photo(file_url(by.get(ids.get(PHOTO_Q), {})), key, s.get("id") or "")
+                if photo:
+                    e["photo"] = photo
             note = answer_text(by.get(ids.get(WALL_NOTE_Q), {})).strip() if ids.get(WALL_NOTE_Q) else ""
             if note:
                 e["note"] = note[:200]

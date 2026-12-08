@@ -21,7 +21,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Reenie+Beanie&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/style.css?v=46">
-  <link rel="stylesheet" href="/pals/pal.css?v=55">
+  <link rel="stylesheet" href="/pals/pal.css?v=56">
   <link rel="stylesheet" href="/site-head.css?v=3">
 </head>
 <body class="pal-page mp-page has-site-head">
@@ -63,7 +63,7 @@
       <p class="pw-sub">{{ wall.size }} {% if wall.size == 1 %}pal is{% else %}pals are{% endif %} supporting {{ who | escape }} 💜</p>
       <ul class="pw-list">
         {% for e in wall %}
-        <li class="pw-item"><span class="pw-paw" aria-hidden="true">🐾</span><span class="pw-main"><b>{{ e.name | escape }}</b><small>{% if e.gift %}<span class="pw-gift">🎁 gift</span> · {% endif %}{{ e.tier | default: "Pal" | split: " (" | first | escape }}{% if e.date %} · {{ e.date | date: "%b %-d" }}{% endif %}</small>{% if e.note %}<span class="pw-note">"{{ e.note | escape }}"</span>{% endif %}</span></li>
+        <li class="pw-item">{% if e.photo %}<img class="pw-av" src="{{ e.photo }}" alt="" loading="lazy" width="48" height="48">{% else %}<span class="pw-av pw-av-paw" aria-hidden="true">🐾</span>{% endif %}<span class="pw-main"><b>{{ e.name | escape }}</b><small>{% if e.gift %}<span class="pw-gift">🎁 gift</span> · {% endif %}{{ e.tier | default: "Pal" | split: " (" | first | escape }}{% if e.date %} · {{ e.date | date: "%b %-d" }}{% endif %}</small>{% if e.note %}<span class="pw-note">"{{ e.note | escape }}"</span>{% endif %}</span></li>
         {% endfor %}
       </ul>
       {% else %}

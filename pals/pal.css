@@ -979,3 +979,9 @@ body.pal-page.mp-page { padding-bottom: clamp(240px, 30vw, 420px); }
 @media (min-width: 900px) { .pal-top .pal-wall .pw-list { grid-template-columns: 1fr 1fr; } }
 .pw-page .pal-wall { text-align: left; }
 .pw-page .pw-list { align-items: start; }
+/* round pet photos on the Pal Wall */
+.pw-item { align-items: center; gap: 10px; }
+.pw-av { flex: none; width: 48px; height: 48px; border-radius: 50%; object-fit: cover; border: 2.5px solid #fff; box-shadow: 0 0 0 2px #C9B3F3; background: #fff; }
+.pw-av-paw { display: grid; place-items: center; font-size: 1.25rem; background: #FFFDF9; }
+.pw-item:nth-child(3n+2) .pw-av { box-shadow: 0 0 0 2px #B8E07A; }
+.pw-item:nth-child(3n+3) .pw-av { box-shadow: 0 0 0 2px #FFB59A; }

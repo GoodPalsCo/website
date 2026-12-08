@@ -160,7 +160,7 @@
   if (wall.length) {
     html += '<p class="pw-sub">' + wall.length + (wall.length === 1 ? " pal is" : " pals are") + " supporting " + esc(wallWho) + " 💜</p><ul class=\"pw-list\">";
     wall.slice(0, 8).forEach(function (e) {
-      html += '<li class="pw-item"><span class="pw-paw" aria-hidden="true">🐾</span><span class="pw-main"><b>' + esc(e.name) + "</b>" +
+      html += '<li class="pw-item">' + (e.photo ? '<img class="pw-av" src="' + esc(e.photo) + '" alt="" loading="lazy" width="48" height="48">' : '<span class="pw-av pw-av-paw" aria-hidden="true">🐾</span>') + '<span class="pw-main"><b>' + esc(e.name) + "</b>" +
         '<small>' + (e.gift ? '<span class="pw-gift">🎁 gift</span> · ' : "") + esc(String(e.tier || "Pal").replace(/\s*\(.*\)$/, "")) + (wallDate(e.date) ? " · " + wallDate(e.date) : "") + "</small>" +
         (e.note ? '<span class="pw-note">"' + esc(e.note) + '"</span>' : "") + "</span></li>";
     });
