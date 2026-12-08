@@ -207,10 +207,14 @@ content:
         label: Money raised bar
         type: object
         fields:
-          - name: raised
-            label: Raised so far ($)
+          - name: offline
+            label: Raised outside the shop ($)
             type: number
-            description: Total from your orders (Tally or Stripe). Leave empty or 0 to hide the bar.
+            description: Money given outside the order form (e-transfer, cash, before launch). The site adds this to the Tally orders automatically.
+          - name: raised
+            label: Raised so far ($) · updates automatically
+            type: number
+            description: Filled in every hour from your Tally orders plus "Raised outside the shop". Changes here get replaced, so edit "Raised outside the shop" instead.
           - name: bills
             label: Vet bills so far ($)
             type: number
@@ -218,7 +222,7 @@ content:
           - name: updated
             label: Last updated (optional)
             type: string
-            description: e.g. Dec 4. Shows small under the bar.
+            description: e.g. Dec 4. Shows small under the bar. Updates automatically when the amount changes.
 
       # ---------- The slider ----------
       - name: slider
