@@ -100,6 +100,7 @@ def read_orders(form_id, key, top_from, vip_from):
         return re.sub(r"<[^>]+>", "", t).replace("\u2019", "'").strip()
     ids = {label(q): q["id"] for q in questions if q.get("id")}
     qid = ids.get(AMOUNT_LABEL)
+    print(f"  form {form_id}: {len(subs)} paid orders, {len(ids)} questions, " + ", ".join(f"{q}: {'found' if ids.get(q) else 'MISSING'}" for q in (AMOUNT_LABEL, WALL_Q, WALL_NAME_Q, SURPRISE_Q, PHOTO_Q, INSTA_Q)))
     if not qid:
         if not subs:
             return 0, 0, []          # no orders yet
