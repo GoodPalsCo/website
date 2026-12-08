@@ -11,8 +11,11 @@
   {% if page.hide_from_google %}<meta name="robots" content="noindex">{% endif %}
   <meta property="og:title" content="{{ gp_title }}">
   <meta property="og:site_name" content="Good Pals &amp; Co.">
-  {% assign gp_img = page.feature | default: page.photo %}
-  {% if gp_img %}<meta property="og:image" content="{{ gp_img | absolute_url }}">{% endif %}
+  <meta property="og:image" content="https://goodpals.ca/images/goodpals-share.jpg?v=1">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Good Pals &amp; Co. logo with Nala the cat and a watercolour portrait of Flynn the dog">
+  <meta name="twitter:card" content="summary_large_image">
 
   <link rel="icon" href="/favicon.ico">
   <link rel="preconnect" href="https://fonts.googleapis.com">
