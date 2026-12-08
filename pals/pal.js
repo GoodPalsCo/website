@@ -156,20 +156,6 @@
   var wallWho = pet || P.name;
   var MON = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
   var wallDate = function (d) { var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(d || "")); return m ? MON[+m[2] - 1] + " " + (+m[3]) : ""; };
-  html += '<div class="pal-wall" aria-labelledby="wallTitle"><h2 class="pw-title" id="wallTitle">' + esc(wallWho) + "'s Pal Wall</h2>";
-  if (wall.length) {
-    html += '<p class="pw-sub">' + wall.length + (wall.length === 1 ? " pal is" : " pals are") + " supporting " + esc(wallWho) + " 💜</p><ul class=\"pw-list\">";
-    wall.slice(0, 8).forEach(function (e) {
-      html += '<li class="pw-item">' + (e.photo ? '<img class="pw-av" src="' + esc(e.photo) + '" alt="" loading="lazy" width="48" height="48">' : '<span class="pw-av pw-av-paw" aria-hidden="true">🐾</span>') + '<span class="pw-main"><b>' + esc(e.name) + "</b>" +
-        '<small>' + (e.gift ? '<span class="pw-gift">🎁 gift</span> · ' : "") + esc(String(e.tier || "Pal").replace(/\s*\(.*\)$/, "")) + (wallDate(e.date) ? " · " + wallDate(e.date) : "") + "</small>" +
-        (e.note ? '<span class="pw-note">"' + esc(e.note) + '"</span>' : "") + "</span></li>";
-    });
-    html += "</ul>";
-    if (wall.length > 8) html += '<p class="pw-more"><a href="/pal-wall/#' + esc(P.slug || "") + '">See all ' + wall.length + " pals →</a></p>";
-  } else {
-    html += '<p class="pw-sub">Order a portrait and your pet\'s name can be the first one here. 🐾</p>';
-  }
-  html += "</div>";
   html += dd("paw-ink", "dd-intro") + "</section>";
   // "Show the name header" off in the CMS: drop the photo/name block and keep a heading for screen readers only
   if (noHead) html = html.slice(0, headStart) + '<h1 class="sr-only">' + esc(P.note ? P.note.charAt(0).toUpperCase() + P.note.slice(1) : (pet ? pet + " & " + P.name : P.name)) + "</h1>";
@@ -290,7 +276,22 @@
       }).join("") + "</div></section>";
   }
 
-  html += '<p class="small-print">Good Pals &amp; Co. isn\'t a registered charity, so we can\'t issue tax receipts.</p>';
+  var wallHtml = "";
+  wallHtml += '<section class="pal-wall" aria-labelledby="wallTitle"><h2 class="pw-title" id="wallTitle">' + esc(wallWho) + "'s Pal Wall</h2>";
+  if (wall.length) {
+    wallHtml += '<p class="pw-sub">' + wall.length + (wall.length === 1 ? " pal is" : " pals are") + " supporting " + esc(wallWho) + " 💜</p><ul class=\"pw-list\">";
+    wall.slice(0, 12).forEach(function (e) {
+      wallHtml += '<li class="pw-item">' + (e.photo ? '<img class="pw-av" src="' + esc(e.photo) + '" alt="" loading="lazy" width="48" height="48">' : '<span class="pw-av pw-av-paw" aria-hidden="true">🐾</span>') + '<span class="pw-main"><b>' + esc(e.name) + "</b>" +
+        '<small>' + (e.gift ? '<span class="pw-gift">🎁 gift</span> · ' : "") + esc(String(e.tier || "Pal").replace(/\s*\(.*\)$/, "")) + (wallDate(e.date) ? " · " + wallDate(e.date) : "") + "</small>" +
+        (e.note ? '<span class="pw-note">"' + esc(e.note) + '"</span>' : "") + "</span></li>";
+    });
+    wallHtml += "</ul>";
+    if (wall.length > 12) wallHtml += '<p class="pw-more"><a href="/pal-wall/#' + esc(P.slug || "") + '">See all ' + wall.length + " pals →</a></p>";
+  } else {
+    wallHtml += '<p class="pw-sub">Order a portrait and your pet\'s name can be the first one here. 🐾</p>';
+  }
+  wallHtml += "</section>";
+  html += wallHtml;
 
   root.innerHTML = html;
 

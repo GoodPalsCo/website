@@ -985,3 +985,16 @@ body.pal-page.mp-page { padding-bottom: clamp(240px, 30vw, 420px); }
 .pw-av-paw { display: grid; place-items: center; font-size: 1.25rem; background: #FFFDF9; }
 .pw-item:nth-child(3n+2) .pw-av { box-shadow: 0 0 0 2px #B8E07A; }
 .pw-item:nth-child(3n+3) .pw-av { box-shadow: 0 0 0 2px #FFB59A; }
+/* Pal Wall at the bottom of the pal page */
+.pal-page main > .pal-wall, #pal > .pal-wall { max-width: 1080px; margin: 34px auto 0; padding: 20px 22px 18px; }
+#pal > .pal-wall { text-align: left; }
+#pal > .pal-wall .pw-title, #pal > .pal-wall .pw-sub { text-align: center; }
+#pal > .pal-wall .pw-list { align-items: start; }
+@media (max-width: 700px) {
+  #pal > .pal-wall { margin: 26px 0 0; padding: 16px 12px 14px; }
+  #pal > .pal-wall .pw-list { grid-template-columns: 1fr 1fr; gap: 6px; }
+  #pal > .pal-wall .pw-item { padding: 6px 8px; gap: 7px; }
+  #pal > .pal-wall .pw-av { width: 38px; height: 38px; }
+  #pal > .pal-wall .pw-main b { font-size: .95rem; }
+  #pal > .pal-wall .pw-main small { font-size: .72rem; }
+}
