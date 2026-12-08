@@ -156,7 +156,7 @@ content:
           - name: title
             label: Heading
             type: string
-            description: Leave empty for "About [name]".
+            description: The tab name, e.g. "Her human", "His human" or "Their human". Leave empty for "About [name]".
           - name: text
             label: Text
             type: text

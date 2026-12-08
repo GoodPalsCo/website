@@ -16,7 +16,7 @@ feature_note: Flynn
 show_header: true
 instagram: goodpals.ca
 about:
-  title: About Ellen
+  title: Her human
   text: >-
     Ellen is the self-proclaimed crazy pet lady behind Good Pals & Co., and
     Nala's human. She spent years in marketing and business before following her
@@ -27,7 +27,7 @@ pet_story:
     She's a six-year-old snuggle expert, and the neighbourhood can attest to her
     being the gentlest cat you'll ever meet. She was adopted from a rescue in BC
     in 2020. She's very attached to her pals and has even travelled across
-    Canada with Ellen for work.
+    Canada with her human for work.
   photos:
     - /images/pals/ellen/nala-outdoors.jpg
     - /images/pals/ellen/nala-snuggles.jpg
