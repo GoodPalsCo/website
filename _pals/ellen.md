@@ -16,11 +16,12 @@ feature_note: Flynn
 show_header: true
 instagram: goodpals.ca
 about:
-  title: Her human
+  title: Meet the human
   text: >-
     Ellen is the self-proclaimed crazy pet lady behind Good Pals & Co., and
     Nala's human. She spent years in marketing and business before following her
     heart into art, and today she works as a makeup artist in the film industry.
+    She is the founder of Good Pals & Co. 
 pet_story:
   title: Meet Nala
   text: >-
@@ -33,7 +34,7 @@ pet_story:
     - /images/pals/ellen/nala-snuggles.jpg
     - /images/pals/ellen/img-8525.jpeg
 why:
-  title: Why I do this
+  title: The Why
   text: >
     It started in August with atypical symptoms. The vet bills piled up fast,
     and so did the worry. When the diagnosis came, I was feeling quite lost
