@@ -29,9 +29,9 @@ pet_story:
     in 2020. She's very attached to her pals and has even travelled across
     Canada with Ellen for work.
   photos:
-    - /images/pals/ellen/nala-hi.jpg
     - /images/pals/ellen/nala-outdoors.jpg
     - /images/pals/ellen/nala-snuggles.jpg
+    - /images/pals/ellen/img-8525.jpeg
 why:
   title: Why I do this
   text: >
