@@ -14,7 +14,7 @@
 .site-head {
   --sh-ink: #1E1E1E; --sh-purple: #8438C0; --sh-purple-dark: #5E2490; --sh-line: #A47BEF; --sh-paper: #FFFDF7;
   background: var(--sh-paper); border-bottom: 2.5px solid var(--sh-line); box-shadow: 0 6px 0 rgba(30,30,30,.12);
-  font-family: 'Nunito', system-ui, sans-serif; text-align: left; width: 100%;
+  font-family: 'Nunito', system-ui, sans-serif; text-align: left; width: 100%; position: relative; z-index: 5;
 }
 .site-head .wrap { max-width: 1120px; margin: 0 auto; padding: 14px 32px; display: flex; flex-wrap: wrap; align-items: center; gap: 14px 36px; }
 .site-head .logo-link { display: block; line-height: 0; }

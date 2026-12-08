@@ -105,13 +105,11 @@
 
   html += '<div class="pal-doodles" aria-hidden="true">' +
     dd("scribble-lilac", "dd-scrib-l") +
-    dd("heart-small-red", "dd-logo-l") + dd("star-purple", "dd-logo-r") +
     dd("sparks-ink-b", "dd-wide dd-w1") + dd("heart-purple", "dd-wide dd-w2") + dd("paw-ink-b", "dd-wide dd-w3") +
     dd("sparks-citron", "dd-wide dd-w4") + dd("star-ink", "dd-wide dd-w5") +
     "</div>";
 
-  /* ---------- top bar ---------- */
-  html += '<a href="/" class="logo-link"><img class="logo" src="/logo.png" alt="Good Pals &amp; Co."></a>';
+  /* ---------- top bar: the shared menu bar lives in _layouts/pal.html ---------- */
 
   var noHead = P.showHeader === false;
   var sketch = !!P.feature && String(P.featureFrame || "").toLowerCase() === "sketchbook";
