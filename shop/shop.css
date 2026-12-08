@@ -1,6 +1,9 @@
 /* Shop & support page (sits on top of home.css) */
-/* plain cream page, no kraft paper (kraft is for the Christmas pieces) */
-body.shop-page { background: var(--cream); }
+/* Ellen's crayon doodle background (no kraft paper: kraft is for the Christmas pieces) */
+body.shop-page { background: #F8EEDF url("/bg-home.jpg?v=4") center top / cover no-repeat fixed; }
+@media (max-width: 700px) {
+  body.shop-page { background: #F8EEDF url("/bg-home-mobile.jpg?v=5") center top / 100% auto repeat-y; }
+}
 .shop-intro { max-width: 880px; padding-top: 52px; text-align: center; }
 .shop-intro .note-hand { font-size: 2.3rem; transform: rotate(-2deg); display: block; margin-bottom: 2px; }
 .shop-intro h1 { font-family: var(--display); font-weight: 800; font-size: clamp(2.3rem, 5.5vw, 3.4rem); line-height: 1.05; margin: 4px 0 8px; }
@@ -30,7 +33,7 @@ body.shop-page { background: var(--cream); }
 .offer-raised { font-weight: 700; font-size: .95rem; margin-top: 4px; }
 .offer-raised b { font-family: var(--display); }
 .offer-btn { margin-top: 12px; align-self: flex-start; font-size: 1rem; padding: 12px 22px; }
-.offer-soon { border: 2.5px dashed var(--lilac-line); border-radius: 24px; padding: 30px 24px; text-align: center; background: transparent; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.offer-soon { border: 2.5px dashed var(--lilac-line); border-radius: 24px; padding: 30px 24px; text-align: center; background: rgba(255,253,247,.75); display: flex; flex-direction: column; align-items: center; gap: 8px; }
 .offer-soon .note-hand { font-size: 1.9rem; }
 .offer-soon h3 { font-family: var(--display); font-weight: 800; font-size: 1.4rem; }
 .offer-soon .btn { margin-top: 8px; font-size: 1rem; }
