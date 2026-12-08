@@ -55,6 +55,10 @@ content:
         label: What they offer
         type: string
         description: e.g. Custom pet portraits, Junk removal, Bike tune-ups
+      - name: shop_type
+        label: Shop category
+        type: string
+        description: Groups their offering on the Shop & support page and adds a filter button for it, e.g. Portraits, Handmade, Services. Use the same spelling for pals in the same group. Leave empty for Portraits.
       - name: location
         label: Where they are
         type: string

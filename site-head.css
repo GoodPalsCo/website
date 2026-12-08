@@ -40,7 +40,7 @@ body.has-site-head > main { margin-left: auto; margin-right: auto; width: 100%; 
 @media (max-width: 700px) {
   .site-head .wrap { padding: 10px 14px; gap: 6px 12px; }
   .site-head .logo-link img { width: 84px; }
-  .site-head .site-nav { order: 3; flex-basis: 100%; gap: 0 22px; font-size: 1rem; }
+  .site-head .site-nav { order: 3; flex-basis: 100%; gap: 0 16px; font-size: .94rem; }
   .site-head .head-right { margin-left: auto; gap: 10px; }
   .site-head .btn { font-size: .86rem; padding: 11px 14px; }
   body.has-site-head > .site-head { margin-bottom: 24px; }

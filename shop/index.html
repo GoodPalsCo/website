@@ -1,0 +1,124 @@
+---
+# Shop & support: every pal's offering, with a filter by type. Fills in from Pages CMS (Pal profiles) automatically.
+# A pal's type comes from "Shop category" in their profile (empty = Portraits).
+---
+{%- assign pals = site.pals | where_exp: "p", "p.published != false" | sort: "title" -%}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shop &amp; support | Good Pals &amp; Co.</title>
+  <meta name="description" content="Purchase handmade things or services from people who love animals. You choose your contribution, and it goes directly toward a pet's vet care.">
+  <meta property="og:title" content="Shop &amp; support | Good Pals &amp; Co.">
+  <meta property="og:site_name" content="Good Pals &amp; Co.">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Reenie+Beanie&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/home.css?v=6">
+  <link rel="stylesheet" href="/shop/shop.css?v=1">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="logo-link" href="/" aria-label="Good Pals &amp; Co. home"><img src="/logo.png" alt="Good Pals &amp; Co."></a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="/shop/" aria-current="page">Shop &amp; support</a>
+      <a href="/pals/">Meet the pals</a>
+      <a href="/about.html">About</a>
+      <a href="/faq.html">FAQ</a>
+    </nav>
+    <div class="head-right">
+      <a class="ig-btn" href="https://www.instagram.com/goodpals.ca/" target="_blank" rel="noopener" aria-label="Good Pals on Instagram (opens in a new tab)"><svg viewBox="0 0 24 24" fill="none" stroke="#1e1e1e" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r="0.6"></circle></svg></a>
+      <a class="btn btn-main" href="/pals/nala-1/">Order a portrait</a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="section shop-intro">
+    <p class="note-hand">shop &amp; support</p>
+    <h1>Shop with a <span class="swipe">purpose</span></h1>
+    <p class="lead">Purchase handmade things or services from people who love animals. You choose your contribution, and it goes directly toward a pet's vet care.</p>
+  </section>
+
+  <section class="section shop-list" aria-labelledby="shop-h">
+    <h2 id="shop-h" class="sr-only">Offerings</h2>
+    {%- assign types = "" | split: "" -%}
+    {%- for pal in pals -%}{%- assign t = pal.shop_type | default: "Portraits" -%}{%- assign types = types | push: t -%}{%- endfor -%}
+    {%- assign types = types | uniq | sort %}
+    <div class="filters" role="group" aria-label="Filter by type">
+      <button type="button" class="chip" data-filter="all" aria-pressed="true">All</button>
+      {%- for t in types %}
+      <button type="button" class="chip" data-filter="{{ t | slugify }}" aria-pressed="false">{{ t }}</button>
+      {%- endfor %}
+    </div>
+    <p class="shop-count" id="shopCount" aria-live="polite">{{ pals.size }} {% if pals.size == 1 %}offering{% else %}offerings{% endif %}</p>
+
+    <ul class="shop-grid">
+      {%- for pal in pals %}
+      {%- assign t = pal.shop_type | default: "Portraits" -%}
+      {%- assign img = pal.feature | default: pal.photo -%}
+      {%- assign who = pal.pet | default: pal.title -%}
+      {%- assign raised = pal.progress.raised | default: 0 -%}
+      {%- assign bills = pal.progress.bills | default: 0 -%}
+      <li class="paper-card offer-card" data-type="{{ t | slugify }}">
+        <a class="offer-pic" href="{{ pal.url }}#order" tabindex="-1" aria-hidden="true">
+          {%- if img %}<img src="{{ img }}" alt="" loading="lazy">{% endif -%}
+        </a>
+        <div class="offer-body">
+          <p class="offer-type">{{ t }}</p>
+          <h3 class="offer-name"><a href="{{ pal.url }}#order">{{ pal.offer | default: "Handmade with love" }}</a></h3>
+          <p class="offer-by">by {{ pal.title }}{% if pal.pet %} · supporting {{ pal.pet }}{% endif %}{% if pal.location %} · {{ pal.location }}{% endif %}</p>
+          {%- if pal.slider.start %}<p class="offer-price">From ${{ pal.slider.start }}</p>{% endif %}
+          {%- if bills > 0 %}
+          {%- assign pct = raised | times: 100 | divided_by: bills -%}{%- if pct > 100 %}{% assign pct = 100 %}{% endif %}
+          <p class="offer-raised"><b>${{ raised }}</b> raised for {{ who }} so far</p>
+          <span class="bar" aria-hidden="true"><span style="width: max(4%, {{ pct }}%)"></span></span>
+          {%- endif %}
+          <a class="btn btn-main offer-btn" href="{{ pal.url }}#order">Order &amp; support {{ who }}</a>
+        </div>
+      </li>
+      {%- endfor %}
+      <li class="offer-soon">
+        <p class="note-hand">more pals coming</p>
+        <h3>New makers join in 2027</h3>
+        <p>Art, handmade things and services, each one helping a pet with big vet bills.</p>
+        <a class="btn btn-line" href="/#news">Get pal news</a>
+      </li>
+    </ul>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="inner">
+    <nav aria-label="Footer">
+      <a href="/shop/">Shop &amp; support</a>
+      <a href="/pals/">Meet the pals</a>
+      <a href="/about.html">About us</a>
+      <a href="/faq.html">FAQ</a>
+      <a href="https://www.instagram.com/goodpals.ca/" target="_blank" rel="noopener">@goodpals.ca</a>
+    </nav>
+    <p>Good Pals &amp; Co. isn't a registered charity, so we can't issue tax receipts.</p>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    var chips = document.querySelectorAll(".filters .chip");
+    var cards = document.querySelectorAll(".offer-card");
+    var count = document.getElementById("shopCount");
+    function apply(f) {
+      var n = 0;
+      cards.forEach(function (c) { var show = f === "all" || c.getAttribute("data-type") === f; c.hidden = !show; if (show) n++; });
+      chips.forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-filter") === f ? "true" : "false"); });
+      count.textContent = n + (n === 1 ? " offering" : " offerings");
+    }
+    chips.forEach(function (b) { b.addEventListener("click", function () { apply(b.getAttribute("data-filter")); }); });
+  })();
+</script>
+</body>
+</html>
