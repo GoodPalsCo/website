@@ -1,22 +1,10 @@
 <!DOCTYPE html>
 <!--
-  Good Pals — FULL FAQ (go-live version)
-  Hidden draft: nothing links here yet, and the robots tag below keeps it out of Google.
-
-  BEFORE GOING LIVE:
-  1. Fill in or delete every highlighted "Ellen:" note (search this file for class="todo").
-  2. Remove the <meta name="robots" ...> line.
-  3. Rename this file to faq.html (replacing the current short FAQ),
-     or point the homepage "Read our FAQ" link at faq-full.html.
-
-  Open items flagged on the page:
-  - How the money reaches the pet (vet clinic directly or pet parent)
-  - Platform percentage (0% for the Nala pilot)
-  - Slider tier amounts for Top pal and VIP, and which tiers go on the Pal Wall
-  - Digital option, turnaround time, shipping, and the refund/changes policy
-  - Tax receipt wording (confirm once the business structure is set)
-  - Vetting criteria for causes, whether help is BC-only, and the application route at launch
-  - About page link
+  Good Pals — FAQ, launch version (Dec 8, 2026)
+  Preview: goodpals.ca/faq-full.html (hidden from Google by the robots tag below).
+  AT LAUNCH: remove the robots line and replace faq.html with this file.
+  Facts come from Nala's page (_pals/ellen.md) and the Tally order and giveaway forms.
+  If prices, dates or mailing change there, update the answers here too.
 -->
 <html lang="en">
 <head>
@@ -183,10 +171,10 @@
     <nav aria-label="FAQ sections">
       <ul class="jump">
         <li><a href="#basics">The basics</a></li>
-        <li><a href="#art">Getting your art</a></li>
-        <li><a href="#pets">Pets &amp; causes</a></li>
-        <li><a href="#artists">For artists</a></li>
-        <li><a href="#partners">Businesses</a></li>
+        <li><a href="#portrait">Your portrait</a></li>
+        <li><a href="#giveaway">The giveaway</a></li>
+        <li><a href="#pets">Nala &amp; future pals</a></li>
+        <li><a href="#sell">Selling with us</a></li>
         <li><a href="#else">Everything else</a></li>
       </ul>
     </nav>
@@ -198,15 +186,8 @@
       <details>
         <summary>What is Good Pals?</summary>
         <div class="answer">
-          <p>Good Pals is people teaming up, with artists making, pals buying, and pets benefiting.</p>
-          <p>You choose a piece of custom pet art, chip in what feels right, and that money goes toward a pet who needs help with their vet bills.</p>
-        </div>
-      </details>
-
-      <details>
-        <summary>Who counts as a pal?</summary>
-        <div class="answer">
-          <p>Everyone! Artists, pet parents, art lovers, people hunting for a one-of-a-kind gift, and anyone who just likes the idea. You don't need an art degree, and you don't even need a pet.</p>
+          <p>Good Pals is people teaming up: artists make, pals order, and pets in need get help with their vet bills.</p>
+          <p>Our first round is the 24 Pals of Christmas. Ellen paints your pet, and 100% of your contribution goes directly to Nala's vet care.</p>
         </div>
       </details>
 
@@ -214,183 +195,193 @@
         <summary>How does it work?</summary>
         <div class="answer">
           <ol>
-            <li>Pick an artist and a style you love.</li>
-            <li>Send us a photo of your pet (or someone else's, if it's a gift).</li>
-            <li>Choose your amount on the slider, anywhere from $20 to $100.</li>
-            <li>The artist creates your piece and it's delivered to you.</li>
-            <li>Your money goes toward a pet's care. Everyone wins, especially the pet.</li>
+            <li>Pick your amount on <a href="pals/nala-1/">Nala's page</a>, from $50.</li>
+            <li>Send a photo of your pet (or, for a gift, let them send their favourite later).</li>
+            <li>Ellen paints a postcard-sized original watercolour of your pal.</li>
+            <li>You get a digital copy before Christmas. The original is mailed in January, or you can pick it up in Burnaby, BC before Dec 23.</li>
           </ol>
         </div>
       </details>
 
       <details>
-        <summary>Where does my money go?</summary>
+        <summary>Where does my contribution go?</summary>
         <div class="answer">
-          <p>Straight toward the pet's care. A small percentage keeps the site running, and we'll always be upfront about the split.</p>
-          <span class="todo">Is the money paid directly to the vet clinic or to the pet parent? Add the platform percentage once it's decided (0% for the Nala pilot).</span>
+          <p>100% of your contribution goes directly to Nala's vet care. Good Pals takes nothing from it. The portrait is our thank-you.</p>
         </div>
       </details>
 
       <details>
         <summary>What's the $5 fee for?</summary>
         <div class="answer">
-          <p>Every portrait order has a separate $5 fee for packaging, mailing and payment processing, so 100% of your contribution goes to the pet's care.</p>
-          <p>Payments go through Stripe, which charges 2.9% plus $0.30 per payment. On a $25 order ($20 contribution plus the $5 fee), that comes to $1.03. The rest covers the card, envelope and stamp we use to mail your original. We'll check our real costs after the first batch and adjust if needed.</p>
-        </div>
-      </details>
-    </section>
-
-    <!-- ============ GETTING YOUR ART ============ -->
-    <section id="art">
-      <h2>Getting your art</h2>
-
-      <details>
-        <summary>How much does it cost?</summary>
-        <div class="answer">
-          <p>You choose, anywhere from $20 to $100. $20 covers about an hour of an artist's paint time. As you slide, you'll see what each level includes:</p>
-          <ul>
-            <li><span class="tier">Pal</span>, from $20</li>
-            <li><span class="tier">Top pal</span>, from $__</li>
-            <li><span class="tier">VIP (Very Important Pal)</span>, from $__ up to $100</li>
-          </ul>
-          <span class="todo">Fill in the Top pal and VIP starting amounts and what each level gets you.</span>
-        </div>
-      </details>
-
-      <details>
-        <summary>What's the Pal Wall?</summary>
-        <div class="answer">
-          <p>It's our thank-you wall for pals at the higher levels. You can go up under your own name, your pet's name, or as a gift in someone else's name. Picture a whole wall of pets who helped another pet out.</p>
-          <span class="todo">Which levels get a spot on the wall?</span>
-        </div>
-      </details>
-
-      <details>
-        <summary>What kind of art can I get?</summary>
-        <div class="answer">
-          <p>It depends on the artist: mini portraits, painted tiles and more, with new styles as more artists join.</p>
-          <span class="todo">Mention a digital option here if you're offering one at launch.</span>
-        </div>
-      </details>
-
-      <details>
-        <summary>Can I give it as a gift?</summary>
-        <div class="answer">
-          <p>Absolutely. Just send us a photo of their pet, and you can add them to the Pal Wall too. It's the perfect gift for the person who has everything (except a portrait of their dog).</p>
-        </div>
-      </details>
-
-      <details>
-        <summary>What kind of photo should I send?</summary>
-        <div class="answer">
-          <p>The clearer the better: soft natural light, eyes in focus, and your pet's face filling most of the frame. A couple of extra photos help the artist get their markings and personality just right. Phone pics are perfect, no photoshoot needed.</p>
-        </div>
-      </details>
-
-      <details>
-        <summary>How long until I get my piece?</summary>
-        <div class="answer">
-          <p>Every piece is made by hand, so timing depends on the artist and the style. You'll get an estimate when you order.</p>
-          <span class="todo">Add a typical turnaround time if you have one.</span>
-        </div>
-      </details>
-
-      <details>
-        <summary>Do you ship?</summary>
-        <div class="answer">
-          <p>We're based in British Columbia, Canada.</p>
-          <span class="todo">Where do you ship, what does it cost, and is local pickup or digital delivery an option?</span>
-        </div>
-      </details>
-
-      <details>
-        <summary>What if something's not right with my piece?</summary>
-        <div class="answer">
-          <p>Email us at <a href="mailto:hello@goodpals.ca">hello@goodpals.ca</a> and we'll sort it out together.</p>
-          <span class="todo">Add your policy on changes and refunds for custom pieces, and on refunds of the cause amount.</span>
+          <p>It's only added if we mail your portrait. The $5 covers Stripe's payment fees plus the card, envelope and stamp, so nothing comes out of your contribution. Pickup is free.</p>
         </div>
       </details>
 
       <details>
         <summary>Will I get a tax receipt?</summary>
         <div class="answer">
-          <p>Good Pals isn't a registered charity, so we can't issue tax receipts. What you do get is a one-of-a-kind piece of art and the warm fuzzies of helping a pet.</p>
-          <span class="todo">Confirm this wording once the business structure is set.</span>
+          <p>Good Pals isn't a registered charity, so we can't issue tax receipts. What you do get is a one-of-a-kind painting of your pet and the warm fuzzies of helping another one.</p>
         </div>
       </details>
     </section>
 
-    <!-- ============ PETS & CAUSES ============ -->
-    <section id="pets">
-      <h2>Pets &amp; causes</h2>
+    <!-- ============ YOUR PORTRAIT ============ -->
+    <section id="portrait">
+      <h2>Your portrait</h2>
 
       <details>
-        <summary>Which pets do you help?</summary>
+        <summary>What do I get?</summary>
         <div class="answer">
-          <p>Our very first pal is Nala, a gentle 6-year-old cat and neighbourhood favourite who's going through treatment right now. As we grow, we'll be adding more pets and rescues.</p>
-          <span class="todo">Optional: link the "Meet Nala" Instagram post here once it's up.</span>
+          <p>A postcard-sized original watercolour of your pet in a 4×6" mat (outer size). It's the same size painting at every price.</p>
+          <p>You also get a digital copy before Christmas, plus a side-by-side of your photo and the painting to share.</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>How much does it cost?</summary>
+        <div class="answer">
+          <p>You choose, from $50 in whole dollars. As you slide on <a href="pals/nala-1/">Nala's page</a>, you'll see what your amount covers for her care.</p>
+          <ul>
+            <li><span class="tier">Pal</span>: $50 to $74</li>
+            <li><span class="tier">Top pal</span>: $75 to $99</li>
+            <li><span class="tier">VIP (Very Important Pal)</span>: $100 and up</li>
+          </ul>
+        </div>
+      </details>
+
+      <details>
+        <summary>What's the Pal Wall?</summary>
+        <div class="answer">
+          <p>It's our thank-you wall. Top pals and VIPs can go up in their pet's name, or as a gift in someone else's name. Picture a whole wall of pets who helped another pet out.</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>How many spots are there?</summary>
+        <div class="answer">
+          <p>For the 24 Pals of Christmas, Ellen can paint 22 pals before Christmas. The other 2 go to our <a href="#giveaway">giveaway</a> winners. Once they're gone, they're gone!</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>Can I give it as a gift?</summary>
+        <div class="answer">
+          <p>Absolutely. We'll email you a printable gift note that says an original watercolour portrait is ordered, so you have something to give on the day.</p>
+          <p>Don't have a photo of their pet? The gift note has a QR code where they can send us their favourite. Photos that arrive after Christmas get painted in January.</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>Can you keep it a surprise?</summary>
+        <div class="answer">
+          <p>Yes. Tick "Is it a surprise?" when you order, and we'll keep your pal off Instagram (including the Christmas Eve post) until you tell us the gift has been opened.</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>What kind of photo should I send?</summary>
+        <div class="answer">
+          <p>The clearer the better: soft natural light, eyes in focus, and your pet's face filling most of the frame. You can add up to 3 photos, which helps get their markings and personality just right. Phone pics are perfect, no photoshoot needed.</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>When will I get it?</summary>
+        <div class="answer">
+          <p>Your digital copy lands in your inbox before Christmas. The original is mailed in January, or it's ready for pickup in Burnaby, BC before Dec 23. Every painting is handmade with love and care, so we'll email you when yours is ready to set up a time and spot.</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>Do you mail it?</summary>
+        <div class="answer">
+          <p>Yes, within Canada, excluding Quebec, for $5. Your painting arrives in January, tucked in a Good Pals card and envelope. In Burnaby, BC, you can also pick it up for free before Dec 23.</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>Will my pet be on Instagram?</summary>
+        <div class="answer">
+          <p>Only if you say yes when you order. On Christmas Eve we'll post all the pals together, using your pet's name only, never yours. Surprise gifts wait until they've been opened.</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>What if something's not right with my portrait?</summary>
+        <div class="answer">
+          <p>Email us at <a href="mailto:hello@goodpals.ca">hello@goodpals.ca</a> and we'll sort it out together. If anything's unclear about your photo, we'll reach out before we start painting.</p>
+        </div>
+      </details>
+    </section>
+
+    <!-- ============ GIVEAWAY ============ -->
+    <section id="giveaway">
+      <h2>The giveaway</h2>
+
+      <details>
+        <summary>How does the giveaway work?</summary>
+        <div class="answer">
+          <p>Two pals win a free portrait of their pet! We draw one pal on Dec 15 and one on Dec 22. Entries close Dec 21 at 11:59 pm.</p>
+          <p><a href="https://order.goodpals.ca/giveaway">Enter your pal here</a>. It's one entry form per person.</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>How do I get a bonus entry?</summary>
+        <div class="answer">
+          <p>Share your pal on Instagram and tag <a href="https://instagram.com/goodpals.ca" target="_blank" rel="noopener">@goodpals.ca</a> for a second entry (2 entries max). We check tags before each draw. No Instagram? No problem, you can still win.</p>
+        </div>
+      </details>
+    </section>
+
+    <!-- ============ NALA & FUTURE PALS ============ -->
+    <section id="pets">
+      <h2>Nala &amp; future pals</h2>
+
+      <details>
+        <summary>Who is Nala?</summary>
+        <div class="answer">
+          <p>Nala (aka NaliWali, Nalita, Nalibear) is our pilot pal: a six-year-old snuggle expert and the gentlest cat you'll ever meet. She was diagnosed with lymphoma this fall and started treatment on November 18. She has a good chance at remission, and she's snuggling her way through it. <a href="pals/nala-1/">Meet Nala</a>.</p>
         </div>
       </details>
 
       <details>
         <summary>Is Good Pals pet insurance?</summary>
         <div class="answer">
-          <p>Nope, and it's not meant to replace it. Good Pals is for the sudden, rare things that aren't covered, even when a pet is insured.</p>
+          <p>Nope, and it's not meant to replace it. Good Pals is here for the big, unexpected vet costs that insurance doesn't cover.</p>
         </div>
       </details>
 
       <details>
-        <summary>Will it cover the whole vet bill?</summary>
+        <summary>Will you help other pets?</summary>
         <div class="answer">
-          <p>The goal is to make a big dent in it, so pet parents aren't stuck choosing between debt, rehoming or worse.</p>
-        </div>
-      </details>
-
-      <details>
-        <summary>How do you choose which pets to help?</summary>
-        <div class="answer">
-          <p>Every cause goes through a vetting process before it's added, so pals always know who they're helping.</p>
-          <span class="todo">Add the criteria once they're set (e.g. vet confirmation, estimate or invoice, what isn't covered by insurance). Is help limited to BC?</span>
+          <p>Yes! Nala is opening the way for many more pals with big vet bills. <a href="index.html#news">Sign up for pal news</a> to meet them first.</p>
         </div>
       </details>
 
       <details>
         <summary>Can I ask for help for my pet or rescue?</summary>
         <div class="answer">
-          <p>Yes! <a href="index.html">Sign up for our newsletter</a> and pick "Financial support for pet or rescue." We'll email you a link to tell us all about your pal.</p>
-          <span class="todo">Update this if there's a proper application form at launch.</span>
+          <p>We'd love to hear about your pal. Email <a href="mailto:hello@goodpals.ca">hello@goodpals.ca</a> and tell us their story.</p>
         </div>
       </details>
     </section>
 
-    <!-- ============ FOR ARTISTS ============ -->
-    <section id="artists">
-      <h2>For artists</h2>
+    <!-- ============ SELLING ============ -->
+    <section id="sell">
+      <h2>Selling with us</h2>
 
       <details>
-        <summary>I'm an artist. How do I join?</summary>
+        <summary>I'm an artist or maker. Can I join?</summary>
         <div class="answer">
-          <p>We'd love to create with you! <a href="index.html">Sign up</a> and pick "Artist," or email <a href="mailto:hello@goodpals.ca">hello@goodpals.ca</a> with a link to your work.</p>
+          <p>We'd love to create with you! You can sell what you make for a pet with big vet bills: your own pet, a rescue you're part of, or a pal who needs a hand. Tell us about you on our <a href="https://order.goodpals.ca/join">"Have something to sell?" form</a>.</p>
         </div>
       </details>
-
-      <details>
-        <summary>What do artists get out of it?</summary>
-        <div class="answer">
-          <p>To start, artists give their time to create pieces for the cause. In return, you get credit on every piece, tags and shout-outs on our channels, and your work in front of a whole community of people who love pets and art.</p>
-          <p>Down the road, there'll be a marketplace where you can sell your own work, with a percentage going straight to the cause.</p>
-        </div>
-      </details>
-    </section>
-
-    <!-- ============ BUSINESSES ============ -->
-    <section id="partners">
-      <h2>Businesses &amp; partners</h2>
 
       <details>
         <summary>Can my business partner with Good Pals?</summary>
         <div class="answer">
-          <p>We'd love that. We're building partnerships with vets, rescues and pet-loving businesses, plus sponsorships. Pick "Business or partner" when you <a href="index.html">sign up</a>, or email <a href="mailto:hello@goodpals.ca">hello@goodpals.ca</a>.</p>
+          <p>We'd love that. Email <a href="mailto:hello@goodpals.ca">hello@goodpals.ca</a> and tell us what you have in mind.</p>
         </div>
       </details>
     </section>
@@ -402,22 +393,21 @@
       <details>
         <summary>Who's behind Good Pals?</summary>
         <div class="answer">
-          <p>Good Pals started with Ellen, an artist in BC who works in film and has loved animals her whole life. With film schedules always changing, regular volunteering was tough, so she set out to make helping easier for everyone. Nala is her cat.</p>
-          <span class="todo">Link the About page here once it's live (or swap this answer for a shorter one that points there).</span>
+          <p>Ellen, the self-proclaimed crazy pet lady and Nala's human. She spent years in marketing and business before following her heart into art, and today she works as a makeup artist in the film industry. With film schedules always changing, regular volunteering was tough, so she set out to make helping easier for everyone.</p>
         </div>
       </details>
 
       <details>
         <summary>Where are you based?</summary>
         <div class="answer">
-          <p>British Columbia, Canada.</p>
+          <p>Burnaby, BC, Canada.</p>
         </div>
       </details>
 
       <details>
-        <summary>How can I help without buying anything?</summary>
+        <summary>How can I help without ordering?</summary>
         <div class="answer">
-          <p>Follow us on Instagram <a href="https://instagram.com/goodpals.ca" target="_blank" rel="noopener">@goodpals.ca</a>, share a post, <a href="index.html">sign up for the newsletter</a>, or tell an artist friend about us. Every share helps a pet get seen.</p>
+          <p>Follow us on Instagram <a href="https://instagram.com/goodpals.ca" target="_blank" rel="noopener">@goodpals.ca</a>, share a post, <a href="index.html#news">sign up for pal news</a>, or tell a pet-loving friend about us. Every share helps a pet get seen.</p>
         </div>
       </details>
 
