@@ -1,6 +1,6 @@
 ---
 # Shop & support: every pal's offering, with a filter by type. Fills in from Pages CMS (Pal profiles) automatically.
-# A pal's type comes from "Shop category" in their profile (empty = Portraits).
+# A pal's type comes from "Shop category" in their profile (empty = Art).
 ---
 {%- assign pals = site.pals | where_exp: "p", "p.published != false" | sort: "title" -%}
 <!DOCTYPE html>
@@ -48,7 +48,7 @@
   <section class="section shop-list" aria-labelledby="shop-h">
     <h2 id="shop-h" class="sr-only">Offerings</h2>
     {%- assign types = "" | split: "" -%}
-    {%- for pal in pals -%}{%- assign t = pal.shop_type | default: "Portraits" -%}{%- assign types = types | push: t -%}{%- endfor -%}
+    {%- for pal in pals -%}{%- assign t = pal.shop_type | default: "Art" -%}{%- assign types = types | push: t -%}{%- endfor -%}
     {%- assign types = types | uniq | sort %}
     <div class="filters" role="group" aria-label="Filter by type">
       <button type="button" class="chip" data-filter="all" aria-pressed="true">All</button>
@@ -60,7 +60,7 @@
 
     <ul class="shop-grid">
       {%- for pal in pals %}
-      {%- assign t = pal.shop_type | default: "Portraits" -%}
+      {%- assign t = pal.shop_type | default: "Art" -%}
       {%- assign img = pal.feature | default: pal.photo -%}
       {%- assign who = pal.pet | default: pal.title -%}
       {%- assign raised = pal.progress.raised | default: 0 -%}
