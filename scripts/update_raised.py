@@ -17,6 +17,11 @@ FORMS = {
     "ellen.md": "db9xqy",   # Nala · order.goodpals.ca/nala
 }
 AMOUNT_LABEL = "How much would you like to give?"
+WALL_Q = "Want a spot on the Pal Wall?"
+WALL_NAME_Q = "What name should we put on the Pal Wall?"
+WALL_NOTE_Q = "A note for the Pal Wall"          # optional question; used if the form has it
+SURPRISE_Q = "Is it a surprise?"
+WALL_FILE = os.path.join("_data", "palwall.json")
 API = "https://api.tally.so/forms/{}/submissions"
 
 def fetch_all(form_id, key):
@@ -42,21 +47,44 @@ def to_number(v):
         return to_number(v[0])
     return 0.0
 
-def sum_orders(form_id, key, slug):
+def answer_text(r):
+    a = r.get("answer")
+    if a in (None, "", []):
+        a = r.get("formattedAnswer")
+    if isinstance(a, list):
+        return ", ".join(str(x.get("name") if isinstance(x, dict) else x) for x in a)
+    if isinstance(a, dict):
+        return str(a.get("name") or a.get("text") or "")
+    return "" if a is None else str(a)
+
+def read_orders(form_id, key, top_from, vip_from):
+    """Returns (total contributions, number of orders, Pal Wall entries newest first)."""
     questions, subs = fetch_all(form_id, key)
-    qid = next((q["id"] for q in questions if (q.get("label") or "").strip() == AMOUNT_LABEL), None)
+    ids = {(q.get("label") or "").strip(): q["id"] for q in questions}
+    qid = ids.get(AMOUNT_LABEL)
     if not qid:
         sys.exit(f"Couldn't find the question '{AMOUNT_LABEL}' on form {form_id}")
-    total, n = 0.0, 0
+    total, n, wall = 0.0, 0, []
     for s in subs:
         if not s.get("isCompleted"):
             continue
-        for r in s.get("responses", []):
-            if r.get("questionId") == qid:
-                ans = r.get("answer")
-                total += to_number(ans if ans not in (None, "") else r.get("formattedAnswer"))
-                n += 1
-    return round(total), n
+        by = {r.get("questionId"): r for r in s.get("responses", [])}
+        amt = to_number(answer_text(by[qid])) if qid in by else 0.0
+        if qid in by:
+            total += amt; n += 1
+        want = answer_text(by.get(ids.get(WALL_Q), {})) if ids.get(WALL_Q) else ""
+        name = answer_text(by.get(ids.get(WALL_NAME_Q), {})).strip() if ids.get(WALL_NAME_Q) else ""
+        surprise = answer_text(by.get(ids.get(SURPRISE_Q), {})) if ids.get(SURPRISE_Q) else ""
+        # only people who said yes and gave a name; surprise gifts stay off until the gift is opened
+        if want.strip().lower().startswith("yes") and name and not surprise.strip():
+            tier = "VIP" if vip_from and amt >= vip_from else ("Top pal" if top_from and amt >= top_from else "Pal")
+            e = {"name": name[:40], "tier": tier, "gift": "gift" in want.lower(), "date": (s.get("submittedAt") or "")[:10]}
+            note = answer_text(by.get(ids.get(WALL_NOTE_Q), {})).strip() if ids.get(WALL_NOTE_Q) else ""
+            if note:
+                e["note"] = note[:200]
+            wall.append(e)
+    wall.sort(key=lambda e: e["date"], reverse=True)
+    return round(total), n, wall
 
 def main():
     key = os.environ.get("TALLY_API_KEY", "").strip()
@@ -65,6 +93,11 @@ def main():
     today = datetime.datetime.now(ZoneInfo("America/Vancouver"))
     stamp = today.strftime("%b ") + str(today.day)          # e.g. "Dec 8"
     changed = False
+    try:
+        walls = json.load(open(WALL_FILE, encoding="utf-8"))
+    except Exception:
+        walls = {}
+    new_walls = dict(walls)
     for fname, form_id in FORMS.items():
         path = os.path.join("_pals", fname)
         text = open(path, encoding="utf-8").read()
@@ -75,7 +108,13 @@ def main():
         off = re.search(r"^\s+offline:\s*([\d.]+)", block, re.M)
         offline = float(off.group(1)) if off else 0.0
         cur = re.search(r"^(\s+)raised:\s*([\d.]*)", block, re.M)
-        orders, n = sum_orders(form_id, key, fname)
+        slug_m = re.search(r"^slug:\s*(\S+)", text, re.M)
+        slug = slug_m.group(1) if slug_m else fname[:-3]
+        tf = re.search(r"^\s+top_pal_from:\s*([\d.]+)", text, re.M)
+        vf = re.search(r"^\s+vip_from:\s*([\d.]+)", text, re.M)
+        orders, n, wall = read_orders(form_id, key, float(tf.group(1)) if tf else 0, float(vf.group(1)) if vf else 0)
+        new_walls[slug] = wall
+        print(f"{fname}: {len(wall)} on the Pal Wall")
         new_raised = int(round(offline + orders))
         old_raised = int(float(cur.group(2))) if cur and cur.group(2) else None
         print(f"{fname}: offline {offline:g} + {n} orders {orders} = {new_raised} (was {old_raised})")
@@ -93,6 +132,11 @@ def main():
             nb += f"{ind}updated: {stamp}\n"
         text = text[:m.start(1)] + nb + text[m.end(1):]
         open(path, "w", encoding="utf-8").write(text)
+        changed = True
+    if new_walls != walls:
+        os.makedirs("_data", exist_ok=True)
+        with open(WALL_FILE, "w", encoding="utf-8") as f:
+            json.dump(new_walls, f, ensure_ascii=False, indent=1)
         changed = True
     print("changed" if changed else "no change")
 
