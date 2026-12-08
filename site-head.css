@@ -46,3 +46,12 @@ body.has-site-head > main { margin-left: auto; margin-right: auto; width: 100%; 
   body.has-site-head > .site-head { margin-bottom: 24px; }
 }
 @media (prefers-reduced-motion: reduce) { .site-head .btn { transition: none; } .site-head .btn:hover { transform: none; } }
+
+/* ---------- shared footer (same links on every page) ---------- */
+body.has-site-head .site-foot { max-width: 1120px; margin: 56px auto 0; padding: 0 32px 56px; font-family: 'Nunito', system-ui, sans-serif; }
+body.has-site-head .site-foot .inner { max-width: 760px; margin: 0 auto; background: #FFFDF7; border-radius: 14px; padding: 16px 20px; text-align: center; font-size: .9rem; }
+body.has-site-head .site-foot nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 18px; font-weight: 800; }
+body.has-site-head .site-foot a { color: #1e1e1e; }
+body.has-site-head .site-foot a:hover { color: #7A45D6; }
+body.has-site-head .site-foot p { margin: 8px 0 0; color: #474442; }
+@media (max-width: 700px) { body.has-site-head .site-foot { padding: 0 16px 40px; margin-top: 44px; } }

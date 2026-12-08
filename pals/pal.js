@@ -290,7 +290,6 @@
       }).join("") + "</div></section>";
   }
 
-  html += '<p class="page-links"><a href="/pals/">Meet the pals</a> · <a href="/about.html">About us</a> · <a href="/faq.html">FAQ</a> · <a href="https://www.instagram.com/goodpals.ca/" target="_blank" rel="noopener">@goodpals.ca</a></p>';
   html += '<p class="small-print">Good Pals &amp; Co. isn\'t a registered charity, so we can\'t issue tax receipts.</p>';
 
   root.innerHTML = html;
