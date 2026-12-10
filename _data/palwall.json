@@ -1,6 +1,12 @@
 {
  "nala-1": [
   {
+   "name": "Sir Nelson",
+   "tier": "VIP",
+   "gift": false,
+   "date": "2026-12-10"
+  },
+  {
    "name": "Tata Schnuff",
    "tier": "VIP",
    "gift": false,
