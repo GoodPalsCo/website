@@ -1,6 +1,13 @@
 {
  "nala-1": [
   {
+   "name": "Summer",
+   "tier": "VIP",
+   "gift": false,
+   "date": "2026-12-13",
+   "photo": "/images/palwall/OQOVLVa.jpg"
+  },
+  {
    "name": "Sir Nelson",
    "tier": "VIP",
    "gift": false,
