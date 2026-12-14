@@ -1002,3 +1002,33 @@ body.pal-page.mp-page { padding-bottom: clamp(240px, 30vw, 420px); }
 /* line under the count: not everyone is shown on the wall */
 .pw-sub + .pw-quiet { margin: -6px 0 12px; font-family: var(--ui); font-weight: 600; font-size: .85rem; color: #6a6470; }
 #pal > .pal-wall .pw-quiet { text-align: center; }
+
+/* ---------- main image click-through (feature_more, Dec 14) ---------- */
+.cs-on { position: relative; }
+.cs-nav { position: absolute; top: 44%; z-index: 3; width: 34px; height: 34px; padding: 0; display: grid; place-items: center;
+  background: #fff; color: #2E2A30; border: 2px solid var(--doodle); border-radius: 50%; cursor: pointer;
+  font-family: var(--ui); font-weight: 800; font-size: 1.45rem; line-height: 1; box-shadow: 2px 3px 0 var(--citron); transition: transform .12s; }
+.cs-nav span { margin-top: -3px; }
+.cs-nav:hover { transform: scale(1.08); }
+.cs-nav:focus-visible { outline: 3px solid #9B6BE8; outline-offset: 2px; }
+.cs-prev { left: -17px; }
+.cs-next { right: -17px; }
+.cs-dots { position: absolute; left: 0; right: 0; bottom: -22px; z-index: 3; display: flex; justify-content: center; gap: 6px; }
+.cs-dots button { width: 9px; height: 9px; padding: 0; border-radius: 50%; border: 1.5px solid #8438C0; background: #fff; cursor: pointer; }
+.cs-dots button[aria-current="true"] { background: #8438C0; }
+/* a bigger tap area for the dots without making them look bigger */
+.cs-dots button { position: relative; }
+.cs-dots button::after { content: ""; position: absolute; inset: -7px -3px; }
+/* order box polaroid: the label is handwritten in the white strip under the picture */
+.af-order .cs-on .cs-cap { position: absolute; left: 4px; right: 4px; bottom: 3px; padding: 0; min-height: 0;
+  font-size: 1.35rem; color: #3a3340; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.af-order .cs-dots { bottom: -26px; }
+.sb-page.cs-on .cs-dots { bottom: -30px; }
+.main-wrap.cs-on .cs-dots { bottom: -16px; }
+@media (max-width: 860px) {
+  .cs-nav { width: 30px; height: 30px; font-size: 1.3rem; }
+  .cs-prev { left: -14px; }
+  .cs-next { right: -14px; }
+  .af-order .cs-on .cs-cap { font-size: 1.1rem; bottom: 1px; }
+  .af-order .cs-dots { bottom: -22px; }
+}

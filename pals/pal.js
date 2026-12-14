@@ -97,6 +97,13 @@
     if (typeof g === "string") g = { image: g };
     return g && g.image ? { src: g.image, caption: g.caption || "" } : null;
   }).filter(Boolean);
+  // Main image + "More images to click through" (feature_more in the CMS). 2 or more = arrows/swipe right where the main image sits.
+  var slides = P.feature ? [{ src: P.feature, alt: P.featureAlt || "Work by " + P.name, caption: String(P.featureNote || "").trim() }] : [];
+  (Array.isArray(P.featureMore) ? P.featureMore : []).forEach(function (m) {
+    if (typeof m === "string") m = { image: m };
+    if (m && m.image) slides.push({ src: m.image, alt: m.alt || m.caption || "Work by " + P.name, caption: String(m.caption || "").trim() });
+  });
+  var multi = slides.length > 1;
 
   // Ellen's crayon doodles (cut from the home page background), scattered around the page. Decoration only.
   var DD = "/images/pals/doodles/";
@@ -123,13 +130,13 @@
   var fStyle = String(P.featureFrame || "order").toLowerCase();
   if (P.feature && (fStyle === "polaroid" || fStyle === "charcoal")) {
     // clean frame for the artwork: a polaroid, or a hand-drawn charcoal outline (no stickers)
-    html += '<div class="main-wrap"><figure class="art-frame af-' + fStyle + '">' +
-      '<span class="af-img"><img src="' + esc(P.feature) + '" alt="' + esc(P.featureAlt || "Work by " + P.name) + '">' +
+    html += '<div class="main-wrap"><figure class="art-frame cs-host af-' + fStyle + '">' +
+      '<span class="af-img"><img class="cs-img" src="' + esc(P.feature) + '" alt="' + esc(P.featureAlt || "Work by " + P.name) + '">' +
       (fStyle === "charcoal" ? CHARCOAL : "") + "</span>" +
-      (fNote ? "<figcaption>" + esc(fNote) + "</figcaption>" : "") + "</figure></div>";
+      (fNote || multi ? '<figcaption class="cs-cap">' + esc(fNote) + "</figcaption>" : "") + "</figure></div>";
   } else if (P.feature && fStyle !== "order") {
-    html += '<div class="main-wrap">' + framed("d2", P.feature, P.featureAlt || "Work by " + P.name, "main is-feature") +
-      (fNote ? '<p class="feature-note">' + esc(fNote) + "</p>" : "") + "</div>";
+    html += '<div class="main-wrap cs-host">' + framed("d2", P.feature, P.featureAlt || "Work by " + P.name, "main is-feature") +
+      (fNote || multi ? '<p class="feature-note cs-cap">' + esc(fNote) + "</p>" : "") + "</div>";
   } else {
     html += framed("d1p", P.photo, P.photoAlt || pet || P.name, "main f-d1"); // just the crayon line (frame 1 without its heart/paw), no tape
   }
@@ -162,9 +169,9 @@
   // sketchbook style: the artwork, big, in a spiral sketchbook on the background (takes the header's place)
   if (P.feature && fStyle === "sketchbook") {
     html = html.slice(0, headStart) + (noHead ? html.slice(headStart) : "") +
-      '<section class="pal-sketch"><figure class="sketchbook"><div class="sb-cover" aria-hidden="true"></div><div class="sb-page">' + RINGS +
-      '<img src="' + esc(P.feature) + '" alt="' + esc(P.featureAlt || "Work by " + P.name) + '">' +
-      (fNote ? "<figcaption>" + esc(fNote) + "</figcaption>" : "") + "</div></figure></section>";
+      '<section class="pal-sketch"><figure class="sketchbook"><div class="sb-cover" aria-hidden="true"></div><div class="sb-page cs-host">' + RINGS +
+      '<img class="cs-img" src="' + esc(P.feature) + '" alt="' + esc(P.featureAlt || "Work by " + P.name) + '">' +
+      (fNote || multi ? '<figcaption class="cs-cap">' + esc(fNote) + "</figcaption>" : "") + "</div></figure></section>";
   }
 
   /* ---------- order card ---------- */
@@ -191,8 +198,9 @@
     var getsHtml = String(S.you_get || "").trim() ? '<p class="starts">' + txt(S.you_get) + "</p>" : "";
     if (P.feature && fStyle === "order") {
       html += '<div class="order-head"><div class="oh-text">' + orderH2 + getsHtml + amountRow + "</div>" +
-        '<div class="af-order"><figure class="art-frame af-polaroid"><span class="af-img"><img src="' + esc(P.feature) +
-        '" alt="' + esc(P.featureAlt || "Work by " + P.name) + '"></span></figure></div></div>';
+        '<div class="af-order"><figure class="art-frame af-polaroid cs-host"><span class="af-img"><img class="cs-img" src="' + esc(P.feature) +
+        '" alt="' + esc(P.featureAlt || "Work by " + P.name) + '"></span>' +
+        (multi ? '<figcaption class="cs-cap">' + esc(fNote) + "</figcaption>" : "") + "</figure></div></div>";
     } else {
       html += getsHtml + amountRow;
     }
@@ -424,33 +432,90 @@
     });
   });
 
-  /* ---------- gallery lightbox ---------- */
+  /* ---------- lightbox (gallery + main image click-through) ---------- */
+  var box, boxList = [], boxIdx = 0;
+  function boxShow(i) {
+    boxIdx = (i + boxList.length) % boxList.length;
+    var it = boxList[boxIdx], img = box.querySelector("img");
+    img.src = it.src;
+    img.alt = it.alt || it.caption || "Work by " + P.name;
+    box.querySelector("figcaption").textContent = it.caption || "";
+  }
+  function openBox(list, i) {
+    if (!box) {
+      box = document.createElement("dialog");
+      box.className = "lightbox";
+      box.innerHTML = '<button type="button" class="lb-close" aria-label="Close">×</button>' +
+        '<button type="button" class="lb-nav prev" aria-label="Previous">‹</button>' +
+        '<figure><img alt=""><figcaption></figcaption></figure>' +
+        '<button type="button" class="lb-nav next" aria-label="Next">›</button>';
+      document.body.appendChild(box);
+      box.querySelector(".lb-close").onclick = function () { box.close(); };
+      box.querySelector(".prev").onclick = function () { boxShow(boxIdx - 1); };
+      box.querySelector(".next").onclick = function () { boxShow(boxIdx + 1); };
+      box.addEventListener("click", function (e) { if (e.target === box) box.close(); });
+      box.addEventListener("keydown", function (e) {
+        if (e.key === "ArrowLeft") boxShow(boxIdx - 1);
+        if (e.key === "ArrowRight") boxShow(boxIdx + 1);
+      });
+    }
+    boxList = list;
+    [].forEach.call(box.querySelectorAll(".lb-nav"), function (n) { n.hidden = list.length < 2; });
+    boxShow(i);
+    box.showModal();
+  }
   if (gallery.length) {
-    var box = document.createElement("dialog");
-    box.className = "lightbox";
-    box.innerHTML = '<button type="button" class="lb-close" aria-label="Close">×</button>' +
-      '<button type="button" class="lb-nav prev" aria-label="Previous">‹</button>' +
-      '<figure><img alt=""><figcaption></figcaption></figure>' +
-      '<button type="button" class="lb-nav next" aria-label="Next">›</button>';
-    document.body.appendChild(box);
-    var img = box.querySelector("img"), cap = box.querySelector("figcaption"), idx = 0;
-    var show = function (i) {
-      idx = (i + gallery.length) % gallery.length;
-      img.src = gallery[idx].src;
-      img.alt = gallery[idx].caption || "Work by " + P.name;
-      cap.textContent = gallery[idx].caption || "";
-    };
     [].forEach.call(document.querySelectorAll(".w-item"), function (b) {
-      b.addEventListener("click", function () { show(+b.getAttribute("data-i")); box.showModal(); });
+      b.addEventListener("click", function () { openBox(gallery, +b.getAttribute("data-i")); });
     });
-    box.querySelector(".lb-close").onclick = function () { box.close(); };
-    box.querySelector(".prev").onclick = function () { show(idx - 1); };
-    box.querySelector(".next").onclick = function () { show(idx + 1); };
-    box.addEventListener("click", function (e) { if (e.target === box) box.close(); });
-    box.addEventListener("keydown", function (e) {
-      if (e.key === "ArrowLeft") show(idx - 1);
-      if (e.key === "ArrowRight") show(idx + 1);
+  }
+
+  /* ---------- main image click-through (Dec 14) ---------- */
+  // Arrows on the sides, dots underneath, swipe on phones, tap the picture to see it big.
+  var host = multi && root.querySelector(".cs-host");
+  if (host) {
+    var csImg = host.querySelector(".cs-img") || host.querySelector("svg.pp-frame image"); // doodle frame = an SVG <image>
+    var csCap = host.querySelector(".cs-cap") || (host.parentNode && host.parentNode.querySelector(".cs-cap"));
+    var csIdx = 0;
+    host.classList.add("cs-on");
+    var nav = '<button type="button" class="cs-nav cs-prev" aria-label="Previous picture"><span aria-hidden="true">‹</span></button>' +
+      '<button type="button" class="cs-nav cs-next" aria-label="Next picture"><span aria-hidden="true">›</span></button>';
+    host.insertAdjacentHTML("beforeend", nav);
+    var dots = document.createElement("div");
+    dots.className = "cs-dots";
+    dots.innerHTML = slides.map(function (sl, k) {
+      return '<button type="button" aria-label="Picture ' + (k + 1) + " of " + slides.length + '"' + (k ? "" : ' aria-current="true"') + "></button>";
+    }).join("");
+    host.appendChild(dots);
+    var live = document.createElement("span");
+    live.className = "sr-only"; live.setAttribute("aria-live", "polite");
+    host.appendChild(live);
+    var csShow = function (i) {
+      csIdx = (i + slides.length) % slides.length;
+      var sl = slides[csIdx];
+      if (csImg.tagName.toLowerCase() === "img") { csImg.src = sl.src; csImg.alt = sl.alt; }
+      else { csImg.setAttribute("href", sl.src); var sv = csImg.closest("svg"); if (sv) sv.setAttribute("aria-label", sl.alt); }
+      if (csCap) csCap.textContent = sl.caption;
+      [].forEach.call(dots.children, function (d, k) { if (k === csIdx) d.setAttribute("aria-current", "true"); else d.removeAttribute("aria-current"); });
+      live.textContent = "Picture " + (csIdx + 1) + " of " + slides.length + (sl.caption ? ": " + sl.caption : "");
+    };
+    host.querySelector(".cs-prev").addEventListener("click", function (e) { e.stopPropagation(); csShow(csIdx - 1); });
+    host.querySelector(".cs-next").addEventListener("click", function (e) { e.stopPropagation(); csShow(csIdx + 1); });
+    [].forEach.call(dots.children, function (d, k) { d.addEventListener("click", function (e) { e.stopPropagation(); csShow(k); }); });
+    // swipe left/right on phones
+    var tx = null, ty = 0, swiped = false;
+    host.addEventListener("touchstart", function (e) { tx = e.touches[0].clientX; ty = e.touches[0].clientY; swiped = false; }, { passive: true });
+    host.addEventListener("touchend", function (e) {
+      if (tx === null) return;
+      var dx = e.changedTouches[0].clientX - tx, dy = e.changedTouches[0].clientY - ty;
+      tx = null;
+      if (Math.abs(dx) > 35 && Math.abs(dx) > Math.abs(dy)) { swiped = true; csShow(csIdx + (dx < 0 ? 1 : -1)); }
     });
-    if (gallery.length < 2) [].forEach.call(box.querySelectorAll(".lb-nav"), function (n) { n.hidden = true; });
+    // tap the picture itself: see it big, and keep clicking through there
+    var pic = csImg.tagName.toLowerCase() === "img" ? csImg : csImg.closest("svg");
+    pic.style.cursor = "zoom-in";
+    pic.addEventListener("click", function () { if (!swiped) openBox(slides, csIdx); swiped = false; });
+    // load the other pictures in the background so clicking through is instant
+    window.addEventListener("load", function () { slides.slice(1).forEach(function (sl) { new Image().src = sl.src; }); });
   }
 })();

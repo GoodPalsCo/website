@@ -94,7 +94,27 @@ content:
       - name: feature_note
         label: Handwritten line under the main image (optional)
         type: string
-        description: Short, e.g. "one I painted earlier". Shown in the sketchbook and under top frames, not in the order box.
+        description: Short, e.g. "one I painted earlier". Shown in the sketchbook and under top frames. In the order box it only shows once there are more images to click through (below).
+      - name: feature_more
+        label: More images to click through (optional)
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: '{index}. {caption}'
+        description: More of their work or products. With one or more added, the main image gets little arrows and dots, so visitors can click (or swipe) through them right where the main image sits. The main image above is always the first one. Taller than wide works best.
+        fields:
+          - name: image
+            label: Picture
+            type: image
+          - name: alt
+            label: Describe the picture
+            type: string
+            description: For screen readers, e.g. "Watercolour portrait of a tabby cat".
+          - name: caption
+            label: Handwritten label (optional)
+            type: string
+            description: Short, e.g. the pet's name. Shown under the picture.
       - name: show_header
         label: Show the name header at the top
         type: boolean
