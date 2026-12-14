@@ -35,7 +35,7 @@ pet_story:
     - /images/pals/ellen/img-8525.jpeg
 why:
   title: The Why
-  text: >
+  text: >-
     It started in August with atypical symptoms. The vet bills piled up fast,
     and so did the worry. When the diagnosis came, I was feeling quite lost
     under the emotional and financial load: lymphoma. That's when it hit me - if
@@ -52,7 +52,7 @@ steps:
   - Send a photo of your pet
   - Ellen paints your portrait
 progress:
-  offline: 85
+  offline: 0
   raised: 800
   bills: 11302
   updated: Dec 14
@@ -63,9 +63,9 @@ slider:
   step: 5
   custom_amount: true
   you_get: >-
-    A postcard-sized original portrait of your pet, painted on a ~4×6" sheet
-    and set in a 5×7" mat (outer size). Same size painting at every price.
-    Frame not included.
+    A postcard-sized original portrait of your pet, painted on a ~4×6" sheet and
+    set in a 5×7" mat (outer size). Same size painting at every price. Frame not
+    included.
   start_covers: Her eye drops
   start_reaction: she's blinking slowly at you
   covers_note: The whole amount goes to Nala. The portrait is our thank-you.
