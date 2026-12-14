@@ -998,3 +998,7 @@ body.pal-page.mp-page { padding-bottom: clamp(240px, 30vw, 420px); }
   #pal > .pal-wall .pw-main b { font-size: .95rem; }
   #pal > .pal-wall .pw-main small { font-size: .72rem; }
 }
+
+/* line under the count: not everyone is shown on the wall */
+.pw-sub + .pw-quiet { margin: -6px 0 12px; font-family: var(--ui); font-weight: 600; font-size: .85rem; color: #6a6470; }
+#pal > .pal-wall .pw-quiet { text-align: center; }

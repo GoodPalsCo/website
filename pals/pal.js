@@ -279,10 +279,10 @@
   var wallHtml = "";
   wallHtml += '<section class="pal-wall" aria-labelledby="wallTitle"><h2 class="pw-title" id="wallTitle">' + esc(wallWho) + "'s Pal Wall</h2>";
   if (wall.length) {
-    wallHtml += '<p class="pw-sub">' + wall.length + (wall.length === 1 ? " pal is" : " pals are") + " supporting " + esc(wallWho) + " 💜</p><ul class=\"pw-list\">";
+    wallHtml += '<p class="pw-sub">' + wall.length + (wall.length === 1 ? " pal is" : " pals are") + " supporting " + esc(wallWho) + " 💜</p><p class=\"pw-quiet\">These are just the pals who chose to be on the wall. There may be even more behind the scenes. 🐾</p><ul class=\"pw-list\">";
     wall.slice(0, 12).forEach(function (e) {
       wallHtml += '<li class="pw-item">' + (e.photo ? '<img class="pw-av" src="' + esc(e.photo) + '" alt="" loading="lazy" width="48" height="48">' : '<span class="pw-av pw-av-paw" aria-hidden="true">🐾</span>') + '<span class="pw-main"><b>' + esc(e.name) + "</b>" +
-        '<small>' + (e.gift ? '<span class="pw-gift">🎁 gift</span> · ' : "") + esc(String(e.tier || "Pal").replace(/\s*\(.*\)$/, "")) + (wallDate(e.date) ? " · " + wallDate(e.date) : "") + "</small>" +
+        '<small>' + (e.gift ? '<span class="pw-gift">🎁 gift</span> · ' : "") + esc(String(e.tier || "Pal").replace(/\s*\(.*\)$/, "")) + "</small>" +
         (e.note ? '<span class="pw-note">"' + esc(e.note) + '"</span>' : "") + "</span></li>";
     });
     wallHtml += "</ul>";
