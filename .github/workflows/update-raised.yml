@@ -1,10 +1,10 @@
-# Every hour: adds up Tally orders, updates "raised so far" on the pal pages, and fills the Pal Wall.
+# Every 15 minutes: adds up Tally orders, updates "raised so far" on the pal pages, and fills the Pal Wall.
 # Setup: add the repository secret TALLY_API_KEY (Settings → Secrets and variables → Actions).
 name: Update raised amounts and Pal Wall
 
 on:
   schedule:
-    - cron: "23 * * * *"   # every hour, at :23
+    - cron: "*/15 * * * *"   # every 15 minutes (GitHub often runs scheduled jobs late or skips some, so we ask often)
   workflow_dispatch:        # "Run workflow" button in the Actions tab
 
 permissions:
@@ -38,6 +38,7 @@ jobs:
           git config user.name "Good Pals bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -m "Update raised amount and Pal Wall from Tally orders"
-          git push
+          # if someone saved in the CMS meanwhile, take their change first, then push (try 3 times)
+          for i in 1 2 3; do git pull --rebase -q && git push && break; sleep 5; done
           # pushes made by this workflow don't republish the site by themselves, so ask Pages to build
           gh api -X POST "repos/${{ github.repository }}/pages/builds" || echo "Couldn't request a Pages build; it will update with the next change."
