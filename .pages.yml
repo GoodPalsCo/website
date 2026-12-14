@@ -114,7 +114,7 @@ content:
       - name: feature_note
         label: Handwritten line under the main image (optional)
         type: string
-        description: Short, e.g. "one I painted earlier". Shown in the sketchbook and under top frames. In the order box it only shows once there are more images to click through (below).
+        description: Short, e.g. "one I painted earlier". Shown in the sketchbook and under top frames. In the order box it only shows once there are more images to click through (above).
       - name: show_header
         label: Show the name header at the top
         type: boolean
