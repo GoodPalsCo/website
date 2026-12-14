@@ -10,6 +10,11 @@ location: Burnaby, BC
 photo: /images/pals/ellen/nala-hi.jpg
 photo_alt: Nala raising her paw to say hi
 feature: /images/pals/ellen/portrait-dog-watercolour.jpg
+feature_more:
+  - image: /images/pals/img-3822.jpg
+    alt: Watercolour painting of Rhea
+  - image: /images/pals/img-3821.jpg
+    alt: Pomski Olive
 feature_alt: Watercolour portrait of a border collie
 feature_frame: order
 feature_note: Flynn
