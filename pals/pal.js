@@ -279,7 +279,7 @@
   var wallHtml = "";
   wallHtml += '<section class="pal-wall" aria-labelledby="wallTitle"><h2 class="pw-title" id="wallTitle">' + esc(wallWho) + "'s Pal Wall</h2>";
   if (wall.length) {
-    wallHtml += '<p class="pw-sub">Pals cheering ' + esc(wallWho) + ' on 💜 plus a few shy ones behind the scenes.</p><ul class="pw-list">';
+    wallHtml += '<p class="pw-sub">Thank you to every pal supporting ' + esc(wallWho) + ', on or off the wall (the quiet ones, too) 💜</p><ul class="pw-list">';
     wall.slice(0, 12).forEach(function (e) {
       wallHtml += '<li class="pw-item">' + (e.photo ? '<img class="pw-av" src="' + esc(e.photo) + '" alt="" loading="lazy" width="48" height="48">' : '<span class="pw-av pw-av-paw" aria-hidden="true">🐾</span>') + '<span class="pw-main"><b>' + esc(e.name) + "</b>" +
         '<small>' + (e.gift ? '<span class="pw-gift">🎁 gift</span> · ' : "") + esc(String(e.tier || "Pal").replace(/\s*\(.*\)$/, "")) + "</small>" +
