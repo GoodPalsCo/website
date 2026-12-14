@@ -61,8 +61,7 @@
     <section class="pal-wall" id="{{ pal.slug }}" aria-labelledby="w-{{ pal.slug }}">
       <h2 class="pw-title" id="w-{{ pal.slug }}"><a href="{{ pal.url }}">{{ who | escape }}'s Pal Wall</a></h2>
       {% if wall and wall.size > 0 %}
-      <p class="pw-sub">{{ wall.size }} {% if wall.size == 1 %}pal is{% else %}pals are{% endif %} supporting {{ who | escape }} 💜</p>
-      <p class="pw-quiet">These are just the pals who chose to be on the wall. There may be even more behind the scenes. 🐾</p>
+      <p class="pw-sub">Pals cheering {{ who | escape }} on 💜 plus a few shy ones behind the scenes.</p>
       <ul class="pw-list">
         {% for e in wall %}
         <li class="pw-item">{% if e.photo %}<img class="pw-av" src="{{ e.photo }}" alt="" loading="lazy" width="48" height="48">{% else %}<span class="pw-av pw-av-paw" aria-hidden="true">🐾</span>{% endif %}<span class="pw-main"><b>{{ e.name | escape }}</b><small>{% if e.gift %}<span class="pw-gift">🎁 gift</span> · {% endif %}{{ e.tier | default: "Pal" | split: " (" | first | escape }}</small>{% if e.note %}<span class="pw-note">"{{ e.note | escape }}"</span>{% endif %}</span></li>
