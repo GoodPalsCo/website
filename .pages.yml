@@ -75,26 +75,6 @@ content:
         label: Main image (what they make)
         type: image
         description: Optional. The big picture at the top of their page and in link previews, e.g. one of their paintings. Leave empty to show the pet photo there instead. Taller than wide works best.
-      - name: feature_alt
-        label: Describe the main image
-        type: string
-        description: For screen readers, e.g. "Watercolour portrait of a black and white dog".
-      - name: feature_frame
-        label: Where the main image goes
-        type: select
-        default: order
-        options:
-          values:
-            - { value: sketchbook, label: "Big, in a sketchbook at the top" }
-            - { value: order, label: "In the order box, as a polaroid" }
-            - { value: polaroid, label: "At the top, as a polaroid" }
-            - { value: charcoal, label: "At the top, with a charcoal outline" }
-            - { value: doodle, label: "At the top, in a doodle frame" }
-        description: Sketchbook = big, top left on desktop (above the story box), at the very top on phones. Order box = small polaroid next to the price.
-      - name: feature_note
-        label: Handwritten line under the main image (optional)
-        type: string
-        description: Short, e.g. "one I painted earlier". Shown in the sketchbook and under top frames. In the order box it only shows once there are more images to click through (below).
       - name: feature_more
         label: More images to click through (optional)
         type: object
@@ -115,6 +95,26 @@ content:
             label: Handwritten label (optional)
             type: string
             description: Short, e.g. the pet's name. Shown under the picture.
+      - name: feature_alt
+        label: Describe the main image
+        type: string
+        description: For screen readers, e.g. "Watercolour portrait of a black and white dog".
+      - name: feature_frame
+        label: Where the main image goes
+        type: select
+        default: order
+        options:
+          values:
+            - { value: sketchbook, label: "Big, in a sketchbook at the top" }
+            - { value: order, label: "In the order box, as a polaroid" }
+            - { value: polaroid, label: "At the top, as a polaroid" }
+            - { value: charcoal, label: "At the top, with a charcoal outline" }
+            - { value: doodle, label: "At the top, in a doodle frame" }
+        description: Sketchbook = big, top left on desktop (above the story box), at the very top on phones. Order box = small polaroid next to the price.
+      - name: feature_note
+        label: Handwritten line under the main image (optional)
+        type: string
+        description: Short, e.g. "one I painted earlier". Shown in the sketchbook and under top frames. In the order box it only shows once there are more images to click through (below).
       - name: show_header
         label: Show the name header at the top
         type: boolean
