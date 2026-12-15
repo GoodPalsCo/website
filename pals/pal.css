@@ -1033,6 +1033,15 @@ body.pal-page.mp-page { padding-bottom: clamp(240px, 30vw, 420px); }
   .af-order .cs-dots { bottom: -22px; }
 }
 
-/* shown only inside Instagram/Facebook/TikTok's built-in browser, under the order button */
-.inapp-note { margin: 10px 0 0 !important; padding: 8px 12px; background: #FFF6D6; border: 2px dashed #E8C64A; border-radius: 14px; text-align: center; font-family: var(--ui); font-weight: 700; font-size: .9rem !important; line-height: 1.35; color: #3d3a40; }
-.inapp-note small { display: block; font-weight: 600; font-size: .8rem; color: #6a6470; margin-top: 2px; }
+/* pop-up shown inside Instagram/Facebook/TikTok's built-in browser when the order button is tapped */
+.inapp-pop { position: fixed; inset: 0; z-index: 9999; background: rgba(30, 26, 36, .62); display: flex; align-items: flex-start; justify-content: center; padding: 150px 18px 24px; animation: inappIn .2s ease-out; }
+@keyframes inappIn { from { opacity: 0; } to { opacity: 1; } }
+.inapp-arrow { position: absolute; top: 4px; right: 22px; width: 92px; height: 115px; fill: none; stroke: #F8DE6E; stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; filter: drop-shadow(0 2px 0 rgba(0,0,0,.25)); }
+.inapp-card { position: relative; max-width: 340px; width: 100%; background: #FFFDF9; border-radius: 26px 20px 28px 18px / 20px 28px 18px 26px; padding: 22px 22px 18px; text-align: center; box-shadow: 0 6px 0 #9b6be8; font-family: var(--ui); color: #2B2730; }
+.inapp-x { position: absolute; top: 6px; right: 10px; border: 0; background: none; font-size: 1.7rem; line-height: 1; color: #8a8490; cursor: pointer; padding: 6px; }
+.inapp-eyebrow { margin: 0 0 2px !important; font-family: 'Caveat', 'Baloo 2', cursive; font-size: 1.25rem !important; color: #7A45D6; }
+.inapp-card h2 { font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: 1.35rem; line-height: 1.15; margin: 0 0 8px; }
+.inapp-card p { margin: 0 0 14px; font-size: .95rem; line-height: 1.45; }
+.inapp-dots { display: inline-block; padding: 0 7px; border-radius: 8px; background: #F4EEFD; letter-spacing: 1px; }
+.inapp-copy { display: block; width: 100%; border: 0; border-radius: 999px; background: #9b6be8; color: #fff; font: 800 1rem 'Baloo 2', sans-serif; padding: 11px 16px; cursor: pointer; }
+.inapp-anyway { display: inline-block; margin-top: 12px; font-size: .85rem; font-weight: 700; color: #6a6470; }
