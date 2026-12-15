@@ -312,40 +312,6 @@
     var amtEl = document.getElementById("amt"), tierEl = document.getElementById("tier");
     var coversEl = document.getElementById("covers"), totalEl = document.getElementById("total");
     var btn = document.getElementById("orderBtn");
-    // Apps like Instagram open links in their own built-in browser, which can block the payment step.
-    // There, tapping the order button first shows a pop-up pointing at the ••• menu (top right).
-    var inApp = /Instagram|FBAN|FBAV|FB_IAB|FBIOS|Messenger|TikTok|musical_ly|Snapchat|Pinterest|Line\//i.test(navigator.userAgent || "");
-    if (btn && inApp) btn.addEventListener("click", function (ev) {
-      if (document.getElementById("inappPop")) return;
-      ev.preventDefault();
-      var go = btn.href;
-      var pop = document.createElement("div");
-      pop.id = "inappPop"; pop.className = "inapp-pop"; pop.setAttribute("role", "dialog"); pop.setAttribute("aria-modal", "true"); pop.setAttribute("aria-labelledby", "inappT");
-      pop.innerHTML =
-        '<svg class="inapp-arrow" viewBox="0 0 120 150" aria-hidden="true"><path d="M18 140 C 20 80, 55 40, 100 18" /><path d="M78 14 L 102 16 L 96 40" /></svg>' +
-        '<div class="inapp-card">' +
-          '<button class="inapp-x" type="button" aria-label="Close">×</button>' +
-          '<p class="inapp-eyebrow">psst, pal 🐾</p>' +
-          '<h2 id="inappT">Open this page in Safari or Chrome</h2>' +
-          '<p>Instagram’s built-in browser can get stuck at checkout. Tap <b class="inapp-dots">•••</b> at the top right, then choose to open it in your browser.</p>' +
-          '<button class="inapp-copy" type="button">Copy the link instead</button>' +
-          '<a class="inapp-anyway" href="' + esc(go) + '">Continue here anyway</a>' +
-        "</div>";
-      document.body.appendChild(pop);
-      var close = function () { if (pop.parentNode) pop.parentNode.removeChild(pop); document.removeEventListener("keydown", onKey); };
-      var onKey = function (e) { if (e.key === "Escape") close(); };
-      document.addEventListener("keydown", onKey);
-      pop.addEventListener("click", function (e) { if (e.target === pop) close(); });
-      pop.querySelector(".inapp-x").addEventListener("click", close);
-      pop.querySelector(".inapp-anyway").addEventListener("click", function () { close(); });
-      pop.querySelector(".inapp-copy").addEventListener("click", function () {
-        var b = this, url = location.href.split("#")[0];
-        var done = function () { b.textContent = "Copied! Paste it in Safari or Chrome ✓"; };
-        try { navigator.clipboard.writeText(url).then(done, function () { window.prompt("Copy this link:", url); }); }
-        catch (e) { window.prompt("Copy this link:", url); }
-      });
-      pop.querySelector(".inapp-x").focus();
-    });
     var customV = null; // a typed amount, when the custom box is used
     var update = function () {
       var v = customV !== null ? customV : +slider.value;
