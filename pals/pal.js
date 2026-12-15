@@ -226,7 +226,12 @@
       html += '<p class="gift-note" id="giftNote" hidden>' + txt(S.gift_note || "We\u2019ll email you a printable gift note to give on the day.") + "</p>";
     }
     html += '<div class="breakdown" id="total" aria-live="polite"></div>';
-    if (S.order_link) html += '<a class="order-btn" id="orderBtn" href="#">' + esc(S.button || "Order now") + "</a>";
+    if (S.order_link) {
+      html += '<a class="order-btn" id="orderBtn" href="#">' + esc(S.button || "Order now") + "</a>";
+      // apps like Instagram open links in their own built-in browser, which can block the payment step
+      if (/Instagram|FBAN|FBAV|FB_IAB|FBIOS|Messenger|TikTok|musical_ly|Snapchat|Pinterest|Line\//i.test(navigator.userAgent || ""))
+        html += '<p class="inapp-note">For the smoothest checkout, open this page in Safari or Chrome.<small>Tap ••• at the top, then "Open in browser".</small></p>';
+    }
     else html += '<span class="order-btn soon" aria-disabled="true">Orders open soon</span><p class="soon-note"><a href="/">Get updates</a> to hear the moment they open.</p>';
     if (steps.length) {
       html += '<ol class="steps">' + steps.map(function (s) { return "<li>" + txt(s) + "</li>"; }).join("") + "</ol>";

@@ -1032,3 +1032,7 @@ body.pal-page.mp-page { padding-bottom: clamp(240px, 30vw, 420px); }
   .af-order .cs-on .cs-cap { font-size: 1.1rem; bottom: 1px; }
   .af-order .cs-dots { bottom: -22px; }
 }
+
+/* shown only inside Instagram/Facebook/TikTok's built-in browser, under the order button */
+.inapp-note { margin: 10px 0 0 !important; padding: 8px 12px; background: #FFF6D6; border: 2px dashed #E8C64A; border-radius: 14px; text-align: center; font-family: var(--ui); font-weight: 700; font-size: .9rem !important; line-height: 1.35; color: #3d3a40; }
+.inapp-note small { display: block; font-weight: 600; font-size: .8rem; color: #6a6470; margin-top: 2px; }
