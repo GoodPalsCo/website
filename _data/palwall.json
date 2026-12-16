@@ -1,6 +1,13 @@
 {
  "nala-1": [
   {
+   "name": "Wayne",
+   "tier": "VIP",
+   "gift": false,
+   "date": "2026-12-16",
+   "photo": "/images/palwall/0VN2LyB.jpg"
+  },
+  {
    "name": "Pumpkin, Nala's Sister :)",
    "tier": "VIP",
    "gift": false,
