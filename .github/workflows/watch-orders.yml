@@ -1,0 +1,61 @@
+# Order watcher: checks Tally every 5 minutes, all day, so "toward Nala's vet care" and the Pal Wall
+# update within a few minutes of each order. (GitHub's timed jobs alone only ran about twice a day.)
+# Each run watches for about 5.5 hours, then starts the next run itself. The hourly schedule below
+# restarts it if the chain ever breaks. Nothing is saved unless an order changed something.
+# Uses the same TALLY_API_KEY secret as "Update raised amounts and Pal Wall".
+name: Watch Tally orders
+
+on:
+  schedule:
+    - cron: "7 * * * *"   # hourly restart in case the watcher stopped (if it's already running, this waits its turn)
+  workflow_dispatch:       # "Run workflow" button in the Actions tab
+
+permissions:
+  contents: write   # commit the new amount
+  pages: write      # ask GitHub Pages to republish the site
+  actions: write    # start the next watcher run
+
+concurrency:
+  group: watch-orders
+  cancel-in-progress: false
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install photo tools
+        run: pip install --quiet pillow pillow-heif
+      - name: Check Tally every 5 minutes
+        env:
+          TALLY_API_KEY: ${{ secrets.TALLY_API_KEY }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "Good Pals bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          end=$(( $(date +%s) + 330*60 ))
+          while [ "$(date +%s)" -lt "$end" ]; do
+            git pull --rebase -q || { git rebase --abort 2>/dev/null; git reset -q --hard origin/main; }
+            if python scripts/update_raised.py; then
+              git add -A _pals _data images/palwall
+              if ! git diff --cached --quiet; then
+                git commit -q -m "Update raised amount and Pal Wall from Tally orders"
+                for i in 1 2 3; do git pull --rebase -q && git push -q && break; sleep 5; done
+                gh api -X POST "repos/${{ github.repository }}/pages/builds" >/dev/null || echo "Couldn't request a Pages build."
+                echo "$(date -u +%H:%M) saved and republished"
+              fi
+            else
+              echo "$(date -u +%H:%M) check failed, trying again next round"
+              git reset -q --hard origin/main
+            fi
+            sleep 300
+          done
+      - name: Start the next watcher run
+        if: success() || failure()   # not when someone cancels the run on purpose
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run watch-orders.yml --ref main -R "${{ github.repository }}"
