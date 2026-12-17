@@ -58,9 +58,9 @@ steps:
   - Ellen paints your portrait
 progress:
   offline: 0
-  raised: 1035
+  raised: 1155
   bills: 11302
-  updated: Dec 16
+  updated: Dec 17
 slider:
   title: Order a portrait
   start: 50
