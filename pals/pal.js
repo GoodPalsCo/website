@@ -183,7 +183,7 @@
     html += '<div class="order-col">';
     if (raised > 0) {
       var fmtMoney = function (n) { return "$" + Math.round(n).toLocaleString("en-CA"); };
-      html += '<div class="raised-box"><p class="raised-amt"><b>' + fmtMoney(raised) + "</b> raised for " + esc(pet || P.name) + " so far</p>" +
+      html += '<div class="raised-box"><p class="raised-amt"><b>' + fmtMoney(raised) + "</b> toward " + esc(pet || P.name) + "'s vet care so far</p>" +
         (bills > 0 ? '<p class="raised-of">of ' + fmtMoney(bills) + " in vet bills" + (String(PR.updated || "").trim() ? " \u00b7 updated " + esc(PR.updated) : "") + "</p>" : "") +
         "</div>";
     }

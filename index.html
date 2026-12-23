@@ -93,14 +93,12 @@
           {%- assign bills_txt = bills -%}
         {%- endif %}
         <div class="raised">
-          <p><b>${{ raised }}</b> raised so far, of ${{ bills_txt }} in vet bills</p>
+          <p><b>${{ raised }}</b> toward {{ pal.pet | default: pal.title }}'s vet care so far, of ${{ bills_txt }} in vet bills</p>
           <span class="bar" aria-hidden="true"><span style="width: max(4%, {{ pct }}%)"></span></span>
         </div>
         {%- endif %}
-        <p class="drop"><span>🎁 Giveaway:</span> 2 free pet portraits, drawn Dec 15 and Dec 22.</p>
         <div class="btns">
           <a class="btn btn-main" href="{{ pal.url | relative_url }}">Order &amp; support {{ pal.pet | default: pal.title }}</a>
-          <a class="btn btn-line" href="https://order.goodpals.ca/giveaway">Enter the giveaway</a>
         </div>
       </div>
     </div>
@@ -146,51 +144,6 @@
   </div>
 </footer>
 
-<!-- Giveaway pop-up: home page only. Shows once per visitor, a few seconds after the page opens, and switches itself off when entries close (Dec 21, 11:59 pm Pacific). Add ?giveaway=1 to the address to see it again. -->
-<dialog class="gw gw-kraft" id="giveaway" aria-labelledby="gw-title">
-  <div class="gw-card" tabindex="-1" autofocus>
-    <button class="gw-x" type="button" data-close aria-label="Close">
-      <svg viewBox="0 0 24 24" fill="none" stroke="#1e1e1e" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
-    </button>
-    <div class="gw-photo" aria-hidden="true">
-      <img src="images/pals/ellen/flynn-kraft-reveal.jpg?v=1" alt="">
-      <img class="gw-d d1" src="images/pals/doodles/heart-red.png" alt="">
-      <img class="gw-d d2" src="images/pals/doodles/sparks-citron.png" alt="">
-      <img class="gw-d d3" src="images/pals/doodles/star-purple.png" alt="">
-    </div>
-    <div class="gw-panel">
-      <p class="note-hand">psst, pal… <span aria-hidden="true">🎄</span></p>
-      <h2 id="gw-title"><span aria-hidden="true">🎁</span> Win a <span class="swipe">pet portrait</span></h2>
-      <p>2 of our 24 Pals of Christmas are free! Enter for a chance to have your pal painted as a postcard-sized original watercolour.</p>
-      <p class="gw-dates">Draws on <span class="tix t1">Dec 15</span> and <span class="tix t2">Dec 22</span><br>one pal each</p>
-      <p class="gw-bonus">📸 <b>More chances on Instagram:</b> comment your pet's name and tag 3 pals on our giveaway post, or share your pal in a Story</p>
-      <div class="gw-btns">
-        <a class="btn btn-main" href="https://order.goodpals.ca/giveaway">Enter my pal</a>
-        <button class="gw-later" type="button" data-close>Maybe later</button>
-      </div>
-      <p class="gw-small">No purchase necessary. Open to residents of Canada (excluding Quebec), 18 and older.</p>
-    </div>
-  </div>
-</dialog>
-<script>
-(function () {
-  var d = document.getElementById('giveaway');
-  if (!d || typeof d.showModal !== 'function') return;
-  var KEY = 'gp-giveaway-seen';
-  var closes = Date.UTC(2026, 11, 22, 7, 59); // Dec 21, 11:59 pm Pacific
-  var force = /[?&]giveaway=1/.test(location.search);
-  var seen = false;
-  try { seen = localStorage.getItem(KEY) === '1'; } catch (e) {}
-  if (!force && (seen || Date.now() > closes)) return;
-  function remember() { try { localStorage.setItem(KEY, '1'); } catch (e) {} }
-  d.addEventListener('close', remember);
-  d.addEventListener('click', function (e) {
-    if (e.target === d || e.target.closest('[data-close]')) d.close();
-  });
-  d.querySelector('.btn-main').addEventListener('click', remember);
-  setTimeout(function () { if (!d.open) d.showModal(); }, force ? 300 : 10000);
-})();
-</script>
 
 </body>
 </html>

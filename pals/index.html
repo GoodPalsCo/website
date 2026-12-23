@@ -68,7 +68,7 @@
           {% assign r = pal.progress.raised | default: 0 | plus: 0 | round %}{% assign bl = pal.progress.bills | default: 0 | plus: 0 | round %}
           {% if r > 0 and bl > 0 %}{% assign pct = r | times: 100.0 | divided_by: bl %}{% if pct > 100 %}{% assign pct = 100 %}{% endif %}{% if pct < 4 %}{% assign pct = 4 %}{% endif %}
           {% assign rt = r | divided_by: 1000 %}{% assign rr = r | modulo: 1000 %}{% assign bt = bl | divided_by: 1000 %}{% assign br = bl | modulo: 1000 %}
-          <span class="pc-raised"><span class="pc-raised-text"><b>${% if rt > 0 %}{{ rt }},{% if rr < 100 %}0{% endif %}{% if rr < 10 %}0{% endif %}{{ rr }}{% else %}{{ r }}{% endif %}</b> raised of ${% if bt > 0 %}{{ bt }},{% if br < 100 %}0{% endif %}{% if br < 10 %}0{% endif %}{{ br }}{% else %}{{ bl }}{% endif %} in vet bills</span><span class="raised-bar"><span style="width:{{ pct | round: 1 }}%"></span></span></span>
+          <span class="pc-raised"><span class="pc-raised-text"><b>${% if rt > 0 %}{{ rt }},{% if rr < 100 %}0{% endif %}{% if rr < 10 %}0{% endif %}{{ rr }}{% else %}{{ r }}{% endif %}</b> toward ${% if bt > 0 %}{{ bt }},{% if br < 100 %}0{% endif %}{% if br < 10 %}0{% endif %}{{ br }}{% else %}{{ bl }}{% endif %} in vet bills</span><span class="raised-bar"><span style="width:{{ pct | round: 1 }}%"></span></span></span>
           {% endif %}
           <span class="mp-cta">{% if pal.slider.start %}From ${{ pal.slider.start }} · {% endif %}Visit {{ pal.pet | default: pal.title | escape }}'s page <span aria-hidden="true">&rarr;</span></span>
         </span>

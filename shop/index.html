@@ -82,7 +82,7 @@
           {%- if pal.slider.start %}<p class="offer-price">From ${{ pal.slider.start }}</p>{% endif %}
           {%- if bills > 0 %}
           {%- assign pct = raised | times: 100 | divided_by: bills -%}{%- if pct > 100 %}{% assign pct = 100 %}{% endif %}
-          <p class="offer-raised"><b>${{ raised }}</b> raised for {{ who }} so far</p>
+          <p class="offer-raised"><b>${{ raised }}</b> toward {{ who }}'s vet care so far</p>
           <span class="bar" aria-hidden="true"><span style="width: max(4%, {{ pct }}%)"></span></span>
           {%- endif %}
           <a class="btn btn-main offer-btn" href="{{ pal.url }}#order">Order &amp; support {{ who }}</a>

@@ -14,9 +14,9 @@ feature_more:
   - image: /images/pals/img-3822.jpg
     alt: Watercolour painting of Rhea
   - image: /images/pals/portrait-doodle.jpg
-    alt: Watercolour portrait of a smiling doodle
+    alt: Watercolour painting of Kona
   - image: /images/pals/portrait-party-hat.jpg
-    alt: Watercolour portrait of a little dog in a party hat
+    alt: Watercolour painting of Peewee in a party hat
 feature_alt: Watercolour portrait of a border collie
 feature_frame: order
 feature_note: Flynn
