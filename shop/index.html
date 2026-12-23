@@ -82,7 +82,12 @@
           {%- if pal.slider.start %}<p class="offer-price">From ${{ pal.slider.start }}</p>{% endif %}
           {%- if bills > 0 %}
           {%- assign pct = raised | times: 100 | divided_by: bills -%}{%- if pct > 100 %}{% assign pct = 100 %}{% endif %}
-          <p class="offer-raised"><b>${{ raised }}</b> toward {{ who }}'s vet care so far</p>
+{%- assign r_n = raised | plus: 0 | round -%}
+          {%- if r_n >= 1000 -%}
+            {%- assign r_k = r_n | divided_by: 1000 -%}{%- assign r_r = r_n | modulo: 1000 | prepend: "00" | slice: -3, 3 -%}
+            {%- capture raised_txt %}{{ r_k }},{{ r_r }}{% endcapture -%}
+          {%- else -%}{%- assign raised_txt = r_n -%}{%- endif %}
+          <p class="offer-raised"><b>${{ raised_txt }}</b> toward {{ who }}'s vet care so far</p>
           <span class="bar" aria-hidden="true"><span style="width: max(4%, {{ pct }}%)"></span></span>
           {%- endif %}
           <a class="btn btn-main offer-btn" href="{{ pal.url }}#order">Order &amp; support {{ who }}</a>

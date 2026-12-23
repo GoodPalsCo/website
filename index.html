@@ -93,7 +93,12 @@
           {%- assign bills_txt = bills -%}
         {%- endif %}
         <div class="raised">
-          <p><b>${{ raised }}</b> toward {{ pal.pet | default: pal.title }}'s vet care so far, of ${{ bills_txt }} in vet bills</p>
+{%- assign r_n = raised | plus: 0 | round -%}
+          {%- if r_n >= 1000 -%}
+            {%- assign r_k = r_n | divided_by: 1000 -%}{%- assign r_r = r_n | modulo: 1000 | prepend: "00" | slice: -3, 3 -%}
+            {%- capture raised_txt %}{{ r_k }},{{ r_r }}{% endcapture -%}
+          {%- else -%}{%- assign raised_txt = r_n -%}{%- endif %}
+          <p><b>${{ raised_txt }}</b> toward {{ pal.pet | default: pal.title }}'s vet care so far, of ${{ bills_txt }} in vet bills</p>
           <span class="bar" aria-hidden="true"><span style="width: max(4%, {{ pct }}%)"></span></span>
         </div>
         {%- endif %}
