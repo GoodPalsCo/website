@@ -63,36 +63,18 @@ progress:
   updated: Dec 17
 slider:
   title: Order a portrait
-  start: 50
-  max: 120
+  start: 80
+  max: 150
   step: 5
   custom_amount: true
   you_get: >-
     A postcard-sized original portrait of your pet, painted on a ~4×6" sheet and
     set in a 5×7" mat (outer size). Same size painting at every price. Frame not
     included.
-  start_covers: Her eye drops
-  start_reaction: she's blinking slowly at you
+  start_covers: 12 of her chemo tablets
+  start_reaction: her tail is curling happily
   covers_note: The whole amount goes to Nala. The portrait is our thank-you.
   milestones:
-    - amount: 55
-      covers: Half a round of fluids under her skin
-      reaction: a little thank-you purr
-    - amount: 60
-      covers: 9 cans of her recovery food
-      reaction: she's licking her lips
-    - amount: 65
-      covers: A quarter of her blood clotting test
-      reaction: a thank-you head boop
-    - amount: 70
-      covers: A quarter of her emergency vet visit
-      reaction: she's offering you a high five
-    - amount: 75
-      covers: A third of her oncology check-up
-      reaction: she's kneading you a thank-you biscuit
-    - amount: 80
-      covers: 12 of her chemo tablets
-      reaction: her tail is curling happily
     - amount: 85
       covers: Taking a blood sample for her tests
       reaction: she's being so brave
@@ -104,7 +86,7 @@ slider:
       reaction: a happy little chirp
     - amount: 100
       covers: Most of a day stay at the hospital
-      reaction: VIP! she's showing off her toe beans
+      reaction: Top pal! she's showing off her toe beans
     - amount: 105
       covers: A full blood count to see how she's handling chemo
       reaction: she's stretching her paws out wide
@@ -116,13 +98,13 @@ slider:
       reaction: she's found a sunny spot
     - amount: 120
       covers: A course of her chemo tablets
-      reaction: her biggest purr, for you, thank you
+      reaction: VIP! her biggest purr, for you, thank you
   gift: true
   gift_note: >-
     We'll email you a printable gift note to give on the day, and you can send
     their pet's photo later.
-  top_pal_from: 75
-  vip_from: 100
+  top_pal_from: 100
+  vip_from: 120
   goes_to: Goes to Nala's vet bills
   platform_fee: 0
   fee: 5

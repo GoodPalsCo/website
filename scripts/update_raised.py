@@ -118,7 +118,15 @@ def read_orders(form_id, key, top_from, vip_from):
         surprise = answer_text(by.get(ids.get(SURPRISE_Q), {})) if ids.get(SURPRISE_Q) else ""
         # only people who said yes and gave a name; surprise gifts stay off until the gift is opened
         if want.strip().lower().startswith("yes") and name and not surprise.strip():
-            tier = "VIP" if vip_from and amt >= vip_from else ("Top pal" if top_from and amt >= top_from else "Pal")
+            # keep the tier the buyer actually got when they ordered (Tally's "tier" calculated field),
+            # so changing the tier amounts later never demotes earlier supporters on the wall
+            tier = ""
+            for r in s.get("responses", []):
+                a = r.get("answer")
+                if isinstance(a, dict) and isinstance(a.get("tier"), str):
+                    tier = re.sub(r"\s*\(.*\)$", "", a["tier"]).strip()
+            if tier not in ("Pal", "Top pal", "VIP"):
+                tier = "VIP" if vip_from and amt >= vip_from else ("Top pal" if top_from and amt >= top_from else "Pal")
             e = {"name": name[:40], "tier": tier, "gift": "gift" in want.lower(), "date": (s.get("submittedAt") or "")[:10]}
             insta = answer_text(by.get(ids.get(INSTA_Q), {})) if ids.get(INSTA_Q) else ""
             if insta.strip().lower().startswith("yes") and ids.get(PHOTO_Q):
