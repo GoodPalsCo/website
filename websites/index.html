@@ -1,0 +1,186 @@
+---
+# Website builds page. HIDDEN for now: not linked anywhere and search engines are told to skip it.
+# To launch: fill in the yellow "Ellen:" notes, delete the robots line, then link it from the shop.
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Website builds | Good Pals &amp; Co.</title>
+  <meta name="description" content="A new website, built from scratch with you. Your contribution goes directly to Nala's vet care.">
+  <meta property="og:title" content="Website builds | Good Pals &amp; Co.">
+  <meta property="og:site_name" content="Good Pals &amp; Co.">
+  <meta property="og:image" content="https://goodpals.ca/images/goodpals-share.jpg?v=2">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="1200">
+  <meta property="og:image:alt" content="Good Pals &amp; Co. logo with Nala the cat and a watercolour portrait of Flynn the dog">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Reenie+Beanie&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/home.css?v=8">
+  <link rel="stylesheet" href="/shop/shop.css?v=5">
+  <style>
+    .web-page .section { max-width: 980px; }
+    .web-hero { display: grid; grid-template-columns: 1.15fr .85fr; gap: 44px; align-items: center; padding: 48px 46px; }
+    .web-hero .note-hand { font-size: 2.4rem; transform: rotate(-2deg); transform-origin: left; }
+    .web-hero h1 { font-family: var(--display); font-weight: 800; font-size: clamp(2.5rem, 6vw, 3.9rem); line-height: 1; margin: 8px 0 16px; }
+    .web-hero p.lead { font-size: 1.16rem; line-height: 1.6; margin-bottom: 14px; }
+    .web-hero .give { font-weight: 800; margin-bottom: 24px; line-height: 1.5; }
+    .web-pic { background: #fff; padding: 14px 14px 18px; box-shadow: 6px 8px 0 rgba(30,30,30,.18); transform: rotate(2.5deg); max-width: 400px; justify-self: center; width: 100%; }
+    .web-pic img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; }
+    .web-pic figcaption { font-family: var(--hand); font-size: 1.9rem; line-height: 1; text-align: center; padding-top: 12px; }
+    .web-page h2 { font-family: var(--display); font-weight: 800; font-size: clamp(1.8rem, 4vw, 2.3rem); line-height: 1.1; }
+    .web-card { padding: 34px 38px; }
+    .web-card > h2 { margin-bottom: 8px; }
+    .web-card p { font-size: 1.05rem; line-height: 1.6; }
+    .web-steps { list-style: none; margin-top: 24px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 36px; }
+    .web-steps li { display: grid; grid-template-columns: 48px 1fr; gap: 14px; }
+    .web-steps .num { width: 46px; height: 46px; border-radius: 50%; background: var(--lilac); border: 2.5px solid var(--lilac-line); display: flex; align-items: center; justify-content: center; font-family: var(--display); font-weight: 800; font-size: 1.35rem; }
+    .web-page h3 { font-family: var(--display); font-weight: 800; font-size: 1.35rem; line-height: 1.2; margin-bottom: 4px; }
+    .web-cols { margin-top: 22px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px 40px; }
+    .web-tags { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .web-tags li { background: var(--lilac-wash); border-radius: 999px; padding: 6px 14px; font-weight: 700; }
+    .web-tags li.in { background: var(--lilac); }
+    .web-price { background: var(--lilac); border-color: var(--ink); box-shadow: 10px 11px 0 var(--ink); }
+    .web-price .amount { font-family: var(--display); font-weight: 800; font-size: 2.4rem; line-height: 1.1; margin: 6px 0; }
+    .web-work { margin-top: 24px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 34px; }
+    .web-work .paper-card { overflow: hidden; }
+    .web-shot { aspect-ratio: 4 / 3; border-bottom: 2.5px solid var(--lilac-line); background: var(--lilac-wash); display: flex; align-items: center; justify-content: center; padding: 20px; text-align: center; }
+    .web-shot.has-pic { padding: 0; }
+    .web-shot img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; display: block; }
+    .web-work .txt { padding: 20px 24px 24px; }
+    .web-work .txt a { font-weight: 800; }
+    .web-faq { margin-top: 18px; display: flex; flex-direction: column; gap: 20px; }
+    .web-end { text-align: center; padding-bottom: 20px !important; }
+    .web-end p { font-size: 1.12rem; line-height: 1.6; margin: 10px auto 22px; max-width: 34em; }
+    .web-page .btn:focus-visible, .web-page main a:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+    .todo { display: inline-block; background: #FFE9A8; border: 2px dashed var(--ink); border-radius: 10px; padding: 6px 12px; font: 700 .95rem/1.45 var(--ui); color: var(--ink); }
+    @media (max-width: 760px) {
+      .web-hero, .web-steps, .web-cols, .web-work { grid-template-columns: minmax(0, 1fr); }
+      .web-hero { padding: 32px 22px 38px; gap: 34px; }
+      .web-pic { max-width: 300px; }
+      .web-card { padding: 28px 22px; }
+    }
+  </style>
+</head>
+<body class="shop-page web-page">
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="logo-link" href="/" aria-label="Good Pals &amp; Co. home"><img src="/logo.png" alt="Good Pals &amp; Co."></a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="/">Home</a>
+      <a href="/shop/">Shop &amp; support</a>
+      <a href="/pals/">Meet the pals</a>
+      <a href="/about.html">About</a>
+      <a href="/faq.html">FAQ</a>
+    </nav>
+    <div class="head-right">
+      <a class="ig-btn" href="https://www.instagram.com/goodpals.ca/" target="_blank" rel="noopener" aria-label="Good Pals on Instagram (opens in a new tab)"><svg viewBox="0 0 24 24" fill="none" stroke="#1e1e1e" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r="0.6"></circle></svg></a>
+      <a class="btn btn-main" href="/sell/">Have something to sell?</a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="section">
+    <div class="paper-card web-hero">
+    <div>
+      <p class="note-hand">website builds</p>
+      <h1>Your website, <span class="swipe">finally done</span></h1>
+      <p class="lead">Has "make a website" been on your list for years? Let's cross it off. I'll build you a brand-new site from scratch, for your business, your project or that idea that needs a home.</p>
+      <p class="give">Your contribution goes directly to Nala's vet care.</p>
+      <a class="btn btn-main" href="mailto:hello@goodpals.ca?subject=I%27d%20love%20a%20website&amp;body=Hi%20Ellen%2C%0A%0AMy%20name%20and%20project%3A%0A%0AWhat%20I%20do%20and%20who%20it%27s%20for%3A%0A%0AWhat%20I%27d%20like%20visitors%20to%20do%3A%0A%0AWhen%20I%27d%20love%20to%20launch%3A%0A%0AMy%20budget%2C%20roughly%3A%0A">Tell me about your idea</a>
+    </div>
+    <figure class="web-pic">
+      <img src="/images/pals/ellen/nala-hi.jpg" alt="Nala the cat raising her paw" width="800" height="1000">
+      <figcaption>head of quality control</figcaption>
+    </figure>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="paper-card web-card">
+      <h2>How it works</h2>
+      <ol class="web-steps">
+        <li><span class="num" aria-hidden="true">1</span><div><h3>Say hi</h3><p>Send me a few lines about you and what you need.</p></div></li>
+        <li><span class="num" aria-hidden="true">2</span><div><h3>Fill in the questions</h3><p>A 10 to 15 minute questionnaire about your goals, pages, photos and the look you want.</p></div></li>
+        <li><span class="num" aria-hidden="true">3</span><div><h3>We chat</h3><p>We talk it through, pick the best route, and you get a clear price before anything starts.</p></div></li>
+        <li><span class="num" aria-hidden="true">4</span><div><h3>I build, you launch</h3><p>You send your words and photos, I put it all together, and we get it online.</p></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="paper-card web-card">
+      <h2>What your site can have</h2>
+      <p>Home and Contact pages always come with it. Not sure what else you need? Totally normal, we'll work it out together.</p>
+      <div class="web-cols">
+        <div><h3>Pages</h3><ul class="web-tags"><li class=in>Home</li><li class=in>Contact</li><li>About</li><li>Services</li><li>Portfolio</li><li>Photo gallery</li><li>Shop</li><li>Blog or news</li><li>Events</li><li>Testimonials</li><li>FAQ</li></ul></div>
+        <div><h3>Features</h3><ul class="web-tags"><li>Contact form</li><li>Newsletter sign-up</li><li>Online booking</li><li>Online payments</li><li>Social media links</li><li>Video</li><li>Map and hours</li></ul></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="paper-card web-card web-price">
+      <h2>What it costs</h2>
+      <p class="amount">Starting at <span class="todo">Ellen: add your starting price</span></p>
+      <p>The final price depends on how many pages and features you need. You'll know the full amount before I start, and your contribution goes directly to Nala's vet care. Your web address, and any website plan or tools you choose, are separate, because you own those yourself.</p>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="work-h">
+    <h2 id="work-h">Sites I've made</h2>
+    <div class="web-work">
+      <div class="paper-card">
+        <div class="web-shot"><span class="todo">Ellen: send a screenshot of Steph's site</span></div>
+        <div class="txt"><h3>Steph Is Creative</h3><p><a href="https://stephiscreative.com" target="_blank" rel="noopener">Visit stephiscreative.com</a></p></div>
+      </div>
+      <div class="paper-card">
+        <div class="web-shot has-pic"><img src="/images/goodpals-share.jpg?v=2" alt="Good Pals &amp; Co. logo with Nala the cat and a watercolour portrait of Flynn the dog"></div>
+        <div class="txt"><h3>Good Pals &amp; Co.</h3><p>The one you're on right now, with a shop, order forms and pet profiles. <a href="/">Have a look around</a></p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="paper-card web-card">
+      <h2>Good to know</h2>
+      <div class="web-faq">
+        <div><h3>Can you fix or update my current website?</h3><p>I only build new sites from scratch, so I don't edit or take over existing ones. If your project needs something beyond what I know, I'll tell you straight away.</p></div>
+        <div><h3>What do I need to have ready?</h3><p>A logo, photos and some words are a great start. Missing some of it? We can work around that, and I can help with your text.</p></div>
+        <div><h3>Do I need a web address?</h3><p>If you have one, great. If not, I'll help you choose. It's best to buy it in your own name, so you always own it.</p></div>
+        <div><h3>Can I update it myself afterwards?</h3><p>Yes, or I can help you with updates. We'll decide together what suits you.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section web-end">
+    <p class="note-hand" style="font-size:2.2rem">so, what's the idea?</p>
+    <h2>Let's get it off your list</h2>
+    <p>I take on two websites at a time, so each one gets proper attention. Rough ideas are welcome.</p>
+    <a class="btn btn-main" href="mailto:hello@goodpals.ca?subject=I%27d%20love%20a%20website&amp;body=Hi%20Ellen%2C%0A%0AMy%20name%20and%20project%3A%0A%0AWhat%20I%20do%20and%20who%20it%27s%20for%3A%0A%0AWhat%20I%27d%20like%20visitors%20to%20do%3A%0A%0AWhen%20I%27d%20love%20to%20launch%3A%0A%0AMy%20budget%2C%20roughly%3A%0A">Tell me about your idea</a>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="inner">
+    <nav aria-label="Footer">
+      <a href="/shop/">Shop &amp; support</a>
+      <a href="/pals/">Meet the pals</a>
+      <a href="/about.html">About us</a>
+      <a href="/faq.html">FAQ</a>
+      <a href="/sell/">Have something to sell?</a>
+      <a href="https://www.instagram.com/goodpals.ca/" target="_blank" rel="noopener">@goodpals.ca</a>
+    </nav>
+    <p>Good Pals &amp; Co. isn't a registered charity, so we can't issue tax receipts.</p>
+  </div>
+</footer>
+</body>
+</html>
