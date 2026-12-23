@@ -139,7 +139,7 @@
   var q = new URLSearchParams(location.search), lo = parseInt(q.get('from'), 10), hi = parseInt(q.get('to'), 10);
   if (!(lo >= 100 && lo <= 20000)) return;
   if (!(hi > lo && hi <= 40000)) hi = Math.round(lo * 1.6 / 50) * 50;
-  var names = { A: 'Option A: one page', B: 'Option B: a few pages', C: 'Option C: something bigger' }, o = names[(q.get('option') || '').toUpperCase()] || '';
+  var names = { A: 'Option A: a simple landing page', B: 'Option B: a few pages', C: 'Option C: something bigger' }, o = names[(q.get('option') || '').toUpperCase()] || '';
   var $ = function (i) { return document.getElementById(i); }, r = $('qRange'), f = function (n) { return '$' + Number(n).toLocaleString('en-CA'); };
   r.min = lo; r.max = hi; r.step = 25; r.value = lo;
   $('qFor').textContent = o; $('qMin').textContent = $('qLo').textContent = f(lo); $('qHi').textContent = f(hi);
