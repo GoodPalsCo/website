@@ -325,6 +325,10 @@ content:
             type: number
             default: 100
             description: Leave empty to skip this badge.
+          - name: weekly_limit
+            label: Paintings per week
+            type: number
+            description: Orders close once this many come in during a week (Monday to Sunday), and reopen every Monday. Leave empty for no weekly limit.
           - name: goes_to
             label: Where the money goes
             type: string

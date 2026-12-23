@@ -226,8 +226,15 @@
       html += '<p class="gift-note" id="giftNote" hidden>' + txt(S.gift_note || "We\u2019ll email you a printable gift note to give on the day.") + "</p>";
     }
     html += '<div class="breakdown" id="total" aria-live="polite"></div>';
-    if (S.order_link) {
+    // weekly painting limit (filled in from Tally by scripts/update_raised.py into _data/weekly.json)
+    var W = P.weekly || {}, wLeft = (+W.limit > 0) ? Math.max(0, +W.limit - (+W.taken || 0)) : null;
+    if (S.order_link && wLeft === 0) {
+      html += '<span class="order-btn soon" aria-disabled="true">This week\u2019s spots are taken</span>' +
+        '<p class="soon-note">Wow, pals, you wanted more! All ' + esc(W.limit) + ' portraits for this week are spoken for. New spots open ' + esc(W.opens || "Monday") + '. <a href="/notify/">Get notified</a> when they open.</p>';
+    }
+    else if (S.order_link) {
       html += '<a class="order-btn" id="orderBtn" href="#">' + esc(S.button || "Order now") + "</a>";
+      if (wLeft !== null && wLeft <= 5) html += '<p class="soon-note">Only ' + wLeft + ' painting spot' + (wLeft === 1 ? "" : "s") + ' left this week!</p>';
     }
     else html += '<span class="order-btn soon" aria-disabled="true">Orders open soon</span><p class="soon-note"><a href="/">Get updates</a> to hear the moment they open.</p>';
     if (steps.length) {

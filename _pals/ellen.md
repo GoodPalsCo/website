@@ -107,6 +107,7 @@ slider:
     their pet's photo later.
   top_pal_from: 100
   vip_from: 120
+  weekly_limit: 15
   goes_to: Goes to Nala's vet bills
   platform_fee: 0
   fee: 5

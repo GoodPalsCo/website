@@ -55,7 +55,8 @@
       cause: {{ page.cause | jsonify }},
       why: {{ page.why | jsonify }},
       slider: {{ page.slider | jsonify }},
-      palWall: {{ site.data.palwall[page.slug] | jsonify }}
+      palWall: {{ site.data.palwall[page.slug] | jsonify }},
+      weekly: {{ site.data.weekly[page.slug] | jsonify }}
     };
   </script>
 </head>
@@ -97,6 +98,6 @@
     <p>Good Pals &amp; Co. isn't a registered charity, so we can't issue tax receipts.</p>
   </div>
 </footer>
-  <script src="/pals/pal.js?v=61"></script>
+  <script src="/pals/pal.js?v=62"></script>
 </body>
 </html>

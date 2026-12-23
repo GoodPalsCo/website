@@ -105,10 +105,11 @@ def read_orders(form_id, key, top_from, vip_from):
         if not subs:
             return 0, 0, []          # no orders yet
         sys.exit(f"Couldn't find the question '{AMOUNT_LABEL}' on form {form_id}. Questions seen: {list(ids)[:30]}")
-    total, n, wall = 0.0, 0, []
+    total, n, wall, times = 0.0, 0, [], []
     for s in subs:
         if not s.get("isCompleted"):
             continue
+        times.append(s.get("submittedAt") or "")
         by = {r.get("questionId"): r for r in s.get("responses", [])}
         amt = to_number(answer_text(by[qid])) if qid in by else 0.0
         if qid in by:
@@ -138,7 +139,48 @@ def read_orders(form_id, key, top_from, vip_from):
                 e["note"] = note[:200]
             wall.append(e)
     wall.sort(key=lambda e: e["date"], reverse=True)
-    return round(total), n, wall
+    return round(total), n, wall, times
+
+WEEKLY_FILE = os.path.join("_data", "weekly.json")
+FORM_API = "https://api.tally.so/forms/{}"
+
+def week_status(times, limit, now):
+    """Orders this week (Monday 00:00 to Sunday, Pacific time) and when the next week opens."""
+    monday = (now - datetime.timedelta(days=now.weekday())).replace(hour=0, minute=0, second=0, microsecond=0)
+    nxt = monday + datetime.timedelta(days=7)
+    taken = 0
+    for t in times:
+        try:
+            when = datetime.datetime.fromisoformat(t.replace("Z", "+00:00"))
+        except ValueError:
+            continue
+        if when >= monday:
+            taken += 1
+    return {"limit": limit, "taken": taken, "opens": "Monday, " + nxt.strftime("%b ") + str(nxt.day)}
+
+def sync_tally_limit(form_id, key, all_orders, week):
+    """Keeps Tally's order limit at (orders before this week + weekly limit), so the form closes after
+    the week's last spot and opens again by itself on Monday. Never opens a form Ellen closed by hand."""
+    want = {
+        "submissionsLimit": all_orders - week["taken"] + week["limit"],
+        "closeMessageTitle": "This week's portraits are all spoken for \U0001F43E",
+        "closeMessageDescription": (f"Wow, pals, you wanted more! All {week['limit']} painting spots for this week are taken. "
+                                    f"New spots open {week['opens']}. Want a heads-up? Sign up at goodpals.ca/notify "
+                                    "and we'll email you when they open."),
+    }
+    hdr = {"Authorization": "Bearer " + key, "User-Agent": "goodpals-raised-bot", "Content-Type": "application/json"}
+    try:
+        with urllib.request.urlopen(urllib.request.Request(FORM_API.format(form_id), headers=hdr), timeout=30) as r:
+            settings = (json.load(r) or {}).get("settings") or {}
+        if all(settings.get(k) == v for k, v in want.items()):
+            return
+        merged = dict(settings); merged.update(want)
+        req = urllib.request.Request(FORM_API.format(form_id), data=json.dumps({"settings": merged}).encode(), headers=hdr, method="PATCH")
+        with urllib.request.urlopen(req, timeout=30) as r:
+            r.read()
+        print(f"  form {form_id}: order limit set to {want['submissionsLimit']} ({week['taken']} of {week['limit']} taken this week)")
+    except Exception as e:   # never let this stop the counter and Pal Wall from updating
+        print(f"  form {form_id}: couldn't update the weekly limit in Tally ({e})")
 
 def main():
     key = os.environ.get("TALLY_API_KEY", "").strip()
@@ -152,6 +194,11 @@ def main():
     except Exception:
         walls = {}
     new_walls = dict(walls)
+    try:
+        weekly = json.load(open(WEEKLY_FILE, encoding="utf-8"))
+    except Exception:
+        weekly = {}
+    new_weekly = dict(weekly)
     for fname, form_id in FORMS.items():
         path = os.path.join("_pals", fname)
         text = open(path, encoding="utf-8").read()
@@ -166,8 +213,16 @@ def main():
         slug = slug_m.group(1) if slug_m else fname[:-3]
         tf = re.search(r"^\s+top_pal_from:\s*([\d.]+)", text, re.M)
         vf = re.search(r"^\s+vip_from:\s*([\d.]+)", text, re.M)
-        orders, n, wall = read_orders(form_id, key, float(tf.group(1)) if tf else 0, float(vf.group(1)) if vf else 0)
+        orders, n, wall, times = read_orders(form_id, key, float(tf.group(1)) if tf else 0, float(vf.group(1)) if vf else 0)
         new_walls[slug] = wall
+        wl = re.search(r"^\s+weekly_limit:\s*(\d+)", text, re.M)
+        if wl and int(wl.group(1)) > 0:
+            week = week_status(times, int(wl.group(1)), today)
+            new_weekly[slug] = week
+            print(f"{fname}: {week['taken']} of {week['limit']} paintings ordered this week")
+            sync_tally_limit(form_id, key, len(times), week)
+        else:
+            new_weekly.pop(slug, None)
         print(f"{fname}: {len(wall)} on the Pal Wall")
         new_raised = int(round(offline + orders))
         old_raised = int(float(cur.group(2))) if cur and cur.group(2) else None
@@ -191,6 +246,11 @@ def main():
         os.makedirs("_data", exist_ok=True)
         with open(WALL_FILE, "w", encoding="utf-8") as f:
             json.dump(new_walls, f, ensure_ascii=False, indent=1)
+        changed = True
+    if new_weekly != weekly:
+        os.makedirs("_data", exist_ok=True)
+        with open(WEEKLY_FILE, "w", encoding="utf-8") as f:
+            json.dump(new_weekly, f, ensure_ascii=False, indent=1)
         changed = True
     print("changed" if changed else "no change")
 
