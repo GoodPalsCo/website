@@ -25,7 +25,9 @@
   <link rel="stylesheet" href="/shop/shop.css?v=5">
   <style>
     .web-page .section { max-width: 980px; }
-    .web-hero { display: grid; grid-template-columns: 1.15fr .85fr; gap: 44px; align-items: center; padding: 48px 46px; }
+    .web-hero { display: grid; grid-template-columns: 1.15fr .85fr; gap: 44px; align-items: center; }
+    .web-top { padding: 48px 46px; }
+    .web-opts { margin-top: 52px; }
     .web-hero .note-hand { font-size: 2.4rem; transform: rotate(-2deg); transform-origin: left; }
     .web-hero h1 { font-family: var(--display); font-weight: 800; font-size: clamp(2.5rem, 6vw, 3.9rem); line-height: 1; margin: 8px 0 16px; }
     .web-hero p.lead { font-size: 1.16rem; line-height: 1.6; margin-bottom: 14px; }
@@ -43,11 +45,11 @@
     .web-page h3 { font-family: var(--display); font-weight: 800; font-size: 1.35rem; line-height: 1.2; margin-bottom: 4px; }
     .web-hero .from { font-family: var(--display); font-weight: 800; font-size: 1.6rem; margin-bottom: 8px; }
     .web-hero .fromnote { line-height: 1.55; margin-bottom: 14px; }
-    .opt .tag { display: inline-block; background: var(--paper); border-radius: 999px; padding: 4px 12px; margin: 6px 0 10px; font-weight: 800; font-size: .95rem; }
+    .opt .tag { display: inline-block; background: var(--paper); border-radius: 999px; padding: 4px 12px; margin: 6px 0 10px; font-weight: 800; font-size: .88rem; white-space: nowrap; }
     .mid { text-align: center; }
     .sub { max-width: 38em; margin: 26px auto 0; font-size: 1.05rem; line-height: 1.6; }
     .opts { list-style: none; margin-top: 26px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
-    .opt { background: var(--lilac-soft); border: 2.5px solid var(--ink); border-radius: 22px 18px 24px 16px / 18px 24px 16px 22px; padding: 24px; line-height: 1.55; }
+    .opt { background: var(--lilac-soft); border: 2.5px solid var(--ink); border-radius: 22px 18px 24px 16px / 18px 24px 16px 22px; padding: 24px 20px; line-height: 1.55; }
     .opt .let { font-family: var(--display); font-weight: 800; font-size: 3rem; line-height: 1; display: block; margin-bottom: 6px; }
     .opt .ex { margin-top: 10px; font-weight: 700; font-size: .95rem; }
     .web-steps.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -64,7 +66,8 @@
     .todo { display: inline-block; background: #FFE9A8; border: 2px dashed var(--ink); border-radius: 10px; padding: 6px 12px; font: 700 .95rem/1.45 var(--ui); color: var(--ink); }
     @media (max-width: 760px) {
       .web-hero, .web-steps, .web-steps.three, .opts, .web-work { grid-template-columns: minmax(0, 1fr); }
-      .web-hero { padding: 32px 22px 38px; gap: 34px; }
+      .web-hero { gap: 34px; }
+      .web-top { padding: 32px 20px 36px; }
       .web-pic { max-width: 300px; }
       .web-card { padding: 28px 22px; }
     }
@@ -92,7 +95,8 @@
 
 <main id="main">
   <section class="section">
-    <div class="paper-card web-hero">
+    <div class="paper-card web-top">
+    <div class="web-hero">
     <div>
       <p class="note-hand">website builds</p>
       <h1>Your website, <span class="swipe">finally done</span></h1>
@@ -107,9 +111,7 @@
       <figcaption>head of quality control</figcaption>
     </figure>
     </div>
-  </section>
-
-  <section class="section" aria-labelledby="opt-h">
+    <div class="web-opts">
     <h2 id="opt-h" class="mid">Which one sounds like you?</h2>
     <ul class="opts">
       <li class="opt"><span class="let" aria-hidden="true">A</span><h3><span class="sr-only">Option A: </span>A simple landing page</h3><p class="tag">Starts at $800</p><p>One page with your words and pictures. No shop, bookings or extra features.</p><p class="ex">Good for: a new project, an event, or just getting online</p></li>
@@ -117,6 +119,8 @@
       <li class="opt"><span class="let" aria-hidden="true">C</span><h3><span class="sr-only">Option C: </span>Something bigger</h3><p class="tag">Priced for you, more than B</p><p>A shop, bookings, a blog, or an idea you're still working out.</p><p class="ex">Good for: when you're not sure yet, too</p></li>
     </ul>
     <p class="mid sub">Every site comes with the design, the build, two rounds of changes and a walkthrough, so you can look after it yourself.</p>
+    </div>
+    </div>
   </section>
 
   <section class="section">
