@@ -47,6 +47,9 @@
     .web-tags li.in { background: var(--lilac); }
     .web-price { background: var(--lilac); border-color: var(--ink); box-shadow: 10px 11px 0 var(--ink); }
     .web-price .amount { font-family: var(--display); font-weight: 800; font-size: 2.4rem; line-height: 1.1; margin: 6px 0; }
+    .web-tiers { margin: 22px 0 24px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+    .tier { background: var(--paper); border: 2.5px solid var(--ink); border-radius: 20px 16px 22px 14px / 16px 22px 14px 20px; padding: 20px 24px; }
+    .web-inc { margin: 6px 0 16px; padding-left: 1.2em; font-size: 1.05rem; line-height: 1.75; }
     .web-work { margin-top: 24px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 34px; }
     .web-work .paper-card { overflow: hidden; }
     .web-shot { aspect-ratio: 4 / 3; border-bottom: 2.5px solid var(--lilac-line); background: var(--lilac-wash); display: flex; align-items: center; justify-content: center; padding: 20px; text-align: center; }
@@ -60,7 +63,7 @@
     .web-page .btn:focus-visible, .web-page main a:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
     .todo { display: inline-block; background: #FFE9A8; border: 2px dashed var(--ink); border-radius: 10px; padding: 6px 12px; font: 700 .95rem/1.45 var(--ui); color: var(--ink); }
     @media (max-width: 760px) {
-      .web-hero, .web-steps, .web-cols, .web-work { grid-template-columns: minmax(0, 1fr); }
+      .web-hero, .web-steps, .web-cols, .web-work, .web-tiers { grid-template-columns: minmax(0, 1fr); }
       .web-hero { padding: 32px 22px 38px; gap: 34px; }
       .web-pic { max-width: 300px; }
       .web-card { padding: 28px 22px; }
@@ -93,8 +96,8 @@
     <div>
       <p class="note-hand">website builds</p>
       <h1>Your website, <span class="swipe">finally done</span></h1>
-      <p class="lead">Has "make a website" been on your list for years? Let's cross it off. I'll build you a brand-new site from scratch, for your business, your project or that idea that needs a home.</p>
-      <p class="give">Your contribution goes directly to Nala's vet care.</p>
+      <p class="lead">Has "make a website" been on your list for years? Let's cross it off. I'll build you a brand-new WordPress site, for your business, your project or that idea that needs a home. You'll be able to change the words and photos yourself.</p>
+      <p class="give">From $1,000. 100% of your contribution goes directly to Nala's vet care.</p>
       <a class="btn btn-main" href="mailto:hello@goodpals.ca?subject=I%27d%20love%20a%20website&amp;body=Hi%20Ellen%2C%0A%0AMy%20name%20and%20project%3A%0A%0AWhat%20I%20do%20and%20who%20it%27s%20for%3A%0A%0AWhat%20I%27d%20like%20visitors%20to%20do%3A%0A%0AWhen%20I%27d%20love%20to%20launch%3A%0A%0AMy%20budget%2C%20roughly%3A%0A">Tell me about your idea</a>
     </div>
     <figure class="web-pic">
@@ -111,7 +114,7 @@
         <li><span class="num" aria-hidden="true">1</span><div><h3>Say hi</h3><p>Send me a few lines about you and what you need.</p></div></li>
         <li><span class="num" aria-hidden="true">2</span><div><h3>Fill in the questions</h3><p>A 10 to 15 minute questionnaire about your goals, pages, photos and the look you want.</p></div></li>
         <li><span class="num" aria-hidden="true">3</span><div><h3>We chat</h3><p>We talk it through, pick the best route, and you get a clear price before anything starts.</p></div></li>
-        <li><span class="num" aria-hidden="true">4</span><div><h3>I build, you launch</h3><p>You send your words and photos, I put it all together, and we get it online.</p></div></li>
+        <li><span class="num" aria-hidden="true">4</span><div><h3>I build, you launch</h3><p>You send your words and photos, I put it all together, and you get two rounds of changes. Then I show you how to edit it, and it's yours.</p></div></li>
       </ol>
     </div>
   </section>
@@ -119,7 +122,7 @@
   <section class="section">
     <div class="paper-card web-card">
       <h2>What your site can have</h2>
-      <p>Home and Contact pages always come with it. Not sure what else you need? Totally normal, we'll work it out together.</p>
+      <p>Every site has a way to contact you. Not sure what else you need? Totally normal, we'll work it out together. Shops, online payments and some booking tools can need a bigger WordPress plan or a separate app, and I'll tell you before you decide.</p>
       <div class="web-cols">
         <div><h3>Pages</h3><ul class="web-tags"><li class=in>Home</li><li class=in>Contact</li><li>About</li><li>Services</li><li>Portfolio</li><li>Photo gallery</li><li>Shop</li><li>Blog or news</li><li>Events</li><li>Testimonials</li><li>FAQ</li></ul></div>
         <div><h3>Features</h3><ul class="web-tags"><li>Contact form</li><li>Newsletter sign-up</li><li>Online booking</li><li>Online payments</li><li>Social media links</li><li>Video</li><li>Map and hours</li></ul></div>
@@ -127,11 +130,34 @@
     </div>
   </section>
 
-  <section class="section">
+  <section class="section" id="prices">
     <div class="paper-card web-card web-price">
       <h2>What it costs</h2>
-      <p class="amount">Starting at <span class="todo">Ellen: add your starting price</span></p>
-      <p>The final price depends on how many pages and features you need. You'll know the full amount before I start, and your contribution goes directly to Nala's vet care. Your web address, and any website plan or tools you choose, are separate, because you own those yourself.</p>
+      <p>100% of your contribution goes directly to Nala's vet care. Have a different budget in mind? Tell me, and we can adjust what's included.</p>
+      <div class="web-tiers">
+        <div class="tier"><h3>One-pager</h3><p class="amount">$1,000</p><p>Everything on one page that scrolls. A good fit if you're just starting out.</p></div>
+        <div class="tier"><h3>Four pages</h3><p class="amount">$1,400</p><p>For example Home, About, Gallery and Contact.</p></div>
+      </div>
+      <h3 class="inc-h">Both include</h3>
+      <ul class="web-inc">
+        <li>The design and the build</li>
+        <li>Connecting your web address</li>
+        <li>A main button, like "Book now" or "Get in touch"</li>
+        <li>Two rounds of changes</li>
+        <li>A walkthrough, so you can edit it yourself</li>
+      </ul>
+      <p>Need more pages or features? I'll give you a price before I start.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="paper-card web-card">
+      <h2>What you pay for separately</h2>
+      <p>These are in your own name and paid straight to the company, so you always own your site. Prices are approximate and can change.</p>
+      <div class="web-cols">
+        <div><h3>WordPress plan</h3><p>About $70 to $150 CAD a year for the Personal plan. It lets you use your own web address and has no ads. The first year can cost less than later years.</p></div>
+        <div><h3>Your web address</h3><p>Free for the first year with a yearly WordPress plan, then about $18 CAD a year.</p></div>
+      </div>
     </div>
   </section>
 
@@ -144,7 +170,7 @@
       </div>
       <div class="paper-card">
         <div class="web-shot has-pic"><img src="/images/goodpals-share.jpg?v=2" alt="Good Pals &amp; Co. logo with Nala the cat and a watercolour portrait of Flynn the dog"></div>
-        <div class="txt"><h3>Good Pals &amp; Co.</h3><p>The one you're on right now, with a shop, order forms and pet profiles. <a href="/">Have a look around</a></p></div>
+        <div class="txt"><h3>Good Pals &amp; Co.</h3><p>The one you're on right now: a custom build with a shop, order forms and pet profiles. <a href="/">Have a look around</a></p></div>
       </div>
     </div>
   </section>
@@ -155,8 +181,9 @@
       <div class="web-faq">
         <div><h3>Can you fix or update my current website?</h3><p>I only build new sites from scratch, so I don't edit or take over existing ones. If your project needs something beyond what I know, I'll tell you straight away.</p></div>
         <div><h3>What do I need to have ready?</h3><p>A logo, photos and some words are a great start. Missing some of it? We can work around that, and I can help with your text.</p></div>
-        <div><h3>Do I need a web address?</h3><p>If you have one, great. If not, I'll help you choose. It's best to buy it in your own name, so you always own it.</p></div>
-        <div><h3>Can I update it myself afterwards?</h3><p>Yes, or I can help you with updates. We'll decide together what suits you.</p></div>
+        <div><h3>Do I need a web address?</h3><p>If you already own one, we can use it. If not, I'll help you choose. It's best to have it in your own name, so you always own it.</p></div>
+        <div><h3>Can people book or pay me through my site?</h3><p>Yes, usually through a separate app that links to your website. For photographers, for example, Pixieset can handle inquiries, contracts, invoices and galleries. We'll pick one that suits what you do.</p></div>
+        <div><h3>Can I update it myself afterwards?</h3><p>Yes. You can log in anytime and change your photos and text, and I'll show you how before I hand it over.</p></div>
       </div>
     </div>
   </section>
