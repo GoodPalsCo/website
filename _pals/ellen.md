@@ -21,7 +21,6 @@ feature_more:
     alt: Watercolour painting of Rhea
 feature_alt: Watercolour painting of Nelson with his ball
 feature_frame: order
-feature_note: Nelson
 show_header: true
 instagram: goodpals.ca
 about:
