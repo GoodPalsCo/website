@@ -101,6 +101,15 @@ slider:
       reaction: she's found a sunny spot
     - amount: 120
       covers: A course of her chemo tablets
+      reaction: She has brought you her favorite toy
+    - amount: 130
+      covers: Half of her blood clotting test
+      reaction: she rolled over for chin scratches
+    - amount: 140
+      covers: A third of her first visit with her cancer specialist
+      reaction: she fell asleep on your shoulder
+    - amount: 150
+      covers: A full round of her cancer meds
       reaction: VIP! her biggest purr, for you, thank you
   gift: true
   gift_note: >-
