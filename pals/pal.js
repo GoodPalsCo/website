@@ -90,6 +90,8 @@
   // Delivery: mailing cost (on top) and/or free local pickup
   var mailCost = +S.fee || 0;
   var canMail = mailCost > 0;
+  // Flat packaging & handling fee: the same on every order, mailed or picked up (0 = none, and "fee" covers everything as before)
+  var packCost = +S.packaging || 0;
   var canPickup = !!S.pickup;
   var pickupArea = String(S.pickup_area || "").trim();
   var steps = (P.steps || []).filter(function (s) { return String(s || "").trim(); });
@@ -217,7 +219,7 @@
     if (canMail && canPickup) {
       html += '<fieldset class="delivery"><legend>How do you want it?</legend>' +
         '<label><input type="radio" name="delivery" value="mail" checked><span>Mail it <em>+' + money2(mailCost) + "</em></span></label>" +
-        '<label><input type="radio" name="delivery" value="pickup"><span>Pick it up <em>free' + (pickupArea ? " · " + esc(pickupArea) : "") + "</em></span></label>" +
+        '<label><input type="radio" name="delivery" value="pickup"><span>Pick it up <em>' + (packCost ? "no postage" : "free") + (pickupArea ? " · " + esc(pickupArea) : "") + "</em></span></label>" +
         "</fieldset>";
     }
     // optional gift switch (slider.gift: true). Adds &gift=yes to the order link and shows a short note.
@@ -358,11 +360,12 @@
       var delivery = canMail && canPickup ? (picked ? picked.value : "mail") : (canMail ? "mail" : (canPickup ? "pickup" : "none"));
       var gpFee = Math.round(v * feePct) / 100;
       var ship = delivery === "mail" ? mailCost : 0;
-      var total = v + gpFee + ship;
+      var total = v + gpFee + packCost + ship;
       var rows = '<div class="b-row main"><span>' + (S.goes_to ? txt(S.goes_to) : "Your amount") + "</span><span>" + money2(v) + "</span></div>";
       if (feePct > 0) rows += '<div class="b-row"><span>Good Pals fee (' + feePct + '%) <em>payments, card fees &amp; this page</em></span><span>' + money2(gpFee) + "</span></div>";
-      if (delivery === "mail") rows += '<div class="b-row"><span>Mailing' + (S.fee_note ? " <em>" + esc(S.fee_note) + "</em>" : "") + "</span><span>" + money2(ship) + "</span></div>";
-      if (delivery === "pickup") rows += '<div class="b-row"><span>Pickup' + (pickupArea ? " <em>" + esc(pickupArea) + "</em>" : "") + "</span><span>free</span></div>";
+      if (packCost > 0) rows += '<div class="b-row"><span>Packaging and handling</span><span>' + money2(packCost) + "</span></div>";
+      if (delivery === "mail") rows += '<div class="b-row"><span>' + (packCost ? "Postage" : "Mailing") + (S.fee_note ? " <em>" + esc(S.fee_note) + "</em>" : "") + "</span><span>" + money2(ship) + "</span></div>";
+      if (delivery === "pickup") rows += '<div class="b-row"><span>Pickup' + (pickupArea ? " <em>" + esc(pickupArea) + "</em>" : "") + "</span><span>" + (packCost ? "no postage" : "free") + "</span></div>";
       if (total !== v || canMail || canPickup) rows += '<div class="b-row sum"><span>Total</span><span>' + money2(total) + "</span></div>";
       totalEl.innerHTML = rows;
 

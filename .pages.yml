@@ -337,6 +337,11 @@ content:
             label: Good Pals fee (%)
             type: number
             description: Leave empty for the standard fee (10%, set in _config.yml). Added on top of the slider amount. Nala's pilot uses 0.
+          - name: packaging
+            label: Packaging and handling ($)
+            type: number
+            default: 0
+            description: A flat fee on every order, mailed or picked up. Keep it the same as in the order form. 0 = none.
           - name: fee
             label: Mailing cost ($)
             type: number

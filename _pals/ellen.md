@@ -120,8 +120,9 @@ slider:
   weekly_limit: 15
   goes_to: Goes to Nala's vet bills
   platform_fee: 0
-  fee: 5
-  fee_note: packaging, stamp & card fees
+  packaging: 5
+  fee: 2
+  fee_note: within Canada
   pickup: true
   pickup_area: Burnaby, BC
   button: Order & support Nala
