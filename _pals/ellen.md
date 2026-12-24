@@ -9,17 +9,19 @@ offer: Custom pet portraits
 location: Burnaby, BC
 photo: /images/pals/ellen/nala-hi.jpg
 photo_alt: Nala raising her paw to say hi
-feature: /images/pals/ellen/portrait-dog-watercolour.jpg
+feature: /images/pals/portrait-nelson.jpg
 feature_more:
-  - image: /images/pals/img-3822.jpg
-    alt: Watercolour painting of Rhea
+  - image: /images/pals/ellen/portrait-dog-watercolour.jpg
+    alt: Watercolour painting of Flynn, a border collie
   - image: /images/pals/portrait-doodle.jpg
     alt: Watercolour painting of Kona
-  - image: /images/pals/portrait-party-hat.jpg
-    alt: Watercolour painting of Peewee in a party hat
-feature_alt: Watercolour portrait of a border collie
+  - image: /images/pals/portrait-olive.jpg
+    alt: Watercolour painting of Pomski Olive
+  - image: /images/pals/img-3822.jpg
+    alt: Watercolour painting of Rhea
+feature_alt: Watercolour painting of Nelson with his ball
 feature_frame: order
-feature_note: Flynn
+feature_note: Nelson
 show_header: true
 instagram: goodpals.ca
 about:
