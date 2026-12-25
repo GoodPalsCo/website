@@ -1,6 +1,12 @@
 {
  "nala-1": [
   {
+   "name": "Sammy",
+   "tier": "Top pal",
+   "gift": true,
+   "date": "2026-12-25"
+  },
+  {
    "name": "Nelson",
    "tier": "VIP",
    "gift": true,
