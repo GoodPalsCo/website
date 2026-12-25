@@ -1,6 +1,13 @@
 {
  "nala-1": [
   {
+   "name": "Vicky",
+   "tier": "VIP",
+   "gift": true,
+   "date": "2026-12-25",
+   "photo": "/images/palwall/X5V1daP.jpg"
+  },
+  {
    "name": "Sammy",
    "tier": "Top pal",
    "gift": true,
